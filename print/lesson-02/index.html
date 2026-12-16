@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="pdf-filename" content="lesson-02-formatting.pdf"><meta name="pdf-header" content="שיעור 2: הקלדה ועיצוב בסיסי"><title>שיעור 2: הקלדה ועיצוב בסיסי – גרסה להדפסה</title><link rel="stylesheet" href="/excel-ai-course/_astro/lessons.B-fsUUDZ.css"><link rel="stylesheet" href="/excel-ai-course/_astro/mdx.9mPdILRB.css"><style>.print-page{background:#fff}.print-page .sheet{max-width:48rem;margin:0 auto;padding:1.5rem}.print-page .copy-btn,.print-page .sol-hint,.print-page .sol-icon{display:none!important}.print-page .exercise .btn{min-height:0;color:var(--green-800);background:0 0;border:0;padding:0;font-size:.95rem}.print-page .exercise .btn svg{display:none}.print-page .exercise .btn:before{content:"קובץ התרגול להורדה באתר: ";font-weight:400}.print-page .exercise .btn{font-size:0}.print-page .exercise .btn:before,.print-page .exercise .btn .file-name{font-size:.95rem}.print-page .solution-body .btn{display:none}.p-head{border-bottom:3px solid var(--green-700);margin-bottom:1.5rem;padding-bottom:1rem}.p-brand{color:var(--green-800);align-items:center;gap:.5rem;font-weight:800;display:flex}.p-meta{color:var(--ink-soft);margin:.75rem 0 .25rem}.p-desc{color:var(--ink-soft);font-size:1.1em}.p-goals{background:var(--green-50);border-radius:var(--radius-sm);padding:.6rem 1rem .2rem}.p-goals h2{border:0;margin:0 0 .3rem;padding:0;font-size:1.1rem}.p-goals ul,.p-summary ul{padding-inline-start:1.3rem}.p-summary{border-top:3px solid var(--green-700);margin-top:2rem}@media print{.print-page .sheet{max-width:none;padding:0}.print-page h1{font-size:24pt}.print-page h2{margin-top:1.4rem;font-size:16pt}.print-page .shot-ph-body{min-height:0;padding:.6rem}}
+.kbd-combo[data-astro-cid-7vv3zwgx]{white-space:nowrap;unicode-bidi:isolate;align-items:center;gap:.15rem;display:inline-flex}.kbd-combo[data-astro-cid-7vv3zwgx]>span[data-astro-cid-7vv3zwgx]{color:var(--ink-soft);font-size:.8em}
+</style></head><body class="print-page"><main class="sheet"><header class="p-head"><div class="p-brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="9" fill="#0e6b3a"></rect><path d="M8 15h24M8 24h24M17 8v24" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"></path><rect x="17.75" y="15.75" width="14.25" height="8.25" fill="#f2a541" rx="1"></rect><path d="M30.5 4.5l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#ffffff"></path></svg> אקסל חכם עם AI</div><p class="p-meta">שיעור 2 מתוך 15 · משך משוער: כ-45 דקות</p><h1>הקלדה ועיצוב בסיסי</h1><p class="p-desc">לומדים להקליד מספרים, תאריכים ואחוזים כך שאקסל יבין אותם, ממלאים רשימות בגרירה אחת, והופכים טבלה אפורה לטבלה מסודרת וקריאה.</p><div class="p-goals"><h2>בסוף השיעור תדעו:</h2><ul><li>להבדיל בין טקסט, מספר ותאריך, ולזהות מה אקסל &quot;הבין&quot;</li><li>להקליד מספרים, אחוזים ותאריכים בדרך הנכונה</li><li>לשנות רוחב של עמודה ולתקן את הסימן</li><li>למלא רצף של מספרים או תאריכים בגרירה אחת</li><li>לעצב טקסט, צבעים, יישור וגבולות</li><li>להציג מספרים כשקלים, כאחוזים או כתאריכים, בלי לשנות את הערך</li><li>להעתיק עיצוב בלחיצה עם מברשת העיצוב</li></ul></div></header><div class="prose"><h2 id="שלושה-סוגים-של-תוכן-טקסט-מספר-ותאריך">שלושה סוגים של תוכן: טקסט, מספר ותאריך</h2>
+<p>כשאתם מקלידים משהו בתא, אקסל מחליט לבד <strong>מה זה</strong>:</p>
+<ul>
+<li><strong>טקסט</strong> (Text): מילים, שמות, תיאורים. למשל <strong>סופר</strong>.</li>
+<li><strong>מספר</strong> (Number): משהו שאפשר לחשב איתו. למשל <code>680</code>.</li>
+<li><strong>תאריך</strong> (Date): יום, חודש ושנה. למשל <code>15/3/2026</code>.</li>
+</ul>
+<p>למה זה חשוב? כי רק עם מספרים ותאריכים אפשר לחשב: לחבר, לעשות ממוצע, לספור ימים. אם אקסל חושב שמספר הוא טקסט, הוא פשוט ידלג עליו בחישובים.</p>
+<h3 id="איך-יודעים-מה-אקסל-הבין">איך יודעים מה אקסל “הבין”?</h3>
+<p>מסתכלים לאיזה צד התוכן נצמד בתא. בגיליון בעברית (מימין לשמאל):</p>
+<ul>
+<li><strong>מספרים ותאריכים</strong> נצמדים תמיד <strong>לימין</strong>.</li>
+<li><strong>טקסט</strong> נצמד לפי האות הראשונה שלו: מילה בעברית לימין, ומשהו שמתחיל בספרה או באות באנגלית לשמאל.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>מה הקלדתם</th>
+<th>איפה זה נצמד</th>
+<th>מה אקסל הבין</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>סופר</strong></td>
+<td>ימין</td>
+<td>טקסט</td>
+</tr>
+<tr>
+<td><code>680</code></td>
+<td>ימין</td>
+<td>מספר ✓</td>
+</tr>
+<tr>
+<td><code>15/3/2026</code></td>
+<td>ימין, ומוצג כ-<code>15/03/2026</code></td>
+<td>תאריך ✓</td>
+</tr>
+<tr>
+<td><strong>680 ש“ח</strong></td>
+<td>שמאל</td>
+<td>טקסט ✗ (בגלל המילים)</td>
+</tr>
+</tbody>
+</table>
+<p>הכלל שכדאי לזכור: <strong>“מספר” שקפץ לשמאל הוא בעצם טקסט</strong>, ואי אפשר לחשב איתו.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-02/text-vs-number.png" alt="עמודה עם ארבעה תאים: המילה סופר, המספר 680 והתאריך 15/03/2026 צמודים לימין, והטקסט 680 ש״ח צמוד לשמאל" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="בדיקה נוספת: שורת המצב" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>בדיקה נוספת: שורת המצב</p><p>בחרו כמה תאים עם מספרים והסתכלו בפס התחתון של החלון (<strong>שורת המצב</strong>). אם מופיעים שם <strong>ממוצע</strong>, <strong>ספירה</strong> ו<strong>סכום</strong>, אקסל הבין שאלה מספרים. אם מופיעה רק <strong>ספירה</strong>, הוא רואה שם טקסט.</p></div></aside>
+<aside class="callout callout--tip" aria-label="משולש ירוק קטן בפינת התא" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>משולש ירוק קטן בפינת התא</p><p>אם מופיע משולש ירוק בפינה, אקסל אומר “נראה לי שיש פה מספר שנשמר כטקסט”. בוחרים את התא, לוחצים על סימן האזהרה הצהוב שמופיע לידו, ובוחרים <strong>המר למספר</strong> (Convert to Number).</p></div></aside>
+<h2 id="מקלידים-מספרים-בדרך-הנכונה">מקלידים מספרים בדרך הנכונה</h2>
+<p>הכלל הכי חשוב בשיעור: <strong>מקלידים רק את המספר. את כל השאר מוסיפים בעיצוב.</strong></p>
+<ul>
+<li><strong>מחיר:</strong> מקלידים <code>50</code>, לא <strong>50 ש“ח</strong>. את סימן השקל נוסיף עוד מעט בעיצוב.</li>
+<li><strong>שבר עשרוני:</strong> עם נקודה: <code>6.5</code>.</li>
+<li><strong>מספר שלילי:</strong> עם מינוס לפניו: <code>-200</code>.</li>
+<li><strong>אחוז:</strong> אפשר להקליד ישר עם הסימן: <code>17%</code>. אקסל שומר את זה כ-0.17 ומציג 17%.</li>
+<li><strong>אלפים:</strong> אפשר להקליד <code>1240</code> או <code>1,240</code>. אקסל מבין את שניהם.</li>
+</ul>
+<aside class="callout callout--warning" aria-label="מספר טלפון נעלם לו האפס?" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>מספר טלפון נעלם לו האפס?</p><p>אם תקלידו <code>0521234567</code>, אקסל יראה מספר וימחק את האפס שבהתחלה. למספרי טלפון, תעודות זהות ומיקודים, שאיתם לא מחשבים, הקלידו <strong>גרש</strong> לפני המספר: <code>&#39;0521234567</code>. הגרש לא יופיע בתא, והאפס יישאר.</p></div></aside>
+<h2 id="תאריכים">תאריכים</h2>
+<ol>
+<li>מקלידים יום, חודש ושנה עם לוכסנים ביניהם: <code>15/3/2026</code>.</li>
+<li>לוחצים <strong>Enter</strong>. אם התאריך נצמד לימין והופך ל-<code>15/03/2026</code> (עם אפס לפני החודש), אקסל הבין שזה תאריך.</li>
+<li>רוצים את התאריך של היום? <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>;</kbd></span> (המקש שעליו כתוב ף במקלדת עברית).</li>
+</ol>
+<aside class="callout callout--warning" aria-label="יום וחודש התהפכו?" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>יום וחודש התהפכו?</p><p>אקסל קורא תאריכים לפי הגדרות האזור של Windows. אם המחשב מוגדר לארצות הברית, <code>5/3/2026</code> יהיה 3 במאי ולא 5 במרץ. בודקים כך: מקלידים <code>13/3/2026</code>. אם הוא נצמד לשמאל (טקסט), ההגדרות הפוכות. משנים בהגדרות Windows: <strong>שעה ושפה</strong> ← <strong>אזור</strong> (Time &amp; Language ← Region), ובוחרים <strong>ישראל</strong>.</p></div></aside>
+<h3 id="למה-מופיע-">למה מופיע #####?</h3>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-02/hashes.png" alt="עמודת תאריכים צרה שבה כל התאים מציגים ##### במקום תאריכים" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>אל דאגה, שום דבר לא נמחק. <strong>#####</strong> פירושו: “העמודה צרה מדי, אין לי מקום להציג את המספר”. מרחיבים את העמודה, והכול חוזר.</p>
+<h2 id="רוחב-עמודה-וגובה-שורה">רוחב עמודה וגובה שורה</h2>
+<ul>
+<li><strong>בגרירה:</strong> מעבירים את העכבר לקו שבין שתי אותיות של עמודות (למשל בין <code>B</code> ל-<code>C</code>). הסמן הופך לחץ דו-כיווני. לוחצים וגוררים.</li>
+<li><strong>בלחיצה כפולה (הכי מומלץ):</strong> לחיצה כפולה על אותו קו. אקסל מתאים את הרוחב בדיוק לתוכן הכי ארוך בעמודה. זה נקרא <strong>התאמה אוטומטית</strong> (AutoFit).</li>
+<li><strong>כמה עמודות ביחד:</strong> בוחרים כמה אותיות של עמודות (גרירה על הכותרות), ואז לחיצה כפולה על אחד הקווים ביניהן.</li>
+</ul>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-02/autofit.png" alt="העכבר על הקו שבין כותרות העמודות B ו-C, הסמן בצורת חץ דו-כיווני" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>גובה שורה עובד בדיוק אותו דבר, על הקו שבין מספרי השורות.</p>
+<h2 id="מילוי-אוטומטי-גוררים-פעם-אחת-אקסל-ממשיך-לבד">מילוי אוטומטי: גוררים פעם אחת, אקסל ממשיך לבד</h2>
+<p>בפינה התחתונה של התא שבחרתם יש ריבוע ירוק קטנטן. זו <strong>ידית המילוי</strong> (Fill Handle). בגיליון מימין לשמאל היא בפינה <strong>השמאלית</strong> התחתונה.</p>
+<ol>
+<li>הקלידו <code>1</code> בתא <code>A4</code> ו-<code>2</code> בתא <code>A5</code>.</li>
+<li>בחרו את שני התאים (גרירה מ-<code>A4</code> ל-<code>A5</code>).</li>
+<li>העבירו את העכבר לידית המילוי. הסמן הופך לפלוס שחור דק.</li>
+<li>גררו למטה עד <code>A13</code>. אקסל ממשיך: 3, 4, 5… עד 10.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-02/fill-handle.png" alt="התאים A4 ו-A5 בחורים עם המספרים 1 ו-2. בזמן הגרירה של ידית המילוי מופיעה מסגרת ירוקה עד A13, ולידה תווית קטנה עם המספר 10" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>מה עוד אקסל יודע להמשיך?</p>
+<ul>
+<li><strong>תאריכים:</strong> הקלידו תאריך אחד וגררו. כל תא יקבל את היום הבא.</li>
+<li><strong>ימים וחודשים:</strong> <strong>ינואר</strong> ← פברואר, מרץ… (וגם <code>January</code> באנגלית).</li>
+<li><strong>טקסט עם מספר:</strong> <strong>שבוע 1</strong> ← שבוע 2, שבוע 3…</li>
+<li><strong>טקסט רגיל:</strong> אם תגררו מילה, היא פשוט תועתק לכל התאים.</li>
+</ul>
+<aside class="callout callout--tip" aria-label="טריק הלחיצה הכפולה" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>טריק הלחיצה הכפולה</p><p>יש כבר נתונים בעמודה שליד? לחיצה כפולה על ידית המילוי ממלאת לבד עד סוף הטבלה, בלי לגרור.</p></div></aside>
+<h2 id="מעצבים-טקסט-גופן-גודל-צבע">מעצבים טקסט: גופן, גודל, צבע</h2>
+<p>כל כלי העיצוב נמצאים בכרטיסייה <strong>בית</strong> (Home). קודם <strong>בוחרים</strong> את התאים, ורק אחר כך לוחצים על כפתור העיצוב.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-02/home-font-group.png" alt="כרטיסיית בית ברצועת הכלים, עם קבוצת גופן מסומנת: שם הגופן, גודל, מודגש, נטוי, קו תחתון, גבולות, צבע מילוי וצבע גופן" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<table>
+<thead>
+<tr>
+<th>מה</th>
+<th>כפתור (בקבוצת <strong>גופן</strong>)</th>
+<th>קיצור</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>מודגש</td>
+<td><strong>B</strong> (Bold)</td>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>B</kbd></span></td>
+</tr>
+<tr>
+<td>נטוי</td>
+<td><strong>I</strong> (Italic)</td>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>I</kbd></span></td>
+</tr>
+<tr>
+<td>קו תחתון</td>
+<td><strong>U</strong> (Underline)</td>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>U</kbd></span></td>
+</tr>
+<tr>
+<td>גודל אותיות</td>
+<td>תיבת <strong>גודל גופן</strong> (Font Size)</td>
+<td></td>
+</tr>
+<tr>
+<td>צבע האותיות</td>
+<td><strong>צבע גופן</strong> (Font Color), A עם פס צבע</td>
+<td></td>
+</tr>
+<tr>
+<td>צבע הרקע של התא</td>
+<td><strong>צבע מילוי</strong> (Fill Color), דלי צבע</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<aside class="callout callout--tip" aria-label="החץ הקטן ליד הכפתור" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>החץ הקטן ליד הכפתור</p><p>ליד כפתורי הצבע יש חץ קטן. לחיצה על הכפתור עצמו צובעת בצבע האחרון שבחרתם. לחיצה על החץ פותחת את כל הצבעים.</p></div></aside>
+<h2 id="יישור-גלישת-טקסט-ומיזוג">יישור, גלישת טקסט ומיזוג</h2>
+<p>בקבוצה <strong>יישור</strong> (Alignment):</p>
+<ul>
+<li><strong>יישור לימין / למרכז / לשמאל:</strong> קובע לאיזה צד התוכן נצמד. כותרות של עמודות נראות טוב במרכז.</li>
+<li><strong>גלישת טקסט</strong> (Wrap Text): טקסט ארוך יורד לשורה הבאה בתוך אותו תא, במקום לגלוש לתאים שלידו.</li>
+<li><strong>מיזוג ומרכוז</strong> (Merge &amp; Center): מאחד כמה תאים לתא אחד גדול. שימושי לכותרת מעל הטבלה.</li>
+</ul>
+<aside class="callout callout--warning" aria-label="מיזוג: רק לכותרת הראשית" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>מיזוג: רק לכותרת הראשית</p><p>תאים ממוזגים מפריעים אחר כך למיון, לסינון ולהעתקה. השתמשו במיזוג רק לכותרת שמעל הטבלה, אף פעם לא בתוך הנתונים.</p></div></aside>
+<h2 id="גבולות-קווים-שהופכים-רשימה-לטבלה">גבולות: קווים שהופכים רשימה לטבלה</h2>
+<p>הקווים האפורים שרואים במסך <strong>לא מודפסים</strong>. כדי שיהיו קווים אמיתיים, מוסיפים <strong>גבולות</strong> (Borders):</p>
+<ol>
+<li>בחרו את כל הטבלה, כולל שורת הכותרות.</li>
+<li>בכרטיסייה <strong>בית</strong>, לחצו על החץ שליד כפתור <strong>הגבולות</strong> (Borders).</li>
+<li>בחרו <strong>כל הגבולות</strong> (All Borders).</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-02/borders-menu.png" alt="תפריט הגבולות פתוח מתחת לכפתור הגבולות, והאפשרות 'כל הגבולות' מסומנת" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h2 id="עיצוב-מספרים-אותו-מספר-מראה-אחר">עיצוב מספרים: אותו מספר, מראה אחר</h2>
+<p>זה החלק הכי חשוב בשיעור. <strong>עיצוב מספר</strong> (Number Format) משנה רק את <strong>הדרך שבה המספר מוצג</strong>. הערך עצמו לא משתנה.</p>
+<p>בכרטיסייה <strong>בית</strong>, בקבוצה <strong>מספר</strong> (Number), יש תיבה נפתחת ועוד כמה כפתורים:</p>
+<table>
+<thead>
+<tr>
+<th>ערך בתא</th>
+<th>עיצוב</th>
+<th>מה רואים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>680</code></td>
+<td><strong>מטבע</strong> (Currency)</td>
+<td>‎₪ 680.00</td>
+</tr>
+<tr>
+<td><code>0.1</code></td>
+<td><strong>אחוזים</strong> (Percentage)</td>
+<td>10%</td>
+</tr>
+<tr>
+<td><code>1240</code></td>
+<td><strong>סגנון פסיק</strong> (Comma Style)</td>
+<td>1,240.00</td>
+</tr>
+<tr>
+<td><code>46096</code></td>
+<td><strong>תאריך בתבנית קצרה</strong> (Short Date)</td>
+<td>15/03/2026</td>
+</tr>
+<tr>
+<td><code>6.456</code></td>
+<td><strong>הפחת מקומות עשרוניים</strong> (Decrease Decimal)</td>
+<td>6.46</td>
+</tr>
+</tbody>
+</table>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-02/number-format-menu.png" alt="התיבה הנפתחת של תבניות המספר פתוחה, עם תצוגה מקדימה של 680 בכל תבנית: כללי, מספר, מטבע, חשבונאות, תאריך בתבנית קצרה, אחוזים ועוד" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="איך רואים את הערך האמיתי?" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>איך רואים את הערך האמיתי?</p><p>בוחרים את התא ומסתכלים ב<strong>שורת הנוסחאות</strong>. שם רואים את המספר המלא, בלי עיגול, בלי סימן ₪ ובלי פסיקים. (אחוזים ותאריכים מופיעים שם עדיין כאחוז וכתאריך, כדי שיהיה נוח לקרוא אותם.)</p></div></aside>
+<aside class="callout callout--tip" aria-label="תאריך הוא מספר בתחפושת" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>תאריך הוא מספר בתחפושת</p><p>שימו לב לשורה של <code>46096</code> בטבלה: לאקסל, כל תאריך הוא מספר הימים מאז 1 בינואר 1900. לכן אפשר לחשב איתו, למשל כמה ימים יש עד המשכורת. נעשה את זה בשיעור 7.</p></div></aside>
+<h3 id="כל-האפשרויות-במקום-אחד-ctrl1">כל האפשרויות במקום אחד: Ctrl+1</h3>
+<p><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>1</kbd></span> פותח את החלון <strong>עיצוב תאים</strong> (Format Cells). יש בו לשוניות לכל סוגי העיצוב: מספר, יישור, גופן, גבול, מילוי. אותו חלון נפתח גם מלחיצה ימנית על תא ← <strong>עיצוב תאים</strong>.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-02/format-cells-dialog.png" alt="חלון עיצוב תאים פתוח על הלשונית מספר, והקטגוריה מטבע בחורה עם סימן ₪" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h2 id="מברשת-העיצוב-מעתיקים-עיצוב-בלחיצה">מברשת העיצוב: מעתיקים עיצוב בלחיצה</h2>
+<p>עיצבתם תא אחד יפה ורוצים אותו עיצוב בתאים אחרים?</p>
+<ol>
+<li>בחרו את התא המעוצב.</li>
+<li>בכרטיסייה <strong>בית</strong>, לחצו על <strong>מברשת עיצוב</strong> (Format Painter). הסמן הופך למכחול.</li>
+<li>בחרו (או גררו על) התאים שרוצים לעצב. זהו.</li>
+</ol>
+<p>לחיצה <strong>כפולה</strong> על המברשת משאירה אותה פעילה, כדי לצבוע כמה אזורים. מסיימים עם <strong>Esc</strong>.</p>
+<p>רוצים להתחיל מחדש? בוחרים את התאים ← <strong>בית</strong> ← <strong>נקה</strong> (Clear, סמל של מחק) ← <strong>נקה עיצובים</strong> (Clear Formats). התוכן נשאר, העיצוב נמחק.</p>
+<h2 id="טבלה-מקצועית-ב-5-צעדים">טבלה מקצועית ב-5 צעדים</h2>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-02/before-after.png" alt="השוואה: מצד אחד טבלת תקציב אפורה בלי עיצוב, ומהצד השני אותה טבלה עם כותרת מודגשת, שורת כותרות בירוק, סכומים בשקלים וגבולות" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<ol>
+<li><strong>כותרת ברורה</strong> מעל הטבלה: מודגשת וגדולה יותר.</li>
+<li><strong>שורת כותרות בולטת:</strong> מודגשת, עם צבע רקע אחד.</li>
+<li><strong>רוחב עמודות מותאם</strong>, כך שהכול נקרא בלי #####.</li>
+<li><strong>מספרים בתבנית נכונה:</strong> שקלים, אחוזים, תאריכים. אותו מספר ספרות אחרי הנקודה בכל העמודה.</li>
+<li><strong>גבולות</strong> סביב הנתונים.</li>
+</ol>
+<aside class="callout callout--tip" aria-label="פחות זה יותר" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>פחות זה יותר</p><p>טבלה טובה משתמשת בצבע אחד או שניים בלבד. אם הכול צבעוני, שום דבר לא בולט.</p></div></aside>
+<h2 id="קיצורי-מקלדת-לשיעור-הזה">קיצורי מקלדת לשיעור הזה</h2>
+<table>
+<thead>
+<tr>
+<th>מקשים</th>
+<th>מה זה עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>B</kbd></span></td>
+<td>מודגש</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>I</kbd></span></td>
+<td>נטוי</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>U</kbd></span></td>
+<td>קו תחתון</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>1</kbd></span></td>
+<td>חלון עיצוב תאים</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>;</kbd></span></td>
+<td>התאריך של היום</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>D</kbd></span></td>
+<td>העתקת התא שמעל לתאים שבחרתם</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Enter</kbd></span></td>
+<td>שורה חדשה בתוך אותו תא</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פינת-ה-ai">פינת ה-AI</h2>
+<p>בשיעור הזה ה-AI יעזור לנו בשלושה דברים: לייצר נתוני תרגול, לתכנן עיצוב, ולפתור בעיות של “למה זה נראה ככה”.</p>
+<h3 id="1-נתוני-תרגול-בשנייה">1. נתוני תרגול בשנייה</h3>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-mstjj9n" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span><script type="module">async function e(e){try{return await navigator.clipboard.writeText(e),!0}catch{try{let t=document.createElement(`textarea`);t.value=e,t.setAttribute(`readonly`,``),t.style.position=`fixed`,t.style.opacity=`0`,document.body.appendChild(t),t.select();let n=document.execCommand(`copy`);return t.remove(),n}catch{return!1}}}function t(){document.querySelectorAll(`[data-copy-target]`).forEach(t=>{if(t.dataset.bound)return;t.dataset.bound=`1`;let n=t.querySelector(`.copy-label`),r=t.parentElement?.querySelector(`.copy-status`),i=n?.textContent??`העתק`;t.addEventListener(`click`,async()=>{let a=document.getElementById(t.dataset.copyTarget);if(!a)return;let o=await e((a.innerText||a.textContent||``).trim());n&&(n.textContent=o?`הועתק!`:`לא הצלחתי להעתיק`),r&&(r.textContent=o?`הטקסט הועתק ללוח`:`ההעתקה נכשלה. סמנו את הטקסט והעתיקו עם Ctrl+C`),t.dataset.copied=String(o),window.setTimeout(()=>{n&&(n.textContent=i),t.dataset.copied=`false`},2e3)})})}t();</script></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>טבלה לתרגול</p><div class="ai-prompt-text" id="p-mstjj9n" data-astro-cid-ruphkt7c><p>צור לי טבלה לתרגול באקסל: תקציב משפחתי לחודש אפריל 2026, עם 12 שורות.
+העמודות: תאריך (בפורמט 15/4/2026), קטגוריה (מזון, דיור, תחבורה, חשבונות, בילויים), תיאור קצר, סכום בשקלים.
+הסכומים: מספרים בלבד, בלי סימן ₪ ובלי מילים. הצג את התוצאה כטבלה שאפשר להעתיק ולהדביק באקסל.</p></div></div>
+<p>מעתיקים את הטבלה מהצ’אט (סימון ואז <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>C</kbd></span>), בוחרים את <code>A1</code> באקסל ומדביקים (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>V</kbd></span>). כל ערך נכנס לתא משלו.</p>
+<h3 id="2-תוכנית-עיצוב">2. תוכנית עיצוב</h3>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-jvbzid6" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>איך לעצב את הטבלה שלי</p><div class="ai-prompt-text" id="p-jvbzid6" data-astro-cid-ruphkt7c><p>יש לי באקסל 365 בעברית טבלה של הוצאות חודשיות: כותרת בתא A1, כותרות עמודות בשורה 3 (מס’, תאריך, קטגוריה, תיאור, סכום), ו-10 שורות נתונים.
+הצע לי עיצוב נקי ומקצועי, בלי יותר משני צבעים. תן לי רשימה של צעדים, ולכל צעד כתוב בדיוק על אילו תאים לבחור ועל איזה כפתור ללחוץ, עם שם הכפתור בעברית ובאנגלית.</p></div></div>
+<div class="ai-answer" data-astro-cid-zq4w6i7h><p class="ai-answer-title" data-astro-cid-zq4w6i7h><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-zq4w6i7h><path d="M4 5h16v11H9l-5 4z" data-astro-cid-zq4w6i7h></path></svg>דוגמה לתשובה שתקבלו</p><div class="ai-answer-body" data-astro-cid-zq4w6i7h><p>הנה תוכנית ב-6 צעדים:</p><ol>
+<li><strong>כותרת:</strong> בחר את A1, לחץ <strong>מודגש (Bold)</strong> ושנה את <strong>גודל הגופן (Font Size)</strong> ל-16.</li>
+<li><strong>שורת הכותרות:</strong> בחר A3:E3, לחץ <strong>מודגש</strong>, ובחר <strong>צבע מילוי (Fill Color)</strong> ירוק כהה ו<strong>צבע גופן (Font Color)</strong> לבן.</li>
+<li><strong>סכומים:</strong> בחר את עמודת הסכום ובחר בקבוצה <strong>מספר (Number)</strong> את התבנית <strong>מטבע (Currency)</strong>…</li>
+</ol></div></div>
+<h3 id="3-למה-זה-נראה-ככה">3. “למה זה נראה ככה?”</h3>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-n5xghjt" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>פתרון בעיה</p><div class="ai-prompt-text" id="p-n5xghjt" data-astro-cid-ruphkt7c><p>באקסל 365 בעברית הקלדתי בתא [מה הקלדתם, למשל: 0521234567], ובתא מופיע [מה מופיע, למשל: 521234567].
+למה זה קורה, ואיך מתקנים את זה? הסבר בפשטות, צעד אחר צעד.</p></div></div>
+<p>ואם יש לכם <strong>Copilot</strong> באקסל, אפשר לבקש ממנו ישירות בתוך הקובץ: “הדגש את שורת הכותרות ועצב את עמודת הסכום כשקלים”. אחרי ש-Copilot מבצע, בדקו מה בדיוק השתנה. תמיד אפשר לבטל עם <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Z</kbd></span>.</p>
+<h3 id="איך-בודקים-שה-ai-לא-טעה">איך בודקים שה-AI לא טעה</h3>
+<ol>
+<li><strong>נתונים שה-AI ייצר:</strong> אחרי ההדבקה, בדקו שהסכומים והתאריכים נצמדים <strong>לימין</strong>. אם הם קפצו לשמאל, אקסל קיבל אותם כטקסט. לרוב זה בגלל סימן ₪ או מילים שה-AI הוסיף למרות הבקשה.</li>
+<li><strong>תאריכים:</strong> ודאו שהיום והחודש לא התהפכו. תאריך כמו 4/5 יכול להיות 4 במאי או 5 באפריל.</li>
+<li><strong>שמות כפתורים:</strong> אם כפתור שה-AI תיאר לא קיים, חפשו אותו בתיבת החיפוש (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Q</kbd></span>) בשם האנגלי.</li>
+<li><strong>שינויים של Copilot:</strong> בדקו את התוצאה לפני שאתם ממשיכים. לא מתאים? <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Z</kbd></span>.</li>
+</ol>
+<aside class="callout callout--warning" aria-label="נתונים אמיתיים" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>נתונים אמיתיים</p><p>אם אתם מבקשים מ-AI לעצב טבלה אמיתית, אפשר לתאר את המבנה שלה (שמות העמודות) בלי להדביק את הנתונים עצמם. כך לא משתפים מידע אישי או של לקוחות.</p></div></aside>
+<h2 id="תרגיל-התקציב-המשפחתי">תרגיל: התקציב המשפחתי</h2>
+<section class="exercise" aria-labelledby="exercise-title" data-astro-cid-uuxinsbd><div class="exercise-head" data-astro-cid-uuxinsbd><div data-astro-cid-uuxinsbd><p class="exercise-kicker" data-astro-cid-uuxinsbd>עכשיו תורכם · כ-15 דקות</p><h3 id="exercise-title" data-astro-cid-uuxinsbd>מסדרים ומעצבים תקציב חודשי</h3></div><a class="btn btn--accent" href="/excel-ai-course/downloads/lesson-02-practice.xlsx" download data-astro-cid-uuxinsbd><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-uuxinsbd><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-uuxinsbd></path></svg>הורדת קובץ התרגול<span class="file-name" dir="ltr" data-astro-cid-uuxinsbd>lesson-02-practice.xlsx</span></a></div><div class="exercise-body" data-astro-cid-uuxinsbd><p>בקובץ יש גיליון <strong>תקציב מרץ</strong> עם הוצאות של משפחה, בלי שום עיצוב, וגיליון <strong>משימות</strong>.
+התא <code>E16</code> כבר מחשב לבד את סך ההוצאות (נלמד איך בשיעור הבא).</p><ol>
+<li>בחרו את <code>A1</code> (הכותרת). עשו אותה מודגשת (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>B</kbd></span>) ובגודל 16. אחר כך בחרו את <code>A1:E1</code> ולחצו <strong>מיזוג ומרכוז</strong>.</li>
+<li>עצבו את שורת הכותרות <code>A3:E3</code>: מודגש, צבע מילוי ירוק כהה וצבע גופן לבן.</li>
+<li>בעמודה B מופיע #####. לחצו לחיצה כפולה על הקו שבין כותרות העמודות <code>B</code> ו-<code>C</code>.</li>
+<li>בעמודה A יש רק 1 ו-2. בחרו את <code>A4:A5</code> וגררו את ידית המילוי עד <code>A13</code>.</li>
+<li>בחרו את <code>E4:E16</code> ועצבו אותם כ<strong>מטבע</strong> (₪).</li>
+<li>הוסיפו הוצאה בשורה 14: בתא <code>A14</code> הקלידו 11, בתא <code>B14</code> את התאריך 28/3/2026, בתא <code>C14</code> <strong>חשבונות</strong>, בתא <code>D14</code> <strong>אינטרנט</strong> ובתא <code>E14</code> את הסכום 99. ודאו שהתאריך נצמד לימין.</li>
+<li>בתא <code>E19</code> כתוב 0.1. עצבו אותו כ<strong>אחוזים</strong>, כך שיופיע 10%.</li>
+<li>בחרו את <code>A3:E14</code> והוסיפו <strong>כל הגבולות</strong>.</li>
+<li>מה הסכום עכשיו בתא <code>E16</code>? הקלידו אותו (כמספר בלבד) בגיליון <strong>משימות</strong>, בתא <code>C13</code>.</li>
+<li>שמרו את הקובץ בשם <strong>תקציב-מרץ-2026</strong>.</li>
+</ol></div></section>
+<details class="solution" data-astro-cid-43d74g3l><summary data-astro-cid-43d74g3l><span class="sol-icon" aria-hidden="true" data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M6 9l6 6 6-6" data-astro-cid-43d74g3l></path></svg></span><span data-astro-cid-43d74g3l>הצגת הפתרון</span><span class="sol-hint" data-astro-cid-43d74g3l>(נסו קודם לבד 🙂)</span></summary><div class="solution-body" data-astro-cid-43d74g3l><ul>
+<li><strong>משימה 3:</strong> אחרי ההרחבה מופיעים תאריכים, מ-01/03/2026 ועד 25/03/2026.</li>
+<li><strong>משימה 4:</strong> בעמודה A מופיעים המספרים 1 עד 10.</li>
+<li><strong>משימה 6:</strong> התאריך 28/03/2026 נצמד לימין, כלומר אקסל זיהה אותו כתאריך. בשורה 14, ב-<code>A14</code>, אפשר גם להמשיך את ידית המילוי עד 11.</li>
+<li><strong>משימה 7:</strong> <code>E19</code> מציג <strong>10%</strong>. בשורת הנוסחאות רואים 10%, אבל לאקסל הערך הוא 0.1.</li>
+<li><strong>משימה 9:</strong> הסכום לפני ההוספה היה 9,697 ₪. אחרי הוספת האינטרנט (99 ₪) הוא <strong>9,796 ₪</strong>. בתא <code>C13</code> צריך להיות <strong>9796</strong>.</li>
+</ul><p>התא <code>E16</code> מחשב את הסכום עם הנוסחה:</p><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-sosatyw" dir="ltr" data-astro-cid-ggshasbz>=SUM(E4:E15)</code><button type="button" class="copy-btn" data-copy-target="f-sosatyw" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>מחברת את כל הסכומים מ-E4 ועד E15. לכן הוצאה חדשה בשורה 14 נכנסה לסכום לבד.</figcaption></figure><p>הסכום לא השתנה? בדקו שהקלדתם 99 בלי מילים או סימנים, ושהוא נצמד לימין.</p><a class="btn btn--ghost" href="/excel-ai-course/downloads/lesson-02-solution.xlsx" download data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-43d74g3l></path></svg>הורדת קובץ הפתרון <span class="file-name" dir="ltr" data-astro-cid-43d74g3l>lesson-02-solution.xlsx</span></a></div></details>
+<h2 id="טעויות-נפוצות-ואיך-מתקנים-אותן">טעויות נפוצות ואיך מתקנים אותן</h2>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הקלדתי מחיר, והסכום לא כולל אותו</p><div class="mistake-body" data-astro-cid-vargjwmc><p>כנראה המספר נשמר כטקסט, למשל כי הקלדתם <strong>99 ש“ח</strong> או רווח לפני המספר. אם הוא קפץ לשמאל, מחקו והקלידו רק <code>99</code>. אם יש משולש ירוק, השתמשו ב<strong>המר למספר</strong>.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>עיצבתי כאחוז ויצא 1000%</p><div class="mistake-body" data-astro-cid-vargjwmc><p>הקלדתם <code>10</code> ואז עיצבתם כאחוז, ואקסל הכפיל ב-100. פתרון: הקלידו את האחוז עם הסימן (<code>10%</code>), או הקלידו <code>0.1</code> ואז עצבו.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>המספר מופיע עם 2 ספרות אחרי הנקודה, אבל החישוב נראה לא מדויק</p><div class="mistake-body" data-astro-cid-vargjwmc><p>העיצוב מעגל רק את <strong>התצוגה</strong>. הערך המלא עדיין בתא (רואים אותו בשורת הנוסחאות), ובו משתמשים בחישובים. זה תקין, ולא טעות של אקסל.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>לחצתי על מיזוג ואיבדתי נתונים</p><div class="mistake-body" data-astro-cid-vargjwmc><p>כשממזגים תאים שיש בכולם תוכן, אקסל משאיר רק את התוכן של התא הראשון. לחצו מיד <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Z</kbd></span>. ממזגים רק כשרק בתא אחד יש תוכן.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>גררתי את ידית המילוי וכל התאים קיבלו את אותו מספר</p><div class="mistake-body" data-astro-cid-vargjwmc><p>בחרתם רק תא אחד. בחרו <strong>שני</strong> תאים עם תחילת הרצף (1 ו-2) ואז גררו. אפשר גם ללחוץ על הכפתור הקטן שמופיע בסוף הגרירה, <strong>אפשרויות מילוי אוטומטי</strong> (Auto Fill Options), ולבחור <strong>מלא סדרה</strong> (Fill Series).</p></div></div></div><section class="quiz quiz--print" data-astro-cid-t35we56s><h2 data-astro-cid-t35we56s>בוחן קצר</h2><ol class="quiz-list" data-astro-cid-t35we56s><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>בגיליון בעברית הקלדתם בתא 250 ש&quot;ח, והתוכן נצמד לצד שמאל של התא. מה זה אומר?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> אקסל זיהה את התוכן כמספר</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> התא מעוצב כמטבע</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> אקסל חושב שזה טקסט</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> התא מעוצב כתאריך</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>בתא מופיע</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> למחוק את התאריך ולהקליד אותו שוב</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> ללחוץ Ctrl+Z</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> להרחיב את העמודה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> לשנות את הגופן</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>בתא כתוב 0.1, ועיצבתם אותו כאחוז. מה יוצג?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> 0.1%</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> 1%</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> 100%</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> 10%</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>בחרתם את התאים 1 ו-2 בעמודה, וגררתם את ידית המילוי 8 תאים למטה. מה יקרה?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> אקסל ימשיך את הרצף 3, 4, 5... עד 10</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> כל התאים יתמלאו ב-1</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> כל התאים יתמלאו ב-2</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> שום דבר, צריך להקליד כל מספר לבד</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>איך הכי נכון להקליד בתא מחיר של 50 שקלים?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> 50 ש&quot;ח</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> 50, ואחר כך לעצב את התא כמטבע (₪)</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> חמישים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> 50 שקל</li></ul></li></ol><h3 data-astro-cid-t35we56s>תשובות</h3><ol class="quiz-answers" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ג. אקסל חושב שזה טקסט</strong> – בגיליון מימין לשמאל, מספרים ותאריכים נצמדים לימין. טקסט שמתחיל בספרה או באות באנגלית נצמד לשמאל. מספר שקפץ לשמאל = אקסל רואה בו טקסט, כאן בגלל המילה ש״ח.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ג. להרחיב את העמודה</strong> – ##### אומר שהעמודה צרה מדי כדי להציג את המספר או התאריך. לחיצה כפולה על הקו שבין כותרות העמודות מרחיבה אותה בדיוק לגודל הנכון.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ד. 10%</strong> – עיצוב אחוז מכפיל את התצוגה ב-100: 0.1 מוצג כ-10%. הערך עצמו לא השתנה, רק הדרך שבה הוא מוצג.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>א. אקסל ימשיך את הרצף 3, 4, 5... עד 10</strong> – כשבוחרים שני מספרים, אקסל מבין את הקפיצה ביניהם (כאן 1) וממשיך את הרצף.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. 50, ואחר כך לעצב את התא כמטבע (₪)</strong> – מקלידים רק את המספר, ואת סימן השקל מוסיפים בעיצוב. אם מקלידים מילים ליד המספר, אקסל רואה בו טקסט ולא יוכל לחשב איתו.</li></ol></section><script type="module">document.querySelectorAll(`[data-quiz]`).forEach(e=>{let t=Number(e.dataset.total),n=e.querySelector(`.quiz-score`),r=()=>{let r=[...e.querySelectorAll(`.quiz-q`)],i=r.filter(e=>e.dataset.state),a=r.filter(e=>e.dataset.state===`right`).length;n&&i.length===t&&(n.textContent=a===t?`מושלם! ${a} מתוך ${t} 🎉`:`ענית נכון על ${a} מתוך ${t}. אפשר לחזור לשאלות ולנסות שוב.`)};e.querySelectorAll(`.quiz-q`).forEach(e=>{let t=Number(e.dataset.answer),n=e.querySelector(`.q-feedback`),i=e.querySelector(`.fb-status`);e.addEventListener(`change`,a=>{let o=a.target,s=Number(o.value),c=s===t;e.dataset.state=c?`right`:`wrong`,e.querySelectorAll(`.q-opt`).forEach((e,n)=>{e.classList.toggle(`is-right`,c&&n===t),e.classList.toggle(`is-wrong`,!c&&n===s)}),i.textContent=c?`✓ נכון!`:`✗ לא בדיוק. נסו שוב, או קראו את ההסבר:`,n.hidden=!1,n.classList.toggle(`is-right`,c),r()})})});</script><section class="p-summary"><h2>מה למדנו</h2><ul><li>יש שלושה סוגי נתונים עיקריים - טקסט, מספר ותאריך. בגיליון בעברית מספרים ותאריכים נצמדים לימין. &quot;מספר&quot; שנצמד לשמאל הוא בעצם טקסט.</li><li>מקלידים מספרים &quot;נקיים&quot;, בלי מילים וסימנים. שקלים, אחוזים ופסיקים מוסיפים בעיצוב.</li><li>תאריך מקלידים עם לוכסנים, למשל 15/3/2026.</li><li>לחיצה כפולה על הקו שבין כותרות העמודות מתאימה את הרוחב לתוכן.</li><li>ידית המילוי (הריבוע הקטן בפינת הבחירה) ממשיכה רצפים של מספרים, תאריכים וימים.</li><li>בכרטיסייה בית מעצבים גופן, צבע, יישור, גבולות ותבנית מספר. Ctrl+1 פותח את כל האפשרויות.</li><li>עיצוב משנה רק את המראה, לא את הערך. בשורת הנוסחאות רואים את המספר המלא, בלי עיגול.</li><li>מברשת העיצוב מעתיקה עיצוב מתא אחד לאחרים.</li></ul></section></main><script>
+      document.querySelectorAll('details').forEach((el) => el.setAttribute('open', ''));
+    </script></body></html>

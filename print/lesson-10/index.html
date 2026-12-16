@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="pdf-filename" content="lesson-10-validation.pdf"><meta name="pdf-header" content="שיעור 10: אימות נתונים, רשימות נפתחות והגנה"><title>שיעור 10: אימות נתונים, רשימות נפתחות והגנה – גרסה להדפסה</title><link rel="stylesheet" href="/excel-ai-course/_astro/lessons.B-fsUUDZ.css"><link rel="stylesheet" href="/excel-ai-course/_astro/mdx.9mPdILRB.css"><style>.print-page{background:#fff}.print-page .sheet{max-width:48rem;margin:0 auto;padding:1.5rem}.print-page .copy-btn,.print-page .sol-hint,.print-page .sol-icon{display:none!important}.print-page .exercise .btn{min-height:0;color:var(--green-800);background:0 0;border:0;padding:0;font-size:.95rem}.print-page .exercise .btn svg{display:none}.print-page .exercise .btn:before{content:"קובץ התרגול להורדה באתר: ";font-weight:400}.print-page .exercise .btn{font-size:0}.print-page .exercise .btn:before,.print-page .exercise .btn .file-name{font-size:.95rem}.print-page .solution-body .btn{display:none}.p-head{border-bottom:3px solid var(--green-700);margin-bottom:1.5rem;padding-bottom:1rem}.p-brand{color:var(--green-800);align-items:center;gap:.5rem;font-weight:800;display:flex}.p-meta{color:var(--ink-soft);margin:.75rem 0 .25rem}.p-desc{color:var(--ink-soft);font-size:1.1em}.p-goals{background:var(--green-50);border-radius:var(--radius-sm);padding:.6rem 1rem .2rem}.p-goals h2{border:0;margin:0 0 .3rem;padding:0;font-size:1.1rem}.p-goals ul,.p-summary ul{padding-inline-start:1.3rem}.p-summary{border-top:3px solid var(--green-700);margin-top:2rem}@media print{.print-page .sheet{max-width:none;padding:0}.print-page h1{font-size:24pt}.print-page h2{margin-top:1.4rem;font-size:16pt}.print-page .shot-ph-body{min-height:0;padding:.6rem}}
+.kbd-combo[data-astro-cid-7vv3zwgx]{white-space:nowrap;unicode-bidi:isolate;align-items:center;gap:.15rem;display:inline-flex}.kbd-combo[data-astro-cid-7vv3zwgx]>span[data-astro-cid-7vv3zwgx]{color:var(--ink-soft);font-size:.8em}
+</style></head><body class="print-page"><main class="sheet"><header class="p-head"><div class="p-brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="9" fill="#0e6b3a"></rect><path d="M8 15h24M8 24h24M17 8v24" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"></path><rect x="17.75" y="15.75" width="14.25" height="8.25" fill="#f2a541" rx="1"></rect><path d="M30.5 4.5l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#ffffff"></path></svg> אקסל חכם עם AI</div><p class="p-meta">שיעור 10 מתוך 15 · משך משוער: כ-50 דקות</p><h1>אימות נתונים, רשימות נפתחות והגנה</h1><p class="p-desc">מונעים טעויות הקלדה לפני שהן קורות - רשימות נפתחות, טווחי מספרים ותאריכים, הודעות עזרה ושגיאה, איתור נתונים לא חוקיים, והגנה על הגיליון והנוסחאות.</p><div class="p-goals"><h2>בסוף השיעור תדעו:</h2><ul><li>ליצור רשימה נפתחת בתא, מרשימה שמקלידים או מטווח בגיליון אחר</li><li>להגביל תא למספרים בטווח, לתאריכים בחודש מסוים או לאורך טקסט</li><li>להוסיף הודעת קלט שמסבירה מה להקליד, והודעת שגיאה מתאימה</li><li>לכתוב כלל אימות עם נוסחה, למשל מספר שלא חוזר פעמיים</li><li>למצוא נתונים שגויים שכבר נמצאים בקובץ, עם הקף בעיגול נתונים לא חוקיים</li><li>לנעול נוסחאות ולהשאיר פתוחים רק את תאי ההקלדה, ולהגן על הגיליון ועל החוברת</li></ul></div></header><div class="prose"><h2 id="למה-לבדוק-לפני-שמקלידים">למה לבדוק לפני שמקלידים?</h2>
+<p>בשיעורים הקודמים ראיתם כמה קל לטעות: רווח מיותר (שיעור 7), מק“ט שגוי (שיעור 8), תאריך שנשמר כטקסט. ואם כמה אנשים ממלאים את אותו קובץ, הטעויות מתרבות: אחד כותב <strong>נסיעות</strong>, השני <strong>נסיעה</strong>, והשלישי <strong>מונית</strong>. אחר כך <code>SUMIFS</code> כבר לא סופרת נכון.</p>
+<p><strong>אימות נתונים</strong> (Data Validation) הוא שומר בכניסה לתא. מחליטים מראש מה מותר להקליד בתא: רק ערך מרשימה, רק מספר בטווח, רק תאריך בחודש מסוים. כל ערך אחר נעצר עם הודעה.</p>
+<p>נעבוד עם דוח הוצאות של צוות קטן: מספר קבלה, תאריך, עובד, קטגוריה, סכום, אמצעי תשלום והערה. הרשימות המותרות (קטגוריות, עובדים, אמצעי תשלום) נמצאות בגיליון נפרד בשם <strong>רשימות</strong>.</p>
+<p>הכול נמצא במקום אחד: <strong>נתונים</strong> ← <strong>אימות נתונים</strong> (Data ← Data Validation).</p>
+<h2 id="רשימה-נפתחת">רשימה נפתחת</h2>
+<h3 id="רשימה-מטווח-בגיליון">רשימה מטווח בגיליון</h3>
+<ol>
+<li>בגיליון <strong>הוצאות</strong>, בחרו את תאי הקטגוריה, <code>D2:D40</code>. בוחרים גם שורות ריקות, בשביל הוצאות שעוד יוקלדו.</li>
+<li><strong>נתונים</strong> ← <strong>אימות נתונים</strong>. נפתח חלון עם שלוש לשוניות. אנחנו בלשונית <strong>הגדרות</strong> (Settings).</li>
+<li>ב<strong>אפשר</strong> (Allow) בחרו <strong>רשימה</strong> (List).</li>
+<li>לחצו בתיבה <strong>מקור</strong> (Source), עברו לגיליון <strong>רשימות</strong> ובחרו את <code>A2:A5</code>. אקסל כותב את שם הגיליון ואת הטווח, עם $. בגלל השילוב של עברית ואנגלית, הכתובת בתיבה נראית מבולגנת ונחתכת. זה רק בתצוגה, והטווח נשמר נכון.</li>
+<li>ודאו ש<strong>רשימה נפתחת בתוך תא</strong> (In-cell dropdown) מסומן. <strong>אישור</strong>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-10/dv-dialog-list.png" alt="חלון אימות נתונים בלשונית הגדרות: באפשר נבחר רשימה, בתיבת המקור טווח מגיליון רשימות, ושתי תיבות הסימון התעלם מתא ריק ורשימה נפתחת בתוך תא מסומנות" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>עכשיו לחצו על תא בעמודה D. ליד התא מופיע חץ קטן. לוחצים עליו, או על <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>↓</kbd></span>, ובוחרים מהרשימה.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-10/dropdown-in-cell.png" alt="תא בעמודת הקטגוריה עם רשימה נפתחת פתוחה: נסיעות, אוכל, ציוד, משרד" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h3 id="רשימה-שמקלידים-ישירות">רשימה שמקלידים ישירות</h3>
+<p>לרשימה קצרה שלא משתנה, אפשר להקליד את הערכים ישר בתיבה <strong>מקור</strong>, עם פסיק ביניהם: <strong>אשראי,מזומן,העברה</strong>. כך עשינו בעמודת אמצעי התשלום, <code>F2:F40</code>.</p>
+<aside class="callout callout--tip" aria-label="רשימה שגדלה לבד" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>רשימה שגדלה לבד</p><p>כשהמקור הוא טווח קבוע (<code>A2:A5</code>), קטגוריה חדשה בשורה 6 לא תופיע ברשימה. הפתרון: הפכו את הרשימה לטבלה (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>T</kbd></span>, שיעור 4), ותנו לעמודה <strong>שם מוגדר</strong>: <strong>נוסחאות</strong> ← <strong>הגדר שם</strong> (Formulas ← Define Name), שם <strong>קטגוריות</strong>, והטווח: עמודת הטבלה. במקור של האימות כתבו סימן שווה ואת השם:</p><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-q7lpimp" dir="ltr" data-astro-cid-ggshasbz>=<span class="w" data-astro-cid-ggshasbz>קטגוריות</span></code><button type="button" class="copy-btn" data-copy-target="f-q7lpimp" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span><script type="module">async function e(e){try{return await navigator.clipboard.writeText(e),!0}catch{try{let t=document.createElement(`textarea`);t.value=e,t.setAttribute(`readonly`,``),t.style.position=`fixed`,t.style.opacity=`0`,document.body.appendChild(t),t.select();let n=document.execCommand(`copy`);return t.remove(),n}catch{return!1}}}function t(){document.querySelectorAll(`[data-copy-target]`).forEach(t=>{if(t.dataset.bound)return;t.dataset.bound=`1`;let n=t.querySelector(`.copy-label`),r=t.parentElement?.querySelector(`.copy-status`),i=n?.textContent??`העתק`;t.addEventListener(`click`,async()=>{let a=document.getElementById(t.dataset.copyTarget);if(!a)return;let o=await e((a.innerText||a.textContent||``).trim());n&&(n.textContent=o?`הועתק!`:`לא הצלחתי להעתיק`),r&&(r.textContent=o?`הטקסט הועתק ללוח`:`ההעתקה נכשלה. סמנו את הטקסט והעתיקו עם Ctrl+C`),t.dataset.copied=String(o),window.setTimeout(()=>{n&&(n.textContent=i),t.dataset.copied=`false`},2e3)})})}t();</script></div></figure><p>מעכשיו כל שורה חדשה בטבלה נכנסת לרשימה.</p></div></aside>
+<h2 id="מספרים-תאריכים-וטקסט">מספרים, תאריכים וטקסט</h2>
+<p>באותו חלון, ב<strong>אפשר</strong>, יש עוד סוגים:</p>
+<table>
+<thead>
+<tr>
+<th>אפשר</th>
+<th>למה זה טוב</th>
+<th>דוגמה בדוח ההוצאות</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>מספר שלם</strong> (Whole number)</td>
+<td>כמויות, מספר משתתפים</td>
+<td>-</td>
+</tr>
+<tr>
+<td><strong>עשרוני</strong> (Decimal)</td>
+<td>סכומים, מחירים, אחוזים</td>
+<td>סכום בין 0 ל-5,000</td>
+</tr>
+<tr>
+<td><strong>תאריך</strong> (Date)</td>
+<td>תאריך בתוך תקופה</td>
+<td>בין 01/05/2026 ל-31/05/2026</td>
+</tr>
+<tr>
+<td><strong>אורך טקסט</strong> (Text length)</td>
+<td>הערות קצרות, תעודת זהות של 9 ספרות</td>
+<td>הערה עד 50 תווים</td>
+</tr>
+<tr>
+<td><strong>מותאם אישית</strong> (Custom)</td>
+<td>כל תנאי שאפשר לכתוב בנוסחה</td>
+<td>מספר קבלה שלא חוזר</td>
+</tr>
+</tbody>
+</table>
+<p>למשל, לעמודת הסכום:</p>
+<ol>
+<li>בחרו את <code>E2:E40</code> ← <strong>נתונים</strong> ← <strong>אימות נתונים</strong>.</li>
+<li><strong>אפשר</strong>: <strong>עשרוני</strong>. <strong>נתונים</strong> (Data): <strong>בין</strong> (between).</li>
+<li><strong>מינימום</strong>: 0. <strong>מקסימום</strong>: 5000. <strong>אישור</strong>.</li>
+</ol>
+<aside class="callout callout--tip" aria-label="גבול שמשתנה" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>גבול שמשתנה</p><p>במקום מספר קבוע, אפשר לכתוב במינימום או במקסימום הפניה לתא, כמו <code>=$K$9</code>. משנים את התא, והאימות משתנה איתו. זה אותו רעיון כמו בעיצוב מותנה.</p></div></aside>
+<h2 id="הודעת-קלט-והתראת-שגיאה">הודעת קלט והתראת שגיאה</h2>
+<h3 id="הודעת-קלט-מסבירים-לפני-שמקלידים">הודעת קלט: מסבירים לפני שמקלידים</h3>
+<p>בלשונית <strong>הודעת קלט</strong> (Input Message) כותבים כותרת וטקסט קצר. ההודעה מופיעה כשלוחצים על התא, עוד לפני שמקלידים. למשל: כותרת <strong>סכום</strong>, טקסט <strong>סכום בשקלים, בלי מע“מ, עד 5,000 שקל.</strong></p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-10/input-message.png" alt="תא בעמודת הסכום בחור, ומתחתיו מלבן צהבהב קטן עם הכותרת סכום וההסבר סכום בשקלים, בלי מע״מ, עד 5,000 שקל" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h3 id="התראת-שגיאה-מה-קורה-כשמקלידים-לא-נכון">התראת שגיאה: מה קורה כשמקלידים לא נכון</h3>
+<p>בלשונית <strong>התראת שגיאה</strong> (Error Alert) בוחרים <strong>סגנון</strong> וכותבים הודעה ברורה. לא “ערך שגוי”, אלא מה לעשות: <strong>הסכום חייב להיות בין 0 ל-5,000. הוצאה גדולה יותר? פנו לרינה.</strong></p>
+<table>
+<thead>
+<tr>
+<th>סגנון</th>
+<th>מה קורה</th>
+<th>מתי מתאים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>עצור</strong> (Stop)</td>
+<td>אי אפשר להשאיר את הערך. רק <strong>נסה שנית</strong> או <strong>ביטול</strong></td>
+<td>ערך שחייב להיות מהרשימה</td>
+</tr>
+<tr>
+<td><strong>אזהרה</strong> (Warning)</td>
+<td>שואל “להמשיך?” ואפשר לאשר</td>
+<td>ערך חריג אבל אפשרי, כמו סכום גבוה</td>
+</tr>
+<tr>
+<td><strong>מידע</strong> (Information)</td>
+<td>רק מודיע, והערך נשאר</td>
+<td>תזכורת עדינה</td>
+</tr>
+</tbody>
+</table>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-10/error-alert.png" alt="חלון שגיאה של אקסל עם סמל X אדום, הכותרת סכום לא תקין, ההודעה שכתבנו, והכפתורים נסה שנית וביטול" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h2 id="כלל-עם-נוסחה-מספר-קבלה-שלא-חוזר">כלל עם נוסחה: מספר קבלה שלא חוזר</h2>
+<p><strong>מותאם אישית</strong> (Custom) מקבל נוסחה. אם הנוסחה מחזירה TRUE, הערך תקין. אם FALSE, הוא נעצר. כמו בעיצוב מותנה, כותבים אותה <strong>לתא הראשון</strong> בטווח.</p>
+<p>בחרו את <code>A2:A40</code> ← <strong>אפשר</strong>: <strong>מותאם אישית</strong> ← <strong>נוסחה</strong>:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-2018lsd" dir="ltr" data-astro-cid-ggshasbz>=COUNTIF($A$2:$A$40,A2)=1</code><button type="button" class="copy-btn" data-copy-target="f-2018lsd" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>המספר בתא מופיע בעמודה בדיוק פעם אחת. הטווח נעול, התא A2 לא.</figcaption></figure>
+<p><code>COUNTIF</code> משיעור 6 סופרת כמה פעמים המספר מופיע. אם מקלידים מספר קבלה שכבר קיים, הספירה היא 2, והאימות עוצר.</p>
+<aside class="callout callout--warning" aria-label="האימות לא בודק את מה שכבר כתוב" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>האימות לא בודק את מה שכבר כתוב</p><p>אימות נתונים בודק רק הקלדות <strong>חדשות</strong>. ערכים שגויים שהיו בעמודה לפני שהוספתם את הכלל נשארים, בלי שום סימן. ועוד דבר: <strong>הדבקה</strong> (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>V</kbd></span>) מתא אחר מחליפה גם את כלל האימות של התא. כך נכנסים ערכים שגויים בלי לשים לב.</p></div></aside>
+<h2 id="מוצאים-את-מה-שכבר-שגוי">מוצאים את מה שכבר שגוי</h2>
+<p><strong>נתונים</strong> ← החץ שליד <strong>אימות נתונים</strong> ← <strong>הקף בעיגול נתונים לא חוקיים</strong> (Circle Invalid Data). אקסל מקיף כל תא שלא עומד בכלל שלו בעיגול אדום.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-10/circle-invalid.png" alt="גיליון ההוצאות עם עיגולים אדומים סביב כמה תאים: סכום שלילי, סכום גבוה מאוד, תאריך מאפריל, קטגוריה שלא ברשימה, אמצעי תשלום שלא ברשימה ושני מספרי קבלה זהים" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>מתקנים את התא, והעיגול נעלם. <strong>נקה מעגלי אימות</strong> (Clear Validation Circles) מסתיר את כל העיגולים בבת אחת. העיגולים לא נשמרים בקובץ.</p>
+<h2 id="הגנה-נועלים-נוסחאות-משאירים-מקום-להקליד">הגנה: נועלים נוסחאות, משאירים מקום להקליד</h2>
+<p>בצד של דוח ההוצאות יש סיכום לפי קטגוריה עם <code>SUMIFS</code>. מישהו מקליד בטעות מספר על הנוסחה, והסיכום כבר לא אמיתי. <strong>הגנה על גיליון</strong> (Protect Sheet) מונעת את זה.</p>
+<p>ההגנה עובדת בשני שלבים, וזה החלק שמבלבל:</p>
+<ol>
+<li><strong>כל תא באקסל “נעול” כברירת מחדל.</strong> אבל הנעילה לא עושה כלום עד שמגינים על הגיליון.</li>
+<li>לכן קודם <strong>פותחים</strong> את התאים שמותר להקליד בהם, ורק אחר כך מגינים.</li>
+</ol>
+<h3 id="שלב-1-פותחים-את-תאי-ההקלדה">שלב 1: פותחים את תאי ההקלדה</h3>
+<ol>
+<li>בחרו את <code>A2:G40</code>, האזור שבו מקלידים הוצאות.</li>
+<li><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>1</kbd></span> (עיצוב תאים) ← לשונית <strong>הגנה</strong> (Protection).</li>
+<li>בטלו את הסימון ב<strong>נעול</strong> (Locked). <strong>אישור</strong>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-10/format-cells-protection.png" alt="חלון עיצוב תאים בלשונית הגנה, עם שתי תיבות סימון: נעול (לא מסומן) ומוסתר (לא מסומן), והסבר שנעילה פועלת רק אחרי הגנה על הגיליון" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h3 id="שלב-2-מגינים-על-הגיליון">שלב 2: מגינים על הגיליון</h3>
+<ol>
+<li><strong>סקירה</strong> ← <strong>הגנת גיליון</strong> (Review ← Protect Sheet).</li>
+<li>התיבה <strong>סיסמה להסרת הגנת גיליון</strong> לא חובה. בלי סיסמה, ההגנה שומרת מטעויות, ואפשר להסיר אותה בלחיצה.</li>
+<li>ברשימה <strong>אפשר לכל המשתמשים בגיליון עבודה זה לבצע</strong> בחרו מה עוד מותר. אם רוצים שאפשר יהיה לסנן, סמנו גם <strong>השתמש בסינון אוטומטי</strong> (Use AutoFilter).</li>
+<li><strong>אישור</strong>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-10/protect-sheet-dialog.png" alt="חלון הגנה על גיליון: תיבת סיסמה ריקה, ורשימת הרשאות שבה מסומנים בחר תאים נעולים ובחר תאים לא נעולים" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>עכשיו נסו להקליד בתא של הסיכום. אקסל מודיע שהתא מוגן. בתאי ההוצאות, לעומת זאת, אפשר להקליד כרגיל. כדי לערוך שוב את הנוסחאות: <strong>סקירה</strong> ← <strong>הסרת הגנת גיליון</strong> (Unprotect Sheet).</p>
+<aside class="callout callout--tip" aria-label="להסתיר גם את הנוסחה" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>להסתיר גם את הנוסחה</p><p>בלשונית <strong>הגנה</strong> יש גם <strong>מוסתר</strong> (Hidden). תא נעול ומוסתר בגיליון מוגן מציג את התוצאה, אבל שורת הנוסחאות נשארת ריקה.</p></div></aside>
+<h3 id="הגנה-על-חוברת-העבודה">הגנה על חוברת העבודה</h3>
+<p><strong>סקירה</strong> ← <strong>הגנת חוברת עבודה</strong> (Protect Workbook) שומר על <strong>המבנה</strong>: אי אפשר למחוק, להוסיף, לשנות שם או להסתיר גיליונות. זה מתאים לגיליון <strong>רשימות</strong>, שהרשימות הנפתחות תלויות בו.</p>
+<aside class="callout callout--warning" aria-label="הגנה היא לא סוד" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>הגנה היא לא סוד</p><ul>
+<li><strong>סיסמה שנשכחה לא חוזרת.</strong> אם בחרתם סיסמה, שמרו אותה במקום בטוח.</li>
+<li>הגנה על גיליון שומרת מ<strong>טעויות</strong>, לא מאנשים שרוצים לראות את הנתונים. מי שפותח את הקובץ רואה הכול.</li>
+<li>לקובץ סודי באמת: <strong>קובץ</strong> ← <strong>מידע</strong> ← <strong>הגן על חוברת עבודה</strong> ← <strong>הצפן באמצעות סיסמה</strong> (File ← Info ← Encrypt with Password). בלי הסיסמה, הקובץ לא נפתח בכלל.</li>
+</ul></div></aside>
+<h2 id="קיצורי-מקלדת-לשיעור-הזה">קיצורי מקלדת לשיעור הזה</h2>
+<table>
+<thead>
+<tr>
+<th>מקשים</th>
+<th>מה זה עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>↓</kbd></span></td>
+<td>בתא עם רשימה נפתחת: פתיחת הרשימה</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>V</kbd></span></td>
+<td>הדבקה. שימו לב: מחליפה גם את כלל האימות של התא</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>1</kbd></span></td>
+<td>עיצוב תאים, ובו לשונית הגנה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פינת-ה-ai">פינת ה-AI</h2>
+<h3 id="1-כלל-אימות-עם-נוסחה">1. כלל אימות עם נוסחה</h3>
+<p>הכללים הפשוטים (רשימה, מספר, תאריך) לא צריכים AI. הנוסחאות של <strong>מותאם אישית</strong> כן:</p>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-snfirsn" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>נוסחה לאימות נתונים</p><div class="ai-prompt-text" id="p-snfirsn" data-astro-cid-ruphkt7c><p>אני באקסל 365 בעברית. בגיליון הוצאות, בעמודה A מספר קבלה (שורות 2 עד 40), בעמודה B תאריך, בעמודה E סכום.
+אני רוצה כלל אימות נתונים מסוג מותאם אישית לעמודה E: סכום מעל 1,000 מותר רק אם בעמודה G (הערה) כתוב משהו.
+תן לי את הנוסחה, לאיזה טווח לבחור, ואיזה סגנון של התראת שגיאה מתאים. שמות הכפתורים בעברית ובאנגלית.</p></div></div>
+<div class="ai-answer" data-astro-cid-zq4w6i7h><p class="ai-answer-title" data-astro-cid-zq4w6i7h><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-zq4w6i7h><path d="M4 5h16v11H9l-5 4z" data-astro-cid-zq4w6i7h></path></svg>דוגמה לתשובה שתקבלו</p><div class="ai-answer-body" data-astro-cid-zq4w6i7h><p>בחרו את <code>E2:E40</code> ← <strong>נתונים ← אימות נתונים (Data Validation)</strong> ← <strong>אפשר: מותאם אישית (Custom)</strong>:</p><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-f5wtplf" dir="ltr" data-astro-cid-ggshasbz>=OR(E2&lt;=1000,G2&lt;&gt;<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;&quot;</span></bdi>)</code><button type="button" class="copy-btn" data-copy-target="f-f5wtplf" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div></figure><p>הסכום תקין אם הוא עד 1,000, <strong>או</strong> אם יש הערה. <code>E2</code> ו-<code>G2</code> בלי $, כדי שכל שורה תבדוק את עצמה.</p><p>סגנון מתאים: <strong>עצור</strong> (Stop), עם ההודעה: “סכום מעל 1,000 דורש הסבר בעמודת ההערה”.</p></div></div>
+<h3 id="2-רשימות-תלויות">2. רשימות תלויות</h3>
+<p>רוצים שהרשימה בעמודה אחת תשתנה לפי מה שנבחר בעמודה אחרת (בוחרים <strong>ציוד</strong>, ומקבלים רק פריטי ציוד)? זה נקרא <strong>רשימה נפתחת תלויה</strong>. בקשו מה-AI: “איך בונים רשימה נפתחת תלויה באקסל 365 עם טבלאות ושמות מוגדרים, צעד אחר צעד”. התשובה תכלול כנראה את הפונקציה <code>INDIRECT</code>.</p>
+<h3 id="3-עם-copilot-באקסל">3. עם Copilot באקסל</h3>
+<p>Copilot יכול להסביר כלל קיים או להציע איזה אימות מתאים לכל עמודה. את החלון עצמו (נתונים ← אימות נתונים) עדיין כדאי לפתוח ולבדוק בעיניים.</p>
+<h3 id="איך-בודקים-שה-ai-לא-טעה">איך בודקים שה-AI לא טעה</h3>
+<ol>
+<li><strong>נסו בתא קודם.</strong> כתבו את הנוסחה בתא ריק בשורה 2 וגררו. TRUE לכל ערך תקין, FALSE לכל ערך שגוי?</li>
+<li><strong>נסו להקליד ערך שגוי.</strong> האימות עוצר אותו? ההודעה ברורה?</li>
+<li><strong>נסו ערך גבולי.</strong> בדיוק 1,000, בדיוק 5,000, תא ריק.</li>
+<li><strong>הקף בעיגול נתונים לא חוקיים</strong> על הנתונים הקיימים. העיגולים במקומות הנכונים?</li>
+</ol>
+<h2 id="תרגיל-דוח-הוצאות-של-צוות">תרגיל: דוח הוצאות של צוות</h2>
+<section class="exercise" aria-labelledby="exercise-title" data-astro-cid-uuxinsbd><div class="exercise-head" data-astro-cid-uuxinsbd><div data-astro-cid-uuxinsbd><p class="exercise-kicker" data-astro-cid-uuxinsbd>עכשיו תורכם · כ-25 דקות</p><h3 id="exercise-title" data-astro-cid-uuxinsbd>שומרים על דוח ההוצאות נקי</h3></div><a class="btn btn--accent" href="/excel-ai-course/downloads/lesson-10-practice.xlsx" download data-astro-cid-uuxinsbd><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-uuxinsbd><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-uuxinsbd></path></svg>הורדת קובץ התרגול<span class="file-name" dir="ltr" data-astro-cid-uuxinsbd>lesson-10-practice.xlsx</span></a></div><div class="exercise-body" data-astro-cid-uuxinsbd><p>בגיליון <strong>הוצאות</strong> יש 12 הוצאות של מאי 2026, וכמה מהן שגויות. הרשימות המותרות בגיליון <strong>רשימות</strong>. משמאל לטבלה יש סיכום לפי קטגוריה.</p><ol>
+<li>בחרו את <code>D2:D40</code> ← <strong>אימות נתונים</strong> ← <strong>רשימה</strong>, והמקור: <code>A2:A5</code> בגיליון <strong>רשימות</strong> (קטגוריות).</li>
+<li>בחרו את <code>C2:C40</code> ← <strong>רשימה</strong> מ-<code>B2:B5</code> בגיליון <strong>רשימות</strong> (עובדים).</li>
+<li>בחרו את <code>F2:F40</code> ← <strong>רשימה</strong> שמקלידים: <strong>אשראי,מזומן,העברה</strong>.</li>
+<li>בחרו את <code>E2:E40</code> ← <strong>עשרוני</strong> בין 0 ל-5000. הוסיפו הודעת קלט והתראת שגיאה.</li>
+<li>בחרו את <code>B2:B40</code> ← <strong>תאריך</strong> בין 01/05/2026 ל-31/05/2026.</li>
+<li>בחרו את <code>A2:A40</code> ← <strong>מותאם אישית</strong>, עם הנוסחה של מספר קבלה שלא חוזר (למעלה).</li>
+<li><strong>הקף בעיגול נתונים לא חוקיים</strong>. כמה תאים מוקפים? כתבו בגיליון <strong>משימות</strong>, בתא <code>C11</code>.</li>
+<li>איזה מספר קבלה מופיע פעמיים? כתבו בתא <code>C12</code>.</li>
+<li>איזו קטגוריה בטבלה לא נמצאת ברשימה? כתבו בתא <code>C13</code>.</li>
+<li>כמה הוצאות על נסיעות לפי הסיכום? כתבו בתא <code>C14</code>. למה המספר הזה חשוד?</li>
+<li>בחרו את <code>A2:G40</code> ← <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>1</kbd></span> ← <strong>הגנה</strong> ← בטלו <strong>נעול</strong>. אחר כך <strong>סקירה</strong> ← <strong>הגנת גיליון</strong>, בלי סיסמה. נסו להקליד בתא <code>K3</code>.</li>
+<li><strong>סקירה</strong> ← <strong>הגנת חוברת עבודה</strong>. נסו למחוק את הגיליון <strong>רשימות</strong>.</li>
+<li>שמרו בשם <strong>הוצאות-מאי</strong>.</li>
+</ol></div></section>
+<details class="solution" data-astro-cid-43d74g3l><summary data-astro-cid-43d74g3l><span class="sol-icon" aria-hidden="true" data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M6 9l6 6 6-6" data-astro-cid-43d74g3l></path></svg></span><span data-astro-cid-43d74g3l>הצגת הפתרון</span><span class="sol-hint" data-astro-cid-43d74g3l>(נסו קודם לבד 🙂)</span></summary><div class="solution-body" data-astro-cid-43d74g3l><p>בקובץ הפתרון שישה כללי אימות (בחרו תא ← <strong>אימות נתונים</strong> כדי לראות כל אחד):</p><table>
+<thead>
+<tr>
+<th>טווח</th>
+<th>אפשר</th>
+<th>הגדרה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A2:A40</code></td>
+<td>מותאם אישית</td>
+<td>הנוסחה של <code>COUNTIF</code> (למעלה)</td>
+</tr>
+<tr>
+<td><code>B2:B40</code></td>
+<td>תאריך</td>
+<td>בין 01/05/2026 ל-31/05/2026</td>
+</tr>
+<tr>
+<td><code>C2:C40</code></td>
+<td>רשימה</td>
+<td>עובדים מגיליון רשימות</td>
+</tr>
+<tr>
+<td><code>D2:D40</code></td>
+<td>רשימה</td>
+<td>קטגוריות מגיליון רשימות</td>
+</tr>
+<tr>
+<td><code>E2:E40</code></td>
+<td>עשרוני</td>
+<td>בין 0 ל-5,000, עם הודעת קלט ושגיאה</td>
+</tr>
+<tr>
+<td><code>F2:F40</code></td>
+<td>רשימה</td>
+<td>אשראי, מזומן, העברה</td>
+</tr>
+</tbody>
+</table><ul>
+<li><strong>משימה 7:</strong> <strong>7</strong> תאים מוקפים: מספר הקבלה R105 פעמיים, תאריך מאפריל, קטגוריה <strong>כיבוד</strong>, סכום שלילי (מינוס 45), סכום של 7,800 ואמצעי תשלום <strong>ביט</strong>.</li>
+<li><strong>משימה 8:</strong> <strong>R105</strong>. שתי קבלות שונות קיבלו אותו מספר, ולכן שתיהן מוקפות.</li>
+<li><strong>משימה 9:</strong> <strong>כיבוד</strong>. אולי זה אוכל, ואולי צריך להוסיף קטגוריה. שואלים, לא מנחשים.</li>
+<li><strong>משימה 10:</strong> <strong>8,245</strong>. 7,800 מהם הם הוצאה אחת, שכנראה הוקלדה עם אפס מיותר (780).</li>
+</ul><p>הגיליון <strong>הוצאות</strong> מוגן בלי סיסמה: <code>A2:G40</code> פתוחים להקלדה, והסיכום נעול. גם מבנה החוברת מוגן. את הערכים השגויים לא תיקנו בכוונה, כדי שתוכלו לראות את העיגולים. בדוח אמיתי, מתקנים כל אחד מהם מול העובד.</p><a class="btn btn--ghost" href="/excel-ai-course/downloads/lesson-10-solution.xlsx" download data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-43d74g3l></path></svg>הורדת קובץ הפתרון <span class="file-name" dir="ltr" data-astro-cid-43d74g3l>lesson-10-solution.xlsx</span></a></div></details>
+<h2 id="טעויות-נפוצות-ואיך-מתקנים-אותן">טעויות נפוצות ואיך מתקנים אותן</h2>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הוספתי אימות, ועדיין יש ערכים שגויים בעמודה</p><div class="mistake-body" data-astro-cid-vargjwmc><p>האימות לא בודק ערכים שהיו לפניו, ולא עוצר הדבקה. הריצו <strong>הקף בעיגול נתונים לא חוקיים</strong> ותקנו את מה שמוקף.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הרשימה הנפתחת לא מראה פריט חדש</p><div class="mistake-body" data-astro-cid-vargjwmc><p>המקור הוא טווח קבוע, והפריט החדש נוסף מתחתיו. הרחיבו את המקור, או השתמשו בטבלה עם שם מוגדר (ראו “רשימה שגדלה לבד”).</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הגנתי על הגיליון, ועכשיו אי אפשר להקליד בכלל</p><div class="mistake-body" data-astro-cid-vargjwmc><p>דילגתם על שלב 1. <strong>הסרת הגנת גיליון</strong>, בחרו את תאי ההקלדה, <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>1</kbd></span> ← <strong>הגנה</strong> ← בטלו <strong>נעול</strong>, והגנו שוב.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הרשימה מציגה שורות ריקות</p><div class="mistake-body" data-astro-cid-vargjwmc><p>המקור כולל תאים ריקים בסוף. קצרו את הטווח בתיבה <strong>מקור</strong>, או השתמשו בטבלה.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>שכחתי את הסיסמה</p><div class="mistake-body" data-astro-cid-vargjwmc><p>אין דרך רשמית לשחזר אותה. לכן, בקבצים של צוות, הגנה בלי סיסמה בדרך כלל מספיקה. היא שומרת מטעויות, וזה מה שרצינו.</p></div></div></div><section class="quiz quiz--print" data-astro-cid-t35we56s><h2 data-astro-cid-t35we56s>בוחן קצר</h2><ol class="quiz-list" data-astro-cid-t35we56s><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>מה עושה אימות נתונים (Data Validation)?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> מתקן לבד טעויות הקלדה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> מגביל מה מותר להקליד בתא, ומציג הודעה כשמקלידים משהו אחר</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> צובע תאים לפי הערך שלהם</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> מוחק שורות כפולות</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>הוספתם אימות לעמודה שכבר יש בה נתונים. מה יקרה לערכים השגויים שכבר שם?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> אקסל ימחק אותם</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> אקסל יתקן אותם</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> הם יישארו, ואפשר למצוא אותם עם הקף בעיגול נתונים לא חוקיים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> הקובץ לא יישמר</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>באיזה סגנון של הודעת שגיאה המשתמש יכול בכל זאת להשאיר ערך לא חוקי, אחרי שאלה?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> עצור (Stop)</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> אזהרה (Warning)</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> אין כזה סגנון</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> רק אם אין סיסמה</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>סימנתם את כל תאי ההקלדה, ביטלתם בהם את &#39;נעול&#39;, והגנתם על הגיליון. מה קורה עכשיו?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> אי אפשר לשנות שום תא</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> אפשר להקליד רק בתאים שביטלתם בהם &#39;נעול&#39;, והנוסחאות מוגנות</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> כל התאים פתוחים, כי ההגנה עובדת רק עם סיסמה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> הנוסחאות נמחקות</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>מה הדרך הנפוצה לעקוף אימות נתונים בלי לשים לב?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> להקליד באותיות גדולות</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> להעתיק ולהדביק לתא ערך מתא אחר</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> לשמור את הקובץ</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> לפתוח את הקובץ בנייד</li></ul></li></ol><h3 data-astro-cid-t35we56s>תשובות</h3><ol class="quiz-answers" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. מגביל מה מותר להקליד בתא, ומציג הודעה כשמקלידים משהו אחר</strong> – אימות נתונים הוא שומר בכניסה: הוא בודק כל ערך שמקלידים בתא. צביעה לפי ערך היא עיצוב מותנה (שיעור 9).</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ג. הם יישארו, ואפשר למצוא אותם עם הקף בעיגול נתונים לא חוקיים</strong> – האימות בודק רק הקלדות חדשות. כדי לראות מה כבר שגוי: נתונים ← אימות נתונים ← הקף בעיגול נתונים לא חוקיים. אקסל מקיף כל ערך כזה בעיגול אדום.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. אזהרה (Warning)</strong> – עצור לא מאפשר להמשיך. אזהרה שואלת &#39;להמשיך?&#39; ומאפשרת. מידע רק מודיע. ברירת המחדל היא עצור.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. אפשר להקליד רק בתאים שביטלתם בהם &#39;נעול&#39;, והנוסחאות מוגנות</strong> – כל תא נעול כברירת מחדל, אבל הנעילה עובדת רק אחרי הגנת גיליון. תאים שביטלתם בהם &#39;נעול&#39; נשארים פתוחים להקלדה.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. להעתיק ולהדביק לתא ערך מתא אחר</strong> – הדבקה מחליפה גם את כלל האימות של התא, וכך כל ערך נכנס. לכן מדי פעם כדאי להריץ הקף בעיגול נתונים לא חוקיים, ולהגן על הגיליון.</li></ol></section><script type="module">document.querySelectorAll(`[data-quiz]`).forEach(e=>{let t=Number(e.dataset.total),n=e.querySelector(`.quiz-score`),r=()=>{let r=[...e.querySelectorAll(`.quiz-q`)],i=r.filter(e=>e.dataset.state),a=r.filter(e=>e.dataset.state===`right`).length;n&&i.length===t&&(n.textContent=a===t?`מושלם! ${a} מתוך ${t} 🎉`:`ענית נכון על ${a} מתוך ${t}. אפשר לחזור לשאלות ולנסות שוב.`)};e.querySelectorAll(`.quiz-q`).forEach(e=>{let t=Number(e.dataset.answer),n=e.querySelector(`.q-feedback`),i=e.querySelector(`.fb-status`);e.addEventListener(`change`,a=>{let o=a.target,s=Number(o.value),c=s===t;e.dataset.state=c?`right`:`wrong`,e.querySelectorAll(`.q-opt`).forEach((e,n)=>{e.classList.toggle(`is-right`,c&&n===t),e.classList.toggle(`is-wrong`,!c&&n===s)}),i.textContent=c?`✓ נכון!`:`✗ לא בדיוק. נסו שוב, או קראו את ההסבר:`,n.hidden=!1,n.classList.toggle(`is-right`,c),r()})})});</script><section class="p-summary"><h2>מה למדנו</h2><ul><li>אימות נתונים: נתונים ← אימות נתונים. בודק כל הקלדה חדשה בתא.</li><li>רשימה נפתחת - אפשר ← רשימה. המקור הוא ערכים מופרדים בפסיק, או טווח בגיליון אחר (עם $).</li><li>אפשר גם: מספר שלם, עשרוני, תאריך, אורך טקסט, ומותאם אישית (נוסחה שמחזירה TRUE לערך תקין).</li><li>הודעת קלט מסבירה מה להקליד. התראת שגיאה - עצור, אזהרה או מידע.</li><li>האימות לא בודק נתונים ישנים ולא עוצר הדבקה. הקף בעיגול נתונים לא חוקיים מוצא אותם.</li><li>הגנה בשני שלבים: מבטלים &#39;נעול&#39; בתאי ההקלדה (Ctrl+1 ← הגנה), ואז סקירה ← הגנת גיליון.</li><li>הגנת חוברת עבודה שומר על הגיליונות עצמם. הגנה היא לא הצפנה - לקובץ סודי משתמשים בהצפנה עם סיסמה.</li></ul></section></main><script>
+      document.querySelectorAll('details').forEach((el) => el.setAttribute('open', ''));
+    </script></body></html>

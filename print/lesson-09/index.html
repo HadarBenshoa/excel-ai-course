@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="pdf-filename" content="lesson-09-conditional-formatting.pdf"><meta name="pdf-header" content="שיעור 9: עיצוב מותנה"><title>שיעור 9: עיצוב מותנה – גרסה להדפסה</title><link rel="stylesheet" href="/excel-ai-course/_astro/lessons.B-fsUUDZ.css"><link rel="stylesheet" href="/excel-ai-course/_astro/mdx.9mPdILRB.css"><style>.print-page{background:#fff}.print-page .sheet{max-width:48rem;margin:0 auto;padding:1.5rem}.print-page .copy-btn,.print-page .sol-hint,.print-page .sol-icon{display:none!important}.print-page .exercise .btn{min-height:0;color:var(--green-800);background:0 0;border:0;padding:0;font-size:.95rem}.print-page .exercise .btn svg{display:none}.print-page .exercise .btn:before{content:"קובץ התרגול להורדה באתר: ";font-weight:400}.print-page .exercise .btn{font-size:0}.print-page .exercise .btn:before,.print-page .exercise .btn .file-name{font-size:.95rem}.print-page .solution-body .btn{display:none}.p-head{border-bottom:3px solid var(--green-700);margin-bottom:1.5rem;padding-bottom:1rem}.p-brand{color:var(--green-800);align-items:center;gap:.5rem;font-weight:800;display:flex}.p-meta{color:var(--ink-soft);margin:.75rem 0 .25rem}.p-desc{color:var(--ink-soft);font-size:1.1em}.p-goals{background:var(--green-50);border-radius:var(--radius-sm);padding:.6rem 1rem .2rem}.p-goals h2{border:0;margin:0 0 .3rem;padding:0;font-size:1.1rem}.p-goals ul,.p-summary ul{padding-inline-start:1.3rem}.p-summary{border-top:3px solid var(--green-700);margin-top:2rem}@media print{.print-page .sheet{max-width:none;padding:0}.print-page h1{font-size:24pt}.print-page h2{margin-top:1.4rem;font-size:16pt}.print-page .shot-ph-body{min-height:0;padding:.6rem}}
+.kbd-combo[data-astro-cid-7vv3zwgx]{white-space:nowrap;unicode-bidi:isolate;align-items:center;gap:.15rem;display:inline-flex}.kbd-combo[data-astro-cid-7vv3zwgx]>span[data-astro-cid-7vv3zwgx]{color:var(--ink-soft);font-size:.8em}
+</style></head><body class="print-page"><main class="sheet"><header class="p-head"><div class="p-brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="9" fill="#0e6b3a"></rect><path d="M8 15h24M8 24h24M17 8v24" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"></path><rect x="17.75" y="15.75" width="14.25" height="8.25" fill="#f2a541" rx="1"></rect><path d="M30.5 4.5l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#ffffff"></path></svg> אקסל חכם עם AI</div><p class="p-meta">שיעור 9 מתוך 15 · משך משוער: כ-50 דקות</p><h1>עיצוב מותנה</h1><p class="p-desc">אקסל צובע לבד את מה שחשוב - מוצרים שנגמרים, תאריכים שעוברים, ערכים כפולים. כללי סימון, סרגלי נתונים, סרגלי צבעים, וכלל עם נוסחה שצובע שורה שלמה.</p><div class="p-goals"><h2>בסוף השיעור תדעו:</h2><ul><li>לצבוע תאים לפי ערך (גדול מ, קטן מ, בין) עם כללי סימון תאים</li><li>למצוא ערכים כפולים בלחיצה</li><li>להשתמש בסרגלי נתונים, סרגלי צבעים וערכות סמלים</li><li>לכתוב כלל עם נוסחה שצובע שורה שלמה</li><li>לניהול כללים - לראות, לערוך, לשנות סדר ולמחוק</li><li>לסנן ולמיין לפי צבע</li></ul></div></header><div class="prose"><h2 id="למה-עיצוב-מותנה">למה עיצוב מותנה?</h2>
+<p>ברשימה של 14 מוצרים אפשר לעבור בעיניים ולמצוא את מה שנגמר. ברשימה של 400 מוצרים, כבר לא. <strong>עיצוב מותנה</strong> (Conditional Formatting) הוא כלל שאומר לאקסל: “אם התא עומד בתנאי, צבע אותו”. והכי חשוב: הכלל <strong>מתעדכן לבד</strong>. משנים מספר, והצבע מופיע או נעלם.</p>
+<p>נעבוד עם רשימת המלאי של מכולת שכונתית: מק“ט, מוצר, ספק, כמות במלאי, מינימום להזמנה, תאריך תפוגה, מכירות החודש ואחוז רווח. תאריך הדוח כתוב בתא <code>K2</code>.</p>
+<p>כל הכלים נמצאים במקום אחד: <strong>בית</strong> ← <strong>עיצוב מותנה</strong> (Home ← Conditional Formatting).</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-09/cf-menu.png" alt="התפריט עיצוב מותנה בכרטיסייה בית, פתוח: כללי סימון תאים, כללי עליונים/תחתונים, סרגלי נתונים, סרגלי צבעים, ערכות סמלים, ולמטה כלל חדש, נקה כללים וניהול כללים" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h2 id="כללי-סימון-תאים">כללי סימון תאים</h2>
+<h3 id="קטן-מ-גדול-מ-בין">קטן מ, גדול מ, בין</h3>
+<p>מוצרים שתאריך התפוגה שלהם כבר עבר יקבלו אפור:</p>
+<ol>
+<li>בחרו את עמודת תאריכי התפוגה, <code>F2:F15</code>.</li>
+<li><strong>עיצוב מותנה</strong> ← <strong>כללי סימון תאים</strong> ← <strong>קטן מ…</strong> (Highlight Cells Rules ← Less Than).</li>
+<li>בתיבה הימנית <strong>לחצו על התא <code>K2</code></strong> (תאריך הדוח). אקסל כותב <code>=$K$2</code>.</li>
+<li>בתיבה השמאלית בחרו צבע. ברשימה יש כמה צבעים מוכנים (למשל <strong>מילוי אדום בהיר עם טקסט אדום כהה</strong>), אבל אין אפור. לצבע משלכם בחרו <strong>תבנית מותאמת אישית…</strong> (Custom Format) ← <strong>מילוי</strong> ← אפור.</li>
+<li><strong>אישור</strong>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-09/less-than-dialog.png" alt="חלון קטן מ: בתיבה הימנית הכתובת של תא K2 (עם סימני $), בתיבה השמאלית רשימת הצבעים פתוחה, ובגיליון מאחור תאריך אחד כבר צבוע באדום בהיר בתצוגה מקדימה" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="תא במקום מספר" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>תא במקום מספר</p><p>אם תכתבו בכלל תאריך קבוע, תצטרכו לעדכן אותו כל יום. כשהכלל מפנה לתא (<code>K2</code>), משנים רק את התא, וכל הצבעים מתעדכנים. בקובץ אמיתי, כתבו ב-<code>K2</code> את <code>=TODAY()</code> (שיעור 7).</p></div></aside>
+<p>עכשיו מוצרים שפג תוקפם <strong>בשבוע הקרוב</strong> יקבלו כתום. שוב על <code>F2:F15</code>: <strong>כללי סימון תאים</strong> ← <strong>בין…</strong> (Between). מ-<code>=$K$2</code> ועד <code>=$K$2+7</code>.</p>
+<h3 id="טקסט-תאריכים-וכפולים">טקסט, תאריכים וכפולים</h3>
+<p>באותו תפריט יש עוד כמה כללים שימושיים:</p>
+<ul>
+<li><strong>טקסט המכיל…</strong> (Text that Contains): למשל כל מוצר של ספק מסוים.</li>
+<li><strong>תאריך המתרחש…</strong> (A Date Occurring): אתמול, היום, בשבוע הבא, בחודש שעבר.</li>
+<li><strong>ערכים כפולים…</strong> (Duplicate Values): צובע כל ערך שמופיע יותר מפעם אחת.</li>
+</ul>
+<p>ברשימת המלאי, מישהו נתן בטעות לשני מוצרים את אותו מק“ט. בחרו את <code>A2:A15</code> ← <strong>ערכים כפולים</strong>. שני התאים נצבעים מיד.</p>
+<h2 id="כללים-עליונים-ותחתונים">כללים עליונים ותחתונים</h2>
+<p><strong>כללי עליונים/תחתונים</strong> (Top/Bottom Rules) צובעים לפי מיקום ולא לפי מספר קבוע:</p>
+<ul>
+<li><strong>10 הפריטים העליונים</strong> (Top 10 Items): אפשר לשנות ל-3 או ל-5.</li>
+<li><strong>10% העליונים</strong>.</li>
+<li><strong>מעל לממוצע</strong> (Above Average) / <strong>מתחת לממוצע</strong>.</li>
+</ul>
+<h2 id="סרגלי-נתונים-סרגלי-צבעים-וסמלים">סרגלי נתונים, סרגלי צבעים וסמלים</h2>
+<p>שלושת הכלים האלה לא בודקים תנאי. הם מראים את <strong>כל הטווח</strong> במבט אחד:</p>
+<table>
+<thead>
+<tr>
+<th>כלי</th>
+<th>מה רואים</th>
+<th>מתאים ל…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>סרגלי נתונים</strong> (Data Bars)</td>
+<td>פס בתוך התא, ארוך יותר למספר גדול</td>
+<td>כמויות ומכירות</td>
+</tr>
+<tr>
+<td><strong>סרגלי צבעים</strong> (Color Scales)</td>
+<td>רקע שעובר מאדום, דרך צהוב, לירוק</td>
+<td>אחוזים, ציונים, טמפרטורות</td>
+</tr>
+<tr>
+<td><strong>ערכות סמלים</strong> (Icon Sets)</td>
+<td>חצים, רמזורים, כוכבים</td>
+<td>שינוי (עלה/ירד), סטטוס</td>
+</tr>
+</tbody>
+</table>
+<p>בגיליון מימין לשמאל, סרגלי הנתונים מתחילים מצד <strong>ימין</strong> של התא וגדלים שמאלה.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-09/bars-and-scales.png" alt="עמודת מכירות החודש עם סרגלי נתונים כחולים באורכים שונים, שיוצאים מצד ימין של התא, ולידה עמודת אחוז רווח עם סרגל צבעים מאדום לירוק" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="רק הסמל, בלי המספר" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>רק הסמל, בלי המספר</p><p>בערכות סמלים ובסרגלי נתונים: <strong>עיצוב מותנה</strong> ← <strong>ניהול כללים</strong> ← <strong>עריכת כלל</strong>, וסמנו <strong>הצג סמל בלבד</strong> (Show Icon Only) או <strong>הצג סרגל בלבד</strong>. מתאים לדשבורד.</p></div></aside>
+<h2 id="כלל-עם-נוסחה-צובעים-שורה-שלמה">כלל עם נוסחה: צובעים שורה שלמה</h2>
+<p>עד עכשיו כל כלל צבע רק את התא שנבדק. אבל רוצים לצבוע את <strong>כל השורה</strong> של מוצר שהכמות שלו במלאי (D) קטנה מהמינימום (E). לזה כותבים כלל עם נוסחה:</p>
+<ol>
+<li>
+<p>בחרו את כל הנתונים, <code>A2:H15</code>, <strong>בלי</strong> שורת הכותרות.</p>
+</li>
+<li>
+<p><strong>עיצוב מותנה</strong> ← <strong>כלל חדש</strong> (New Rule).</p>
+</li>
+<li>
+<p>בחרו <strong>השתמש בנוסחה כדי לקבוע אלו תאים לעצב</strong> (Use a formula to determine which cells to format).</p>
+</li>
+<li>
+<p>כתבו את הנוסחה, <strong>כאילו לשורה הראשונה בלבד</strong>:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-4ese1rp" dir="ltr" data-astro-cid-ggshasbz>=$D2&lt;$E2</code><button type="button" class="copy-btn" data-copy-target="f-4ese1rp" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span><script type="module">async function e(e){try{return await navigator.clipboard.writeText(e),!0}catch{try{let t=document.createElement(`textarea`);t.value=e,t.setAttribute(`readonly`,``),t.style.position=`fixed`,t.style.opacity=`0`,document.body.appendChild(t),t.select();let n=document.execCommand(`copy`);return t.remove(),n}catch{return!1}}}function t(){document.querySelectorAll(`[data-copy-target]`).forEach(t=>{if(t.dataset.bound)return;t.dataset.bound=`1`;let n=t.querySelector(`.copy-label`),r=t.parentElement?.querySelector(`.copy-status`),i=n?.textContent??`העתק`;t.addEventListener(`click`,async()=>{let a=document.getElementById(t.dataset.copyTarget);if(!a)return;let o=await e((a.innerText||a.textContent||``).trim());n&&(n.textContent=o?`הועתק!`:`לא הצלחתי להעתיק`),r&&(r.textContent=o?`הטקסט הועתק ללוח`:`ההעתקה נכשלה. סמנו את הטקסט והעתיקו עם Ctrl+C`),t.dataset.copied=String(o),window.setTimeout(()=>{n&&(n.textContent=i),t.dataset.copied=`false`},2e3)})})}t();</script></div><figcaption data-astro-cid-ggshasbz>האם הכמות במלאי קטנה מהמינימום? $ לפני D ו-E, בלי $ לפני 2.</figcaption></figure>
+</li>
+<li>
+<p>לחצו <strong>עיצוב</strong> (Format) ← <strong>מילוי</strong> ← בחרו אדום בהיר ← <strong>אישור</strong> ← <strong>אישור</strong>.</p>
+</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-09/formula-rule-dialog.png" alt="חלון כלל עיצוב חדש: האפשרות השתמש בנוסחה בחורה, בתיבה כתובה הנוסחה שבודקת אם D2 קטן מ-E2, ובתצוגה המקדימה מילוי אדום בהיר" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--warning" aria-label="ה-$ הם כל הסוד" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>ה-$ הם כל הסוד</p><ul>
+<li><strong>$ לפני העמודה</strong> (<code>$D</code>): כל תא בשורה, גם ב-A וגם ב-H, בודק את עמודה D.</li>
+<li><strong>בלי $ לפני השורה</strong> (<code>2</code>): בשורה 3 הכלל בודק את <code>D3</code>, בשורה 4 את <code>D4</code>, וכן הלאה.</li>
+</ul><p>אם תכתבו <code>$D$2</code>, כל הטבלה תיצבע לפי השורה הראשונה בלבד. אם תכתבו <code>D2</code> בלי $, כל עמודה תבדוק עמודה אחרת.</p></div></aside>
+<aside class="callout callout--tip" aria-label="בדקו את הנוסחה בתא קודם" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>בדקו את הנוסחה בתא קודם</p><p>לא בטוחים שהנוסחה נכונה? כתבו אותה בתא ריק בשורה 2 וגררו למטה. היא צריכה להחזיר TRUE בדיוק בשורות שרוצים לצבוע. ואז מחקו, והעתיקו אותה לכלל.</p></div></aside>
+<h2 id="ניהול-כללים">ניהול כללים</h2>
+<p><strong>עיצוב מותנה</strong> ← <strong>ניהול כללים</strong> (Manage Rules). בראש החלון בחרו <strong>גיליון עבודה זה</strong> (This Worksheet) כדי לראות את כל הכללים:</p>
+<ul>
+<li><strong>עריכת כלל</strong> (Edit Rule): לשנות תנאי, צבע או טווח.</li>
+<li><strong>החצים למעלה ולמטה</strong>: הכלל <strong>העליון גובר</strong> כששני כללים צובעים את אותו תא.</li>
+<li><strong>עצור אם נכון</strong> (Stop If True): אם הכלל הזה מתקיים, אל תבדוק את הכללים שמתחתיו.</li>
+<li><strong>מחק כלל</strong> (Delete Rule).</li>
+</ul>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-09/manage-rules.png" alt="חלון מנהל כללי העיצוב המותנה עם שישה כללים: נוסחה על A2:H15, קטן מ ובין על F2:F15, ערכים כפולים על A2:A15, סרגל נתונים על G2:G15 וסרגל צבעים על H2:H15" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p><strong>נקה כללים</strong> (Clear Rules) מוחק את כל הכללים מהתאים שבחרתם, או מכל הגיליון.</p>
+<aside class="callout callout--tip" aria-label="מברשת עיצוב מעתיקה גם כללים" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>מברשת עיצוב מעתיקה גם כללים</p><p><strong>מברשת העיצוב</strong> משיעור 2 מעתיקה גם עיצוב מותנה. בחרו תא עם הכלל, לחצו על המברשת, וצבעו את הטווח החדש.</p></div></aside>
+<h2 id="סינון-ומיון-לפי-צבע">סינון ומיון לפי צבע</h2>
+<p>הצבעים הם לא רק לעיניים. אפשר לסנן לפיהם:</p>
+<ol>
+<li>הפעילו סינון (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Shift</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>L</kbd></span>).</li>
+<li>לחצו על החץ בכותרת ← <strong>סנן לפי צבע</strong> (Filter by Color) ← בחרו את הצבע.</li>
+<li>שורת המצב תגיד כמה שורות נמצאו.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-09/filter-by-color.png" alt="תפריט הסינון של עמודת מק״ט עם האפשרות סנן לפי צבע פתוחה: תחת סנן לפי צבע תא שני ריבועים, ורוד בהיר וסגול בהיר, ומתחת גם סנן לפי צבע גופן" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>אותו דבר במיון: <strong>מיין לפי צבע</strong> (Sort by Color) מעלה את כל השורות הצבועות לראש הרשימה.</p>
+<aside class="callout callout--warning" aria-label="פחות זה יותר" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>פחות זה יותר</p><p>חמישה צבעים בגיליון אחד הם כבר רעש. בחרו 2 או 3 צבעים עם משמעות ברורה (אדום = לטפל עכשיו, כתום = בקרוב), והוסיפו מקרא קטן. ולא כולם מבחינים בין אדום לירוק: כשהצבע חשוב, הוסיפו גם סמל או מילה.</p></div></aside>
+<h2 id="קיצורי-מקלדת-לשיעור-הזה">קיצורי מקלדת לשיעור הזה</h2>
+<table>
+<thead>
+<tr>
+<th>מקשים</th>
+<th>מה זה עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Q</kbd></span></td>
+<td>ניתוח מהיר (Quick Analysis): עיצוב מותנה ועוד, על הטווח שבחרתם</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Shift</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>L</kbd></span></td>
+<td>הפעלת סינון (וסינון לפי צבע)</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F4</kbd></span></td>
+<td>בתוך חלון הכלל: מחליף בין $D$2, D$2, $D2 ו-D2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פינת-ה-ai">פינת ה-AI</h2>
+<h3 id="1-נוסחה-לכלל">1. נוסחה לכלל</h3>
+<p>הנוסחה היא החלק הקשה בעיצוב מותנה, ובדיוק שם AI עוזר:</p>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-hps20jv" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>נוסחה לעיצוב מותנה</p><div class="ai-prompt-text" id="p-hps20jv" data-astro-cid-ruphkt7c><p>אני באקסל 365 בעברית. הנתונים בטווח A2:H15: בעמודה D כמות במלאי, בעמודה E מינימום, בעמודה F תאריך תפוגה. בתא K2 תאריך הדוח.
+אני רוצה כלל עיצוב מותנה עם נוסחה שצובע את כל השורה בכתום אם התפוגה בשבעת הימים הקרובים (כולל היום), אבל רק אם הכמות במלאי גדולה מאפס.
+תן לי את הנוסחה ואת השלבים ליצירת הכלל, עם שמות הכפתורים בעברית ובאנגלית.</p></div></div>
+<div class="ai-answer" data-astro-cid-zq4w6i7h><p class="ai-answer-title" data-astro-cid-zq4w6i7h><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-zq4w6i7h><path d="M4 5h16v11H9l-5 4z" data-astro-cid-zq4w6i7h></path></svg>דוגמה לתשובה שתקבלו</p><div class="ai-answer-body" data-astro-cid-zq4w6i7h><ol>
+<li>בחרו את <code>A2:H15</code>.</li>
+<li><strong>עיצוב מותנה (Conditional Formatting)</strong> ← <strong>כלל חדש (New Rule)</strong> ← <strong>השתמש בנוסחה (Use a formula)</strong>.</li>
+<li>כתבו:</li>
+</ol><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-mwbhoiq" dir="ltr" data-astro-cid-ggshasbz>=AND($F2&gt;=$K$2,$F2&lt;=$K$2+7,$D2&gt;0)</code><button type="button" class="copy-btn" data-copy-target="f-mwbhoiq" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div></figure><ol start="4">
+<li><strong>עיצוב (Format)</strong> ← <strong>מילוי (Fill)</strong> ← כתום ← <strong>אישור</strong>.</li>
+</ol><p>ה-$ לפני F ו-D נועלים את העמודות, כדי שכל השורה תבדוק אותן. <code>$K$2</code> נעול לגמרי, כי יש רק תאריך דוח אחד.</p></div></div>
+<h3 id="2-מה-הכללים-בקובץ-הזה-עושים">2. “מה הכללים בקובץ הזה עושים?”</h3>
+<p>קיבלתם קובץ צבעוני ולא מבינים למה? פתחו <strong>ניהול כללים</strong>, ותארו ל-AI מה רואים (הטווח, סוג הכלל והנוסחה). בקשו הסבר במילים פשוטות.</p>
+<h3 id="3-עם-copilot-באקסל">3. עם Copilot באקסל</h3>
+<p>Copilot יודע להוסיף עיצוב מותנה מבקשה במילים, למשל: “צבע באדום את השורות שבהן הכמות במלאי קטנה מהמינימום”. אחר כך פתחו <strong>ניהול כללים</strong> ובדקו בדיוק איזה כלל הוא יצר ועל איזה טווח.</p>
+<h3 id="איך-בודקים-שה-ai-לא-טעה">איך בודקים שה-AI לא טעה</h3>
+<ol>
+<li><strong>נסו בתא קודם.</strong> כתבו את הנוסחה בתא ריק בשורה 2 וגררו. TRUE בדיוק איפה שצריך?</li>
+<li><strong>בדקו את ה-$.</strong> עמודה נעולה, שורה לא נעולה (חוץ מתא קבוע כמו <code>$K$2</code>).</li>
+<li><strong>בדקו את הטווח בניהול כללים.</strong> הכלל חל על כל השורות? לא כולל את שורת הכותרות?</li>
+<li><strong>שנו ערך ובדקו.</strong> הורידו כמות מתחת למינימום. הצבע הופיע? החזירו, והוא נעלם?</li>
+</ol>
+<h2 id="תרגיל-מלאי-של-מכולת-שכונתית">תרגיל: מלאי של מכולת שכונתית</h2>
+<section class="exercise" aria-labelledby="exercise-title" data-astro-cid-uuxinsbd><div class="exercise-head" data-astro-cid-uuxinsbd><div data-astro-cid-uuxinsbd><p class="exercise-kicker" data-astro-cid-uuxinsbd>עכשיו תורכם · כ-25 דקות</p><h3 id="exercise-title" data-astro-cid-uuxinsbd>צובעים את מה שדורש טיפול</h3></div><a class="btn btn--accent" href="/excel-ai-course/downloads/lesson-09-practice.xlsx" download data-astro-cid-uuxinsbd><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-uuxinsbd><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-uuxinsbd></path></svg>הורדת קובץ התרגול<span class="file-name" dir="ltr" data-astro-cid-uuxinsbd>lesson-09-practice.xlsx</span></a></div><div class="exercise-body" data-astro-cid-uuxinsbd><p>בגיליון <strong>מלאי</strong> יש 14 מוצרים. תאריך הדוח כתוב בתא <code>K2</code>: 10/05/2026.</p><ol>
+<li>בחרו את <code>F2:F15</code>. <strong>כללי סימון תאים</strong> ← <strong>קטן מ…</strong>, לחצו על <code>K2</code>, ובחרו <strong>תבנית מותאמת אישית…</strong> ← <strong>מילוי</strong> ← אפור. אלה מוצרים שפג תוקפם.</li>
+<li>שוב על <code>F2:F15</code>: <strong>בין…</strong>, מ-<code>=$K$2</code> עד <code>=$K$2+7</code>, בכתום. אלה מוצרים שפג תוקפם השבוע.</li>
+<li>בחרו את <code>A2:A15</code> ← <strong>ערכים כפולים</strong>. איזה מק“ט מופיע פעמיים? כתבו בגיליון <strong>משימות</strong>, בתא <code>C7</code>.</li>
+<li>בחרו את <code>G2:G15</code> ← <strong>סרגלי נתונים</strong>. איזה מוצר נמכר הכי הרבה החודש? כתבו בתא <code>C8</code>.</li>
+<li>בחרו את <code>H2:H15</code> ← <strong>סרגלי צבעים</strong> ← ירוק-צהוב-אדום. לאיזה מוצר אחוז הרווח הגבוה ביותר? כתבו בתא <code>C9</code>.</li>
+<li>בחרו את <code>A2:H15</code> ← <strong>כלל חדש</strong> ← נוסחה: הכמות במלאי (D) קטנה מהמינימום (E), עם $ לפני העמודות. מילוי אדום בהיר.</li>
+<li>הפעילו סינון וסננו את עמודה A לפי הצבע האדום. כמה מוצרים צריך להזמין? כתבו בתא <code>C11</code>. נקו את הסינון.</li>
+<li>סננו את עמודה F לפי הצבע הכתום. כמה מוצרים פג תוקפם השבוע? כתבו בתא <code>C12</code>. נקו את הסינון.</li>
+<li>שנו את <code>K2</code> ל-15/05/2026. כמה תאריכים אפורים יש עכשיו? כתבו בתא <code>C13</code>, והחזירו את <code>K2</code> ל-10/05/2026.</li>
+<li>פתחו <strong>ניהול כללים</strong> ← <strong>גיליון עבודה זה</strong>, ועברו על כל הכללים שיצרתם.</li>
+<li>שמרו בשם <strong>מלאי-מאי</strong>.</li>
+</ol></div></section>
+<details class="solution" data-astro-cid-43d74g3l><summary data-astro-cid-43d74g3l><span class="sol-icon" aria-hidden="true" data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M6 9l6 6 6-6" data-astro-cid-43d74g3l></path></svg></span><span data-astro-cid-43d74g3l>הצגת הפתרון</span><span class="sol-hint" data-astro-cid-43d74g3l>(נסו קודם לבד 🙂)</span></summary><div class="solution-body" data-astro-cid-43d74g3l><p>בקובץ הפתרון שישה כללים (ראו <strong>ניהול כללים</strong>):</p><table>
+<thead>
+<tr>
+<th>טווח</th>
+<th>כלל</th>
+<th>צבע</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>F2:F15</code></td>
+<td>קטן מ-<code>$K$2</code></td>
+<td>אפור</td>
+</tr>
+<tr>
+<td><code>F2:F15</code></td>
+<td>בין <code>$K$2</code> ל-<code>$K$2+7</code></td>
+<td>כתום</td>
+</tr>
+<tr>
+<td><code>A2:A15</code></td>
+<td>ערכים כפולים</td>
+<td>סגול בהיר</td>
+</tr>
+<tr>
+<td><code>G2:G15</code></td>
+<td>סרגלי נתונים</td>
+<td>כחול</td>
+</tr>
+<tr>
+<td><code>H2:H15</code></td>
+<td>סרגל צבעים</td>
+<td>אדום ← צהוב ← ירוק</td>
+</tr>
+<tr>
+<td><code>A2:H15</code></td>
+<td>נוסחה (למטה)</td>
+<td>אדום בהיר</td>
+</tr>
+</tbody>
+</table><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-81mgbwx" dir="ltr" data-astro-cid-ggshasbz>=$D2&lt;$E2</code><button type="button" class="copy-btn" data-copy-target="f-81mgbwx" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>הכלל של השורה כולה</figcaption></figure><ul>
+<li><strong>משימה 3:</strong> <strong>G301</strong>. גם מלפפונים וגם מלפפוני בייבי קיבלו אותו מק“ט.</li>
+<li><strong>משימה 4:</strong> <strong>לחם אחיד</strong>, 420 יחידות.</li>
+<li><strong>משימה 5:</strong> <strong>קפה נמס</strong>, 35%.</li>
+<li><strong>משימה 7:</strong> <strong>5</strong> מוצרים מתחת למינימום: חלב 3%, יוגורט, פיתות, מלפפונים ופסטה.</li>
+<li><strong>משימה 8:</strong> <strong>5</strong> מוצרים עם תפוגה בין 10/05 ל-17/05. מלפפוני בייבי (18/05) כבר מחוץ לטווח, בהפרש של יום אחד.</li>
+<li><strong>משימה 9:</strong> ב-15/05, <strong>4</strong> תאריכים אפורים: היוגורט (09/05), הלחם (12/05), העגבניות (13/05) והחלב (14/05).</li>
+</ul><p>ביוגורט שני כללים צובעים את אותו תא F: האפור (פג תוקף) והאדום של השורה (מלאי נמוך). האפור מופיע, כי הוא גבוה יותר ברשימת הכללים.</p><a class="btn btn--ghost" href="/excel-ai-course/downloads/lesson-09-solution.xlsx" download data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-43d74g3l></path></svg>הורדת קובץ הפתרון <span class="file-name" dir="ltr" data-astro-cid-43d74g3l>lesson-09-solution.xlsx</span></a></div></details>
+<h2 id="טעויות-נפוצות-ואיך-מתקנים-אותן">טעויות נפוצות ואיך מתקנים אותן</h2>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>כל הטבלה נצבעה, או ששום דבר לא נצבע</p><div class="mistake-body" data-astro-cid-vargjwmc><p>בעיה ב-$ בנוסחה. אם כתבתם <code>$D$2</code> (נעול לגמרי), כל השורות בודקות את שורה 2. עם $ רק לפני העמודה, כל שורה בודקת את עצמה. ערכו את הכלל ב<strong>ניהול כללים</strong>.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הצביעה זזה בשורה אחת</p><div class="mistake-body" data-astro-cid-vargjwmc><p>בחרתם את הטווח החל משורה 1 (עם הכותרות), אבל כתבתם נוסחה לשורה 2. הנוסחה צריכה להתאים לשורה <strong>הראשונה</strong> בטווח שבחרתם. בחרו מחדש מ-A2.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>יש לי עשרות כללים כפולים</p><div class="mistake-body" data-astro-cid-vargjwmc><p>זה קורה כשמעתיקים ומדביקים שורות עם עיצוב מותנה. פתחו <strong>ניהול כללים</strong> ← <strong>גיליון עבודה זה</strong>, מחקו את הכפולים והשאירו כלל אחד שחל על כל הטווח.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הכלל לא צובע תאריכים</p><div class="mistake-body" data-astro-cid-vargjwmc><p>התאריכים שמורים כטקסט (נצמדים לימין). עיצוב מותנה משווה מספרים, ותאריך-טקסט הוא לא מספר. תקנו אותם (שיעור 7).</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הצבע הלא נכון מנצח</p><div class="mistake-body" data-astro-cid-vargjwmc><p>שני כללים חלים על אותו תא. ב<strong>ניהול כללים</strong>, הזיזו את הכלל החשוב למעלה עם החצים.</p></div></div></div><section class="quiz quiz--print" data-astro-cid-t35we56s><h2 data-astro-cid-t35we56s>בוחן קצר</h2><ol class="quiz-list" data-astro-cid-t35we56s><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>מה ההבדל בין צבע מילוי רגיל לבין עיצוב מותנה?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> אין הבדל</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> עיצוב מותנה משתנה לבד כשהערך בתא משתנה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> עיצוב מותנה עובד רק על טקסט</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> צבע מילוי רגיל נמחק כששומרים</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>בחרתם את A2:H15 וכתבתם כלל עם הנוסחה ‎=$D2&lt;$E2. למה ה-$ רק לפני האותיות?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> בטעות, זה לא משנה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> כדי שכל התאים בשורה יבדקו את עמודות D ו-E, וכל שורה תבדוק את השורה שלה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> כדי שהכלל יעבוד רק על שורה 2</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> כי אסור $ לפני מספרים בעיצוב מותנה</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>בתא עם עיצוב מותנה האדום, שיניתם את הכמות כך שהיא כבר לא קטנה מהמינימום. מה יקרה?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> התא יישאר אדום עד שתמחקו את הכלל</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> הצבע האדום ייעלם לבד</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> תופיע הודעת שגיאה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> כל העמודה תהפוך לאדומה</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>שני כללים חלים על אותו תא, ואחד צובע אותו באפור והשני באדום. איזה צבע יופיע?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> תמיד אדום</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> תערובת של שניהם</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> הצבע של הכלל שנמצא גבוה יותר ברשימה בחלון &#39;ניהול כללים&#39;</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> הצבע של הכלל שנוצר אחרון, תמיד</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>איזה סוג עיצוב מותנה מציג פס שאורכו לפי גודל המספר?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> סרגל צבעים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> סרגלי נתונים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> ערכת סמלים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> ערכים כפולים</li></ul></li></ol><h3 data-astro-cid-t35we56s>תשובות</h3><ol class="quiz-answers" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. עיצוב מותנה משתנה לבד כשהערך בתא משתנה</strong> – צבע מילוי נשאר עד שמשנים אותו ביד. עיצוב מותנה הוא כלל: אקסל בודק את התנאי כל הזמן, וצובע או מוריד צבע לבד.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. כדי שכל התאים בשורה יבדקו את עמודות D ו-E, וכל שורה תבדוק את השורה שלה</strong> – ה-$ נועל את העמודה: גם תא בעמודה B וגם תא בעמודה H בודקים את D ו-E. בלי $ לפני המספר, השורה זזה: שורה 3 בודקת את D3 ו-E3, וכן הלאה.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. הצבע האדום ייעלם לבד</strong> – זה כל הרעיון: הכלל נבדק מחדש בכל שינוי. התנאי לא מתקיים - הצבע נעלם.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ג. הצבע של הכלל שנמצא גבוה יותר ברשימה בחלון &#39;ניהול כללים&#39;</strong> – בחלון &#39;ניהול כללים&#39; הכלל העליון גובר. אפשר לשנות את הסדר עם החצים למעלה ולמטה.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. סרגלי נתונים</strong> – סרגלי נתונים הם כמו גרף עמודות קטן בתוך כל תא. סרגל צבעים צובע את הרקע מגוון אחד לגוון אחר, וערכת סמלים מוסיפה חיצים או רמזורים.</li></ol></section><script type="module">document.querySelectorAll(`[data-quiz]`).forEach(e=>{let t=Number(e.dataset.total),n=e.querySelector(`.quiz-score`),r=()=>{let r=[...e.querySelectorAll(`.quiz-q`)],i=r.filter(e=>e.dataset.state),a=r.filter(e=>e.dataset.state===`right`).length;n&&i.length===t&&(n.textContent=a===t?`מושלם! ${a} מתוך ${t} 🎉`:`ענית נכון על ${a} מתוך ${t}. אפשר לחזור לשאלות ולנסות שוב.`)};e.querySelectorAll(`.quiz-q`).forEach(e=>{let t=Number(e.dataset.answer),n=e.querySelector(`.q-feedback`),i=e.querySelector(`.fb-status`);e.addEventListener(`change`,a=>{let o=a.target,s=Number(o.value),c=s===t;e.dataset.state=c?`right`:`wrong`,e.querySelectorAll(`.q-opt`).forEach((e,n)=>{e.classList.toggle(`is-right`,c&&n===t),e.classList.toggle(`is-wrong`,!c&&n===s)}),i.textContent=c?`✓ נכון!`:`✗ לא בדיוק. נסו שוב, או קראו את ההסבר:`,n.hidden=!1,n.classList.toggle(`is-right`,c),r()})})});</script><section class="p-summary"><h2>מה למדנו</h2><ul><li>עיצוב מותנה = כלל שצובע תא לפי הערך שבו, ומתעדכן לבד. בית ← עיצוב מותנה.</li><li>כללי סימון תאים - גדול מ, קטן מ, בין, טקסט המכיל, ערכים כפולים. אפשר להפנות לתא ולא רק למספר.</li><li>סרגלי נתונים, סרגלי צבעים וערכות סמלים מראים את כל הטווח במבט אחד.</li><li>כלל עם נוסחה - הנוסחה כתובה כאילו לשורה הראשונה, עם $ לפני העמודה. צובע שורה שלמה.</li><li>ניהול כללים - רואים את כל הכללים, משנים סדר (העליון גובר), עורכים ומוחקים. נקה כללים מוחק הכול.</li><li>אפשר לסנן ולמיין לפי צבע: החץ בכותרת ← סנן לפי צבע.</li><li>פחות זה יותר - 2 או 3 צבעים עם משמעות ברורה.</li></ul></section></main><script>
+      document.querySelectorAll('details').forEach((el) => el.setAttribute('open', ''));
+    </script></body></html>

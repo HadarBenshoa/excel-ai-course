@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="pdf-filename" content="lesson-12-charts-dashboard.pdf"><meta name="pdf-header" content="שיעור 12: גרפים, גרף ציר, כלי פריסה ודשבורד ראשון"><title>שיעור 12: גרפים, גרף ציר, כלי פריסה ודשבורד ראשון – גרסה להדפסה</title><link rel="stylesheet" href="/excel-ai-course/_astro/lessons.B-fsUUDZ.css"><link rel="stylesheet" href="/excel-ai-course/_astro/mdx.9mPdILRB.css"><style>.print-page{background:#fff}.print-page .sheet{max-width:48rem;margin:0 auto;padding:1.5rem}.print-page .copy-btn,.print-page .sol-hint,.print-page .sol-icon{display:none!important}.print-page .exercise .btn{min-height:0;color:var(--green-800);background:0 0;border:0;padding:0;font-size:.95rem}.print-page .exercise .btn svg{display:none}.print-page .exercise .btn:before{content:"קובץ התרגול להורדה באתר: ";font-weight:400}.print-page .exercise .btn{font-size:0}.print-page .exercise .btn:before,.print-page .exercise .btn .file-name{font-size:.95rem}.print-page .solution-body .btn{display:none}.p-head{border-bottom:3px solid var(--green-700);margin-bottom:1.5rem;padding-bottom:1rem}.p-brand{color:var(--green-800);align-items:center;gap:.5rem;font-weight:800;display:flex}.p-meta{color:var(--ink-soft);margin:.75rem 0 .25rem}.p-desc{color:var(--ink-soft);font-size:1.1em}.p-goals{background:var(--green-50);border-radius:var(--radius-sm);padding:.6rem 1rem .2rem}.p-goals h2{border:0;margin:0 0 .3rem;padding:0;font-size:1.1rem}.p-goals ul,.p-summary ul{padding-inline-start:1.3rem}.p-summary{border-top:3px solid var(--green-700);margin-top:2rem}@media print{.print-page .sheet{max-width:none;padding:0}.print-page h1{font-size:24pt}.print-page h2{margin-top:1.4rem;font-size:16pt}.print-page .shot-ph-body{min-height:0;padding:.6rem}}
+.kbd-combo[data-astro-cid-7vv3zwgx]{white-space:nowrap;unicode-bidi:isolate;align-items:center;gap:.15rem;display:inline-flex}.kbd-combo[data-astro-cid-7vv3zwgx]>span[data-astro-cid-7vv3zwgx]{color:var(--ink-soft);font-size:.8em}
+</style></head><body class="print-page"><main class="sheet"><header class="p-head"><div class="p-brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="9" fill="#0e6b3a"></rect><path d="M8 15h24M8 24h24M17 8v24" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"></path><rect x="17.75" y="15.75" width="14.25" height="8.25" fill="#f2a541" rx="1"></rect><path d="M30.5 4.5l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#ffffff"></path></svg> אקסל חכם עם AI</div><p class="p-meta">שיעור 12 מתוך 15 · משך משוער: כ-60 דקות</p><h1>גרפים, גרף ציר, כלי פריסה ודשבורד ראשון</h1><p class="p-desc">הופכים מספרים לתמונה. בוחרים את הגרף הנכון, מעצבים אותו כך שיגיד דבר אחד ברור, מחברים גרף ציר וכלי פריסה, ובונים דשבורד שמשתנה בבחירה אחת.</p><div class="p-goals"><h2>בסוף השיעור תדעו:</h2><ul><li>לבחור את סוג הגרף שמתאים לשאלה - השוואה, שינוי לאורך זמן, או חלקים משלם</li><li>ליצור גרף ולעצב אותו - כותרת, תוויות נתונים, מקרא, צבעים</li><li>ליצור גרף ציר (PivotChart) מתוך הנתונים</li><li>להוסיף כלי פריסה (Slicers) וציר זמן, ולחבר כלי פריסה אחד לכמה טבלאות</li><li>לבנות דשבורד בגיליון אחד - מדדים, גרפים ובחירה שמשנה את הכול</li></ul></div></header><div class="prose"><h2 id="למה-גרפים">למה גרפים?</h2>
+<p>בשיעור 11 טבלת הציר סיפרה לכם שבמרץ סניף באר שבע מכר 920 ₪ בלבד. זה מספר אחד מתוך תשעה בטבלה, וקל לפספס אותו. בגרף קו, הוא קופץ לעין מיד: קו אחד שצונח בבת אחת.</p>
+<p>גרף טוב עונה על <strong>שאלה אחת</strong>, ומראה את התשובה מהר יותר מכל טבלה. בשיעור הזה נמשיך עם הנתונים של רשת הצעצועים, ונבנה מהם גרפים, גרף ציר וכלי פריסה, ובסוף <strong>דשבורד</strong> (Dashboard): עמוד אחד עם כל המספרים החשובים.</p>
+<p>בקובץ התרגול יש גיליון <strong>סיכומים</strong> עם שלוש טבלאות מוכנות בנוסחאות <code>SUMIFS</code> (שיעור 6): מכירות לפי חודש וסניף, לפי קטגוריה ולפי סניף.</p>
+<h2 id="איזה-גרף-לבחור">איזה גרף לבחור?</h2>
+<table>
+<thead>
+<tr>
+<th>השאלה</th>
+<th>הגרף</th>
+<th>דוגמה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>מה גדול יותר? (השוואה)</td>
+<td><strong>עמודות</strong> (Column) או <strong>פסים</strong> (Bar)</td>
+<td>מכירות לפי סניף</td>
+</tr>
+<tr>
+<td>איך זה השתנה לאורך זמן?</td>
+<td><strong>קו</strong> (Line)</td>
+<td>מכירות לפי חודש</td>
+</tr>
+<tr>
+<td>מאיזה חלקים מורכב השלם?</td>
+<td><strong>עוגה</strong> (Pie), עד 5 חלקים בערך</td>
+<td>חלוקת המכירות לפי קטגוריה</td>
+</tr>
+<tr>
+<td>יש קשר בין שני מספרים?</td>
+<td><strong>פיזור</strong> (Scatter)</td>
+<td>מחיר מול כמות</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout callout--tip" aria-label="פסים לשמות ארוכים" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>פסים לשמות ארוכים</p><p>עמודות ופסים הם אותו גרף, רק בכיוון אחר. כשהשמות ארוכים (משחקי קופסה) או שיש הרבה פריטים, פסים אופקיים קריאים יותר: השמות נכנסים בשורה אחת.</p></div></aside>
+<h2 id="הגרף-הראשון-מכירות-לפי-סניף">הגרף הראשון: מכירות לפי סניף</h2>
+<ol>
+<li>בגיליון <strong>סיכומים</strong>, בחרו את <code>D9:E12</code>: הכותרות והנתונים של הסניפים.</li>
+<li><strong>הוספה</strong> ← <strong>הוסף תרשים טורים או עמודות</strong> ← <strong>טורים מקובצים באשכולות</strong> (Insert ← Clustered Column).</li>
+</ol>
+<aside class="callout callout--tip" aria-label="טורים או עמודות?" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>טורים או עמודות?</p><p>באקסל בעברית השמות הפוכים ממה שמצפים: גרף עם עמודות <strong>עומדות</strong> נקרא <strong>טורים</strong> (Column), וגרף עם פסים <strong>שוכבים</strong> נקרא <strong>עמודות</strong> (Bar). בשיעור הזה נקרא להם “עמודות” ו“פסים”, לפי מה שרואים, אבל בתפריט חפשו את השמות של אקסל.</p></div></aside>
+<p>הגרף מופיע מעל הגיליון. גררו אותו למקום ריק, ומשכו בפינות כדי לשנות גודל.</p>
+<aside class="callout callout--tip" aria-label="לא בטוחים איזה גרף?" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>לא בטוחים איזה גרף?</p><p><strong>הוספה</strong> ← <strong>תרשימים מומלצים</strong> (Recommended Charts). אקסל מציע כמה גרפים לפי הנתונים שבחרתם, עם תצוגה מקדימה. מקלדת: <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F1</kbd></span> יוצר מיד גרף עמודות באותו גיליון, ו-<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F11</kbd></span> בגיליון חדש.</p></div></aside>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-12/recommended-charts.png" alt="חלון הוספת תרשים בלשונית תרשימים מומלצים: ברשימה מימין כמה הצעות, ומשמאל תצוגה מקדימה של תרשים טורים של המכירות לפי סניף" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h3 id="מעצבים-הכפתור-">מעצבים: הכפתור +</h3>
+<p>לחצו על הגרף. משמאל לגרף מופיעים שלושה כפתורים קטנים. העליון, <strong>+</strong>, הוא <strong>רכיבי תרשים</strong> (Chart Elements):</p>
+<ul>
+<li><strong>כותרת תרשים</strong>: לחצו על הכותרת וכתבו משפט שאומר את המסקנה. לא “מכירות”, אלא <strong>חיפה מובילה, תל אביב מאחור</strong>.</li>
+<li><strong>תוויות נתונים</strong> (Data Labels): המספר מעל כל עמודה. עם תוויות, אפשר בדרך כלל לוותר על ציר המספרים.</li>
+<li><strong>קווי רשת</strong> (Gridlines): בדרך כלל מיותרים. בטלו.</li>
+<li><strong>מקרא</strong> (Legend): צריך רק כשיש יותר מסדרה אחת.</li>
+</ul>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-12/chart-elements.png" alt="תרשים עמודות של המכירות לפי סניף, ולידו תפריט רכיבי תרשים פתוח עם תיבות סימון: צירים, כותרות ציר, כותרת תרשים, תוויות נתונים, טבלת נתונים, קווי שגיאה, קווי רשת, מקרא, קו מגמה" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>עוד שני מקומות חשובים, בכרטיסייה <strong>עיצוב תרשים</strong> (Chart Design) שמופיעה כשהגרף בחור:</p>
+<ul>
+<li><strong>שנה סוג תרשים</strong> (Change Chart Type): מעמודות לקו, בלי לבנות מחדש.</li>
+<li><strong>החלף שורה/עמודה</strong> (Switch Row/Column): אם הגרף “הפוך”, למשל חודשים במקרא במקום על הציר.</li>
+</ul>
+<h2 id="קו-שינוי-לאורך-זמן">קו: שינוי לאורך זמן</h2>
+<p>בחרו את <code>A3:D6</code> (חודשים ושלושת הסניפים) ← <strong>הוספה</strong> ← <strong>הוסף תרשים קו או שטח</strong> ← <strong>קו</strong>. עכשיו יש שלושה קווים, קו לכל סניף, והמקרא אומר מי זה מי.</p>
+<p>והסיפור מתגלה: באר שבע הייתה חזקה בינואר ובפברואר, ו<strong>צנחה במרץ</strong>. תל אביב, להפך, קפצה במרץ. זו בדיוק השאלה שמנהל ישאל: מה קרה בבאר שבע?</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-12/line-by-branch.png" alt="תרשים קו עם שלושה קווים צבעוניים לשלושת הסניפים, לאורך ינואר, פברואר ומרץ. הקו של באר שבע יורד בחדות במרץ, והקו של תל אביב עולה" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h2 id="עוגה-חלקים-משלם">עוגה: חלקים משלם</h2>
+<p>בחרו את <code>A9:B13</code> (קטגוריות ומכירות) ← <strong>הוספה</strong> ← <strong>הוסף תרשים עוגה או טבעת</strong> ← <strong>עוגה</strong>. ב-<strong>+</strong> ← <strong>תוויות נתונים</strong> ← <strong>אפשרויות נוספות</strong>, סמנו <strong>אחוז</strong> (Percentage) ובטלו <strong>ערך</strong>. בנייה: 42% מהמכירות.</p>
+<aside class="callout callout--warning" aria-label="עוגה רק כשהיא עוזרת" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>עוגה רק כשהיא עוזרת</p><p>עוגה עם 10 פרוסות, או עוגה שבה כל הפרוסות כמעט באותו גודל, לא אומרת כלום. העין לא משווה זוויות טוב. במקרים כאלה, גרף פסים ממוין מהגדול לקטן ברור יותר. ובלי <strong>תלת-ממד</strong>: הוא מעוות את הגדלים.</p></div></aside>
+<h2 id="גרף-ציר-pivotchart">גרף ציר (PivotChart)</h2>
+<p>גרף ציר הוא גרף שמחובר ל<strong>טבלת ציר</strong>. גוררים שדה בטבלה, והגרף משתנה איתה.</p>
+<ol>
+<li>לחצו על תא בגיליון <strong>מכירות</strong> ← <strong>הוספה</strong> ← <strong>PivotChart</strong> ← <strong>גיליון עבודה חדש</strong> ← <strong>אישור</strong>.</li>
+<li>אקסל יוצר טבלת ציר ריקה וגרף ריק. בחלונית <strong>שדות PivotChart</strong>, האזורים נקראים קצת אחרת: <strong>ציר (קטגוריות)</strong> (Axis) במקום שורות, ו<strong>מקרא (סידרה)</strong> (Legend) במקום עמודות.</li>
+<li>גררו <strong>תאריך</strong> לציר (אקסל מקבץ לחודשים, כמו בשיעור 11), <strong>סניף</strong> למקרא, ו<strong>סכום</strong> לערכים.</li>
+<li><strong>עיצוב תרשים</strong> ← <strong>שנה סוג תרשים</strong> ← <strong>קו</strong>.</li>
+</ol>
+<p>כבר יש לכם טבלת ציר? לחצו עליה ← <strong>ניתוח PivotTable</strong> ← <strong>PivotChart</strong>.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-12/pivot-chart.png" alt="גרף ציר מסוג קו עם שלושה סניפים לאורך שלושה חודשים, עם כפתורי שדה אפורים על הגרף (סה״כ מכירות, תאריך, סניף), ומימין חלונית שדות PivotChart עם שדה התאריך באזור הציר ושדה הסניף באזור המקרא" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="כפתורי השדות על הגרף" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>כפתורי השדות על הגרף</p><p>על גרף ציר מופיעים כפתורים אפורים עם שמות השדות. אפשר לסנן דרכם, אבל בדשבורד הם מפריעים. קליק ימני על אחד מהם ← <strong>הסתר את כל לחצני השדות בתרשים</strong> (Hide All Field Buttons on Chart).</p></div></aside>
+<h2 id="כלי-פריסה-מסנן-עם-כפתורים">כלי פריסה: מסנן עם כפתורים</h2>
+<p><strong>כלי פריסה</strong> (Slicer) הוא מסנן עם כפתורים גדולים שכל אחד יכול להשתמש בו, גם מי שלא מכיר טבלאות ציר.</p>
+<ol>
+<li>לחצו על גרף הציר (או על טבלת הציר) ← <strong>ניתוח PivotChart</strong> ← <strong>הוסף כלי פריסה</strong> (Insert Slicer).</li>
+<li>בחלון <strong>הוספת כלי פריסה</strong> סמנו <strong>קטגוריה</strong> ← <strong>אישור</strong>. מופיעה תיבה עם כפתור לכל קטגוריה.</li>
+<li>לחצו על <strong>בובות</strong>. הגרף והטבלה מראים רק בובות. חיפה מכרה הכי הרבה בובות.</li>
+<li>לבחירה של כמה ערכים: הכפתור <strong>בחירה מרובה</strong> בראש כלי הפריסה, או <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd></span> + לחיצה.</li>
+<li>כדי לבטל את הסינון: המשפך עם ה-X בפינת כלי הפריסה (<strong>נקה מסנן</strong>).</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-12/slicer.png" alt="כלי פריסה של קטגוריה עם ארבעה כפתורים: בובות (בחור), בנייה, יצירה, משחקי קופסה, ולידו גרף הציר שמראה רק את מכירות הבובות של כל סניף לאורך החודשים" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="כלי פריסה אחד לכמה טבלאות" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>כלי פריסה אחד לכמה טבלאות</p><p>יש בדשבורד שתי טבלאות ציר מאותם נתונים? קליק ימני על כלי הפריסה ← <strong>חיבורי דוחות</strong> (Report Connections), וסמנו את שתיהן. עכשיו לחיצה אחת מסננת את כולן.</p></div></aside>
+<h3 id="ציר-זמן">ציר זמן</h3>
+<p>לתאריכים יש כלי פריסה מיוחד: <strong>ציר זמן</strong> (Timeline). <strong>ניתוח PivotTable</strong> ← <strong>הוספת ציר זמן</strong> ← <strong>תאריך</strong>. גוררים על פס החודשים כדי לבחור טווח, למשל פברואר עד מרץ. אפשר להחליף בין ימים, חודשים, רבעונים ושנים.</p>
+<h2 id="דשבורד-ראשון">דשבורד ראשון</h2>
+<p><strong>דשבורד</strong> (Dashboard) הוא גיליון אחד שעונה על השאלות החשובות במבט אחד. בקובץ התרגול יש גיליון <strong>דשבורד</strong> עם שלד מוכן:</p>
+<ul>
+<li><strong>בחירת סניף</strong> בתא <code>B3</code>: רשימה נפתחת (שיעור 10) עם <strong>הכל</strong> ושלושת הסניפים.</li>
+<li><strong>כרטיסי מדדים</strong> בשורה 6: סה“כ מכירות, מספר הזמנות, ממוצע להזמנה והקטגוריה המובילה.</li>
+<li><strong>נתונים לגרפים</strong> בעמודות N ו-O: מכירות לפי חודש ולפי קטגוריה, של הסניף שנבחר.</li>
+</ul>
+<p>כל הנוסחאות משתמשות בתא <code>B3</code>. למשל סה“כ המכירות:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-c767imz" dir="ltr" data-astro-cid-ggshasbz>=SUMIFS(<span class="w" data-astro-cid-ggshasbz>מכירות</span>!$G$2:$G$61,<span class="w" data-astro-cid-ggshasbz>מכירות</span>!$C$2:$C$61,IF($B$3=<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;הכל&quot;</span></bdi>,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;*&quot;</span></bdi>,$B$3))</code><button type="button" class="copy-btn" data-copy-target="f-c767imz" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span><script type="module">async function e(e){try{return await navigator.clipboard.writeText(e),!0}catch{try{let t=document.createElement(`textarea`);t.value=e,t.setAttribute(`readonly`,``),t.style.position=`fixed`,t.style.opacity=`0`,document.body.appendChild(t),t.select();let n=document.execCommand(`copy`);return t.remove(),n}catch{return!1}}}function t(){document.querySelectorAll(`[data-copy-target]`).forEach(t=>{if(t.dataset.bound)return;t.dataset.bound=`1`;let n=t.querySelector(`.copy-label`),r=t.parentElement?.querySelector(`.copy-status`),i=n?.textContent??`העתק`;t.addEventListener(`click`,async()=>{let a=document.getElementById(t.dataset.copyTarget);if(!a)return;let o=await e((a.innerText||a.textContent||``).trim());n&&(n.textContent=o?`הועתק!`:`לא הצלחתי להעתיק`),r&&(r.textContent=o?`הטקסט הועתק ללוח`:`ההעתקה נכשלה. סמנו את הטקסט והעתיקו עם Ctrl+C`),t.dataset.copied=String(o),window.setTimeout(()=>{n&&(n.textContent=i),t.dataset.copied=`false`},2e3)})})}t();</script></div><figcaption data-astro-cid-ggshasbz>אם נבחר הכל, התנאי הוא כוכבית: כל טקסט (שיעור 6). אחרת, הסניף שנבחר.</figcaption></figure>
+<p>עכשיו מוסיפים את הגרפים:</p>
+<ol>
+<li>בחרו את <code>N3:O6</code> ← <strong>תרשים עמודות</strong>. בחרו את <code>N9:O13</code> ← <strong>תרשים פסים</strong>.</li>
+<li>גררו את שניהם מתחת לכרטיסים, זה לצד זה, ויישרו אותם (החזיקו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd></span> בזמן הגרירה, והגרף נצמד לקווי התאים).</li>
+<li>בחרו ב-<code>B3</code> את <strong>באר שבע</strong>. כל הכרטיסים וכל הגרפים משתנים מיד. הממוצע להזמנה בבאר שבע: 452.35 ₪, הגבוה ברשת.</li>
+<li><strong>תצוגה</strong> ← בטלו <strong>קווי רשת</strong> ו<strong>כותרות</strong> (View ← Gridlines, Headings). עכשיו זה נראה כמו דוח, לא כמו גיליון.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-12/dashboard.png" alt="גיליון דשבורד בלי קווי רשת: כותרת גדולה, בחירת סניף באר שבע, ארבעה כרטיסי מדדים (סה״כ מכירות, מספר הזמנות, ממוצע להזמנה, הקטגוריה המובילה), ומתחתם גרף עמודות לפי חודש וגרף פסים לפי קטגוריה" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="נוסחאות או כלי פריסה?" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>נוסחאות או כלי פריסה?</p><p>בנינו את הדשבורד מנוסחאות ומרשימה נפתחת, כי זה מתעדכן לבד ולא צריך רענון. דשבורד מטבלאות ציר, גרפי ציר וכלי פריסה נבנה מהר יותר ונראה מקצועי, אבל צריך לרענן אותו כשהנתונים משתנים. שתי הדרכים טובות, ובשתיהן אותם כללים.</p></div></aside>
+<h3 id="כללים-לדשבורד-טוב">כללים לדשבורד טוב</h3>
+<ol>
+<li><strong>המספרים החשובים למעלה</strong>, בגדול. מי שמסתכל רק שנייה רואה אותם.</li>
+<li><strong>כל גרף עונה על שאלה אחת</strong>, והכותרת שלו אומרת את התשובה.</li>
+<li><strong>צבעים עקביים</strong>: אותו סניף, אותו צבע בכל הגרפים. צבע בולט רק למה שחשוב.</li>
+<li><strong>בלי רעש</strong>: בלי קווי רשת, בלי תלת-ממד, בלי צללים.</li>
+<li><strong>ממיינים</strong>: פסים מהגדול לקטן, אלא אם יש סדר טבעי (חודשים).</li>
+</ol>
+<h2 id="קיצורי-מקלדת-לשיעור-הזה">קיצורי מקלדת לשיעור הזה</h2>
+<table>
+<thead>
+<tr>
+<th>מקשים</th>
+<th>מה זה עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F1</kbd></span></td>
+<td>גרף עמודות מהנתונים שבחרתם, באותו גיליון</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F11</kbd></span></td>
+<td>גרף עמודות בגיליון גרף חדש</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd></span> בזמן גרירה</td>
+<td>הגרף נצמד לקווי התאים</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פינת-ה-ai">פינת ה-AI</h2>
+<h3 id="1-איזה-גרף-ואיזו-כותרת">1. איזה גרף ואיזו כותרת?</h3>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-pko0dgs" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>גרף שמספר סיפור</p><div class="ai-prompt-text" id="p-pko0dgs" data-astro-cid-ruphkt7c><p>יש לי טבלת מכירות של שלושה סניפים לפי חודש:
+חודש, באר שבע, חיפה, תל אביב
+ינואר, 3420, 3360, 1620
+פברואר, 3350, 2070, 740
+מרץ, 920, 3250, 3630
+איזה גרף הכי מתאים להראות למנהלת מה קרה ברבעון? מה המסקנה העיקרית? הצע כותרת לגרף במשפט אחד, ושלבים ליצירה באקסל 365 בעברית.</p></div></div>
+<div class="ai-answer" data-astro-cid-zq4w6i7h><p class="ai-answer-title" data-astro-cid-zq4w6i7h><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-zq4w6i7h><path d="M4 5h16v11H9l-5 4z" data-astro-cid-zq4w6i7h></path></svg>דוגמה לתשובה שתקבלו</p><div class="ai-answer-body" data-astro-cid-zq4w6i7h><p><strong>גרף קו</strong>: שלושה קווים לאורך שלושה חודשים, כי השאלה היא מה השתנה לאורך זמן.</p><p><strong>המסקנה:</strong> באר שבע צנחה במרץ (מ-3,350 ל-920), ותל אביב קפצה (מ-740 ל-3,630). חיפה יציבה יחסית.</p><p><strong>כותרת מוצעת:</strong> “במרץ באר שבע צנחה ותל אביב זינקה”</p><p><strong>שלבים:</strong> בחרו את הטבלה עם הכותרות ← <strong>הוספה ← הוסף תרשים קו או שטח ← קו</strong>. ב-<strong>+</strong> הוסיפו כותרת ותוויות נתונים, ובטלו קווי רשת. צבעו את הקו של באר שבע בצבע בולט, ואת השאר באפור.</p></div></div>
+<h3 id="2-copilot-באקסל">2. Copilot באקסל</h3>
+<p>Copilot יודע ליצור גרף מבקשה במילים (“צור גרף קו של המכירות לפי חודש לכל סניף”), ולהציע תובנות מהנתונים. בשיעור 14 נעבוד איתו יותר. בכל מקרה, בדקו את הגרף שהוא יוצר כמו כל גרף אחר.</p>
+<h3 id="איך-בודקים-שה-ai-או-הגרף-לא-טעה">איך בודקים שה-AI (או הגרף) לא טעה</h3>
+<ol>
+<li><strong>הטווח.</strong> קליק ימני על הגרף ← <strong>בחר נתונים</strong> (Select Data). כל השורות בפנים? הכותרות לא נכנסו כמספרים?</li>
+<li><strong>הציר מתחיל באפס?</strong> בגרף עמודות, ציר שמתחיל ב-5,000 מגדיל הבדלים קטנים. <strong>עיצוב ציר</strong> ← מינימום 0.</li>
+<li><strong>המספרים.</strong> תווית אחת בגרף מול הטבלה. זהים?</li>
+<li><strong>המסקנה.</strong> הכותרת שה-AI הציע באמת נכונה לפי המספרים?</li>
+</ol>
+<h2 id="תרגיל-דשבורד-לרשת-הצעצועים">תרגיל: דשבורד לרשת הצעצועים</h2>
+<section class="exercise" aria-labelledby="exercise-title" data-astro-cid-uuxinsbd><div class="exercise-head" data-astro-cid-uuxinsbd><div data-astro-cid-uuxinsbd><p class="exercise-kicker" data-astro-cid-uuxinsbd>עכשיו תורכם · כ-35 דקות</p><h3 id="exercise-title" data-astro-cid-uuxinsbd>מהמספרים לתמונה</h3></div><a class="btn btn--accent" href="/excel-ai-course/downloads/lesson-12-practice.xlsx" download data-astro-cid-uuxinsbd><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-uuxinsbd><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-uuxinsbd></path></svg>הורדת קובץ התרגול<span class="file-name" dir="ltr" data-astro-cid-uuxinsbd>lesson-12-practice.xlsx</span></a></div><div class="exercise-body" data-astro-cid-uuxinsbd><p>בקובץ ארבעה גיליונות: <strong>משימות</strong>, <strong>מכירות</strong> (60 המכירות משיעור 11), <strong>סיכומים</strong> (טבלאות בנוסחאות) ו<strong>דשבורד</strong> (שלד בלי גרפים).</p><ol>
+<li><strong>סיכומים</strong>: בחרו את <code>D9:E12</code> ← תרשים עמודות. איזה סניף מכר הכי מעט? כתבו בגיליון <strong>משימות</strong>, בתא <code>C5</code>.</li>
+<li>כתבו לגרף כותרת, הוסיפו תוויות נתונים והסירו את קווי הרשת.</li>
+<li>בחרו את <code>A3:D6</code> ← תרשים קו. איזה סניף צנח במרץ? כתבו בתא <code>C7</code>.</li>
+<li>בחרו את <code>A9:B13</code> ← תרשים עוגה, עם תוויות באחוזים. כמה אחוזים מהמכירות הם בנייה? כתבו בתא <code>C8</code>.</li>
+<li>מהגיליון <strong>מכירות</strong>: <strong>הוספה</strong> ← <strong>PivotChart</strong>. תאריך לציר, סניף למקרא, סכום לערכים. שנו לגרף קו.</li>
+<li>הוסיפו כלי פריסה של <strong>קטגוריה</strong> ובחרו <strong>בובות</strong>. איזה סניף מכר הכי הרבה בובות? כתבו בתא <code>C10</code>.</li>
+<li>נקו את כלי הפריסה. הוסיפו כלי פריסה גם ל<strong>סניף</strong>, ונסו לשלב בין שניהם.</li>
+<li><strong>דשבורד</strong>: בחרו את <code>N3:O6</code> ← תרשים עמודות, ואת <code>N9:O13</code> ← תרשים פסים. סדרו אותם מתחת לכרטיסים.</li>
+<li>בחרו ב-<code>B3</code> את <strong>באר שבע</strong>. מה הממוצע להזמנה? כתבו בתא <code>C13</code>.</li>
+<li><strong>תצוגה</strong> ← בטלו קווי רשת וכותרות. החזירו את <code>B3</code> ל<strong>הכל</strong>.</li>
+<li>שמרו בשם <strong>דשבורד-רבעון-1</strong>.</li>
+</ol></div></section>
+<details class="solution" data-astro-cid-43d74g3l><summary data-astro-cid-43d74g3l><span class="sol-icon" aria-hidden="true" data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M6 9l6 6 6-6" data-astro-cid-43d74g3l></path></svg></span><span data-astro-cid-43d74g3l>הצגת הפתרון</span><span class="sol-hint" data-astro-cid-43d74g3l>(נסו קודם לבד 🙂)</span></summary><div class="solution-body" data-astro-cid-43d74g3l><p>בקובץ הפתרון:</p><ul>
+<li><strong>סיכומים</strong>: שלושה גרפים. עמודות לפי סניף, קו לפי חודש וסניף, ועוגה לפי קטגוריה.</li>
+<li><strong>דשבורד</strong>: שני גרפים שמתעדכנים לפי הבחירה ב-<code>B3</code>, וקווי הרשת מוסתרים.</li>
+<li><strong>טבלת ציר</strong>: טבלת ציר מוכנה של חודש מול סניף. הוסיפו לה בעצמכם גרף ציר וכלי פריסה, לפי השלבים למעלה (את אלה אי אפשר לשמור בקובץ שנוצר אוטומטית).</li>
+</ul><p>התשובות:</p><ul>
+<li><strong>משימה 1:</strong> <strong>תל אביב</strong>, 5,990 ₪.</li>
+<li><strong>משימה 3:</strong> <strong>באר שבע</strong>: מ-3,350 ₪ בפברואר ל-920 ₪ במרץ.</li>
+<li><strong>משימה 4:</strong> <strong>42%</strong> (9,400 ₪ מתוך 22,360 ₪).</li>
+<li><strong>משימה 6:</strong> <strong>חיפה</strong>, 1,800 ₪ של בובות.</li>
+<li><strong>משימה 9:</strong> <strong>452.35 ₪</strong> (7,690 ₪ ב-17 הזמנות). פחות הזמנות, אבל גדולות יותר: הרבה בנייה.</li>
+</ul><a class="btn btn--ghost" href="/excel-ai-course/downloads/lesson-12-solution.xlsx" download data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-43d74g3l></path></svg>הורדת קובץ הפתרון <span class="file-name" dir="ltr" data-astro-cid-43d74g3l>lesson-12-solution.xlsx</span></a></div></details>
+<h2 id="טעויות-נפוצות-ואיך-מתקנים-אותן">טעויות נפוצות ואיך מתקנים אותן</h2>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הכותרות הופיעו כעוד סדרה בגרף</p><div class="mistake-body" data-astro-cid-vargjwmc><p>בחרתם בלי הכותרות, או שהכותרת היא מספר (למשל שנה). קליק ימני ← <strong>בחר נתונים</strong>, ותקנו את הטווח. ואם הגרף “הפוך”: <strong>החלף שורה/עמודה</strong>.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הוספתי שורה לנתונים, והגרף לא השתנה</p><div class="mistake-body" data-astro-cid-vargjwmc><p>גרף רגיל מצויר מטווח קבוע. אם הנתונים בטבלה (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>T</kbd></span>), הגרף גדל איתה. אחרת: <strong>בחר נתונים</strong> והרחיבו את הטווח. גרף ציר צריך רענון (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F5</kbd></span>).</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>כלי הפריסה לא מסנן את הטבלה השנייה</p><div class="mistake-body" data-astro-cid-vargjwmc><p>כלי פריסה מחובר רק לטבלה שממנה יצרתם אותה. קליק ימני ← <strong>חיבורי דוחות</strong>, וסמנו את כל טבלאות הציר.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>ההבדלים בגרף נראים ענקיים</p><div class="mistake-body" data-astro-cid-vargjwmc><p>ציר המספרים לא מתחיל באפס. קליק ימני על הציר ← <strong>עיצוב ציר</strong> ← <strong>מינימום</strong>: 0.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הדשבורד מציג אפסים אחרי שבחרתי סניף</p><div class="mistake-body" data-astro-cid-vargjwmc><p>השם ברשימה הנפתחת לא זהה לשם בנתונים (רווח מיותר, כתיב אחר). <code>SUMIFS</code> מחפשת התאמה מדויקת. העתיקו את השמות מהנתונים לרשימה.</p></div></div></div><section class="quiz quiz--print" data-astro-cid-t35we56s><h2 data-astro-cid-t35we56s>בוחן קצר</h2><ol class="quiz-list" data-astro-cid-t35we56s><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>רוצים להראות איך המכירות השתנו מחודש לחודש. איזה גרף הכי מתאים?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> עוגה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> קו</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> פיזור</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> טבעת</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>מתי עוגה היא בחירה טובה?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> כשיש 12 קטגוריות</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> כשרוצים להשוות בין חודשים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> כשיש מעט חלקים (עד 5 בערך) שמרכיבים שלם אחד</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> תמיד, היא הכי יפה</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>מה עושה כלי פריסה (Slicer)?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> חותך את הגרף לחצי</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> מסנן טבלת ציר או טבלה בלחיצה על כפתורים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> מוחק נתונים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> מוסיף עמודה חדשה</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>בדשבורד יש רשימה נפתחת בתא B3, וכל הנוסחאות משתמשות ב-B3. מה יקרה כשבוחרים סניף אחר?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> כלום, צריך לרענן</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> הנוסחאות מחושבות מחדש, והגרפים שמבוססים עליהן משתנים מיד</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> הגרפים נמחקים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> רק הכותרת משתנה</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>מה ההבדל בין גרף רגיל לגרף ציר?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> אין הבדל</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> גרף ציר מבוסס על טבלת ציר, ומשתנה כשגוררים שדות או מסננים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> גרף ציר תמיד עגול</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> גרף רגיל לא יכול להיות צבעוני</li></ul></li></ol><h3 data-astro-cid-t35we56s>תשובות</h3><ol class="quiz-answers" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. קו</strong> – גרף קו מראה שינוי לאורך זמן: רואים מיד עלייה, ירידה ונקודת שבירה. עוגה מתאימה לחלקים משלם, ברגע אחד בזמן.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ג. כשיש מעט חלקים (עד 5 בערך) שמרכיבים שלם אחד</strong> – עוגה מראה חלקים משלם. עם הרבה פרוסות, או פרוסות דומות בגודלן, העין לא מצליחה להשוות. אז עדיף גרף פסים ממוין.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. מסנן טבלת ציר או טבלה בלחיצה על כפתורים</strong> – כלי פריסה הוא מסנן עם כפתורים גדולים. לוחצים על ערך, וטבלת הציר והגרף שלה מראים רק אותו. אפשר לחבר כלי פריסה אחד לכמה טבלאות ציר.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. הנוסחאות מחושבות מחדש, והגרפים שמבוססים עליהן משתנים מיד</strong> – גרף רגיל מצויר מתאים בגיליון. כשהנוסחאות בתאים משתנות, הגרף משתנה איתן. בלי רענון, כי אלה נוסחאות ולא טבלת ציר.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. גרף ציר מבוסס על טבלת ציר, ומשתנה כשגוררים שדות או מסננים</strong> – גרף ציר מחובר לטבלת ציר: משנים שדה, מסננים או כלי פריסה, והגרף משתנה. גרף רגיל מצויר מטווח תאים קבוע.</li></ol></section><script type="module">document.querySelectorAll(`[data-quiz]`).forEach(e=>{let t=Number(e.dataset.total),n=e.querySelector(`.quiz-score`),r=()=>{let r=[...e.querySelectorAll(`.quiz-q`)],i=r.filter(e=>e.dataset.state),a=r.filter(e=>e.dataset.state===`right`).length;n&&i.length===t&&(n.textContent=a===t?`מושלם! ${a} מתוך ${t} 🎉`:`ענית נכון על ${a} מתוך ${t}. אפשר לחזור לשאלות ולנסות שוב.`)};e.querySelectorAll(`.quiz-q`).forEach(e=>{let t=Number(e.dataset.answer),n=e.querySelector(`.q-feedback`),i=e.querySelector(`.fb-status`);e.addEventListener(`change`,a=>{let o=a.target,s=Number(o.value),c=s===t;e.dataset.state=c?`right`:`wrong`,e.querySelectorAll(`.q-opt`).forEach((e,n)=>{e.classList.toggle(`is-right`,c&&n===t),e.classList.toggle(`is-wrong`,!c&&n===s)}),i.textContent=c?`✓ נכון!`:`✗ לא בדיוק. נסו שוב, או קראו את ההסבר:`,n.hidden=!1,n.classList.toggle(`is-right`,c),r()})})});</script><section class="p-summary"><h2>מה למדנו</h2><ul><li>בוחרים גרף לפי השאלה: עמודות או פסים להשוואה, קו לשינוי לאורך זמן, עוגה לחלקים משלם (מעט חלקים).</li><li>בוחרים את הנתונים עם הכותרות ← הוספה ← הגרף. תרשימים מומלצים עוזר לבחור.</li><li>הכפתור + ליד הגרף - כותרת, תוויות נתונים, מקרא, קווי רשת. כותרת טובה אומרת את המסקנה.</li><li>גרף ציר (PivotChart) מחובר לטבלת ציר, ומשתנה כשגוררים שדות.</li><li>כלי פריסה (Slicer) הוא מסנן עם כפתורים. ציר זמן (Timeline) מסנן תאריכים. חיבורי דוחות מחברים כלי פריסה לכמה טבלאות.</li><li>דשבורד - מדדים למעלה, גרפים מתחת, בחירה אחת שמשנה הכול. בלי קווי רשת, בלי תלת-ממד.</li><li>Alt+F1 יוצר גרף באותו גיליון, F11 בגיליון חדש.</li></ul></section></main><script>
+      document.querySelectorAll('details').forEach((el) => el.setAttribute('open', ''));
+    </script></body></html>

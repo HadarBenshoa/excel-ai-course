@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="pdf-filename" content="lesson-05-if.pdf"><meta name="pdf-header" content="שיעור 5: החלטות עם IF"><title>שיעור 5: החלטות עם IF – גרסה להדפסה</title><link rel="stylesheet" href="/excel-ai-course/_astro/lessons.B-fsUUDZ.css"><link rel="stylesheet" href="/excel-ai-course/_astro/mdx.9mPdILRB.css"><style>.print-page{background:#fff}.print-page .sheet{max-width:48rem;margin:0 auto;padding:1.5rem}.print-page .copy-btn,.print-page .sol-hint,.print-page .sol-icon{display:none!important}.print-page .exercise .btn{min-height:0;color:var(--green-800);background:0 0;border:0;padding:0;font-size:.95rem}.print-page .exercise .btn svg{display:none}.print-page .exercise .btn:before{content:"קובץ התרגול להורדה באתר: ";font-weight:400}.print-page .exercise .btn{font-size:0}.print-page .exercise .btn:before,.print-page .exercise .btn .file-name{font-size:.95rem}.print-page .solution-body .btn{display:none}.p-head{border-bottom:3px solid var(--green-700);margin-bottom:1.5rem;padding-bottom:1rem}.p-brand{color:var(--green-800);align-items:center;gap:.5rem;font-weight:800;display:flex}.p-meta{color:var(--ink-soft);margin:.75rem 0 .25rem}.p-desc{color:var(--ink-soft);font-size:1.1em}.p-goals{background:var(--green-50);border-radius:var(--radius-sm);padding:.6rem 1rem .2rem}.p-goals h2{border:0;margin:0 0 .3rem;padding:0;font-size:1.1rem}.p-goals ul,.p-summary ul{padding-inline-start:1.3rem}.p-summary{border-top:3px solid var(--green-700);margin-top:2rem}@media print{.print-page .sheet{max-width:none;padding:0}.print-page h1{font-size:24pt}.print-page h2{margin-top:1.4rem;font-size:16pt}.print-page .shot-ph-body{min-height:0;padding:.6rem}}
+.kbd-combo[data-astro-cid-7vv3zwgx]{white-space:nowrap;unicode-bidi:isolate;align-items:center;gap:.15rem;display:inline-flex}.kbd-combo[data-astro-cid-7vv3zwgx]>span[data-astro-cid-7vv3zwgx]{color:var(--ink-soft);font-size:.8em}
+</style></head><body class="print-page"><main class="sheet"><header class="p-head"><div class="p-brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="9" fill="#0e6b3a"></rect><path d="M8 15h24M8 24h24M17 8v24" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"></path><rect x="17.75" y="15.75" width="14.25" height="8.25" fill="#f2a541" rx="1"></rect><path d="M30.5 4.5l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#ffffff"></path></svg> אקסל חכם עם AI</div><p class="p-meta">שיעור 5 מתוך 15 · משך משוער: כ-55 דקות</p><h1>החלטות עם IF</h1><p class="p-desc">מלמדים את אקסל לקבל החלטות - &quot;אם עמד ביעד, תן בונוס&quot;. IF לבדיקה אחת, AND ו-OR לכמה תנאים, IFS לכמה דרגות, ו-IFERROR כדי שהגיליון לא יתמלא בשגיאות.</p><div class="p-goals"><h2>בסוף השיעור תדעו:</h2><ul><li>להשתמש בסימני השוואה (גדול, קטן, שווה, שונה)</li><li>לכתוב IF שמחזיר טקסט, מספר או תא ריק</li><li>לבדוק כמה תנאים ביחד עם AND ו-OR</li><li>לבחור בין כמה דרגות עם IFS (ולהכיר IF בתוך IF)</li><li>להחליף הודעות שגיאה בערך מסודר עם IFERROR</li><li>להשתמש בחלון &quot;ארגומנטים של פונקציה&quot; כדי לכתוב פונקציות בלי לטעות</li></ul></div></header><div class="prose"><h2 id="אקסל-מקבל-החלטות">אקסל מקבל החלטות</h2>
+<p>עד עכשיו אקסל חישב: חיבר, כפל, מצא ממוצע. בשיעור הזה הוא יתחיל <strong>להחליט</strong>. בדיוק כמו שאתם חושבים ביום-יום:</p>
+<blockquote>
+<p><strong>אם</strong> המוכר עמד ביעד, <strong>אז</strong> הוא מקבל בונוס, <strong>אחרת</strong> הוא לא מקבל.</p>
+</blockquote>
+<p>לזה יש באקסל פונקציה אחת: <code>IF</code> (באנגלית: “אם”).</p>
+<h2 id="סימני-השוואה">סימני השוואה</h2>
+<p>כל החלטה מתחילה בשאלה של כן או לא. את השאלה כותבים עם סימן השוואה:</p>
+<table>
+<thead>
+<tr>
+<th>סימן</th>
+<th>המשמעות</th>
+<th>דוגמה</th>
+<th>התשובה, כשהמכירות 45,000 והיעד 50,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>שווה</td>
+<td><code>C2=B2</code></td>
+<td>FALSE (לא)</td>
+</tr>
+<tr>
+<td><code>&lt;&gt;</code></td>
+<td>שונה, לא שווה</td>
+<td><code>C2&lt;&gt;B2</code></td>
+<td>TRUE (כן)</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>גדול מ</td>
+<td><code>C2&gt;B2</code></td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>קטן מ</td>
+<td><code>C2&lt;B2</code></td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>גדול או שווה</td>
+<td><code>C2&gt;=B2</code></td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>קטן או שווה</td>
+<td><code>C2&lt;=B2</code></td>
+<td>TRUE</td>
+</tr>
+</tbody>
+</table>
+<p>נסו: הקלידו בתא ריק <code>=5&gt;3</code> ולחצו Enter. אקסל יענה <strong>TRUE</strong> (אמת, כן). <code>=5&lt;3</code> יחזיר <strong>FALSE</strong> (שקר, לא).</p>
+<aside class="callout callout--tip" aria-label="'עמד ביעד' = גדול או שווה" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>&#39;עמד ביעד&#39; = גדול או שווה</p><p>מוכר שמכר <strong>בדיוק</strong> כמו היעד עמד ביעד. לכן כותבים <code>C2&gt;=B2</code> (גדול <strong>או שווה</strong>). עם <code>&gt;</code> בלבד, מי שהגיע בדיוק ליעד לא יקבל בונוס. זו אחת הטעויות הכי נפוצות.</p></div></aside>
+<h2 id="if-שלושה-חלקים">IF: שלושה חלקים</h2>
+<p>ל-<code>IF</code> יש שלושה חלקים, מופרדים בפסיקים:</p>
+<ol>
+<li><strong>התנאי</strong>: השאלה, למשל האם המכירות גדולות או שוות ליעד.</li>
+<li><strong>מה להחזיר אם כן</strong>.</li>
+<li><strong>מה להחזיר אם לא</strong>.</li>
+</ol>
+<h3 id="דוגמה-1-תשובה-במילים">דוגמה 1: תשובה במילים</h3>
+<p>בגיליון יש יעד חודשי (עמודה B) ומכירות בפועל (עמודה C). רוצים לכתוב בעמודה F <strong>כן</strong> או <strong>לא</strong>:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-0fu76wx" dir="ltr" data-astro-cid-ggshasbz>=IF(C2&gt;=B2,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;כן&quot;</span></bdi>,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;לא&quot;</span></bdi>)</code><button type="button" class="copy-btn" data-copy-target="f-0fu76wx" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span><script type="module">async function e(e){try{return await navigator.clipboard.writeText(e),!0}catch{try{let t=document.createElement(`textarea`);t.value=e,t.setAttribute(`readonly`,``),t.style.position=`fixed`,t.style.opacity=`0`,document.body.appendChild(t),t.select();let n=document.execCommand(`copy`);return t.remove(),n}catch{return!1}}}function t(){document.querySelectorAll(`[data-copy-target]`).forEach(t=>{if(t.dataset.bound)return;t.dataset.bound=`1`;let n=t.querySelector(`.copy-label`),r=t.parentElement?.querySelector(`.copy-status`),i=n?.textContent??`העתק`;t.addEventListener(`click`,async()=>{let a=document.getElementById(t.dataset.copyTarget);if(!a)return;let o=await e((a.innerText||a.textContent||``).trim());n&&(n.textContent=o?`הועתק!`:`לא הצלחתי להעתיק`),r&&(r.textContent=o?`הטקסט הועתק ללוח`:`ההעתקה נכשלה. סמנו את הטקסט והעתיקו עם Ctrl+C`),t.dataset.copied=String(o),window.setTimeout(()=>{n&&(n.textContent=i),t.dataset.copied=`false`},2e3)})})}t();</script></div><figcaption data-astro-cid-ggshasbz>אם המכירות גדולות או שוות ליעד → כן. אחרת → לא.</figcaption></figure>
+<aside class="callout callout--warning" aria-label="טקסט תמיד בין מירכאות" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>טקסט תמיד בין מירכאות</p><p>כשהתשובה היא מילה, כותבים אותה בין מירכאות כפולות: <strong>“כן”</strong>. בלי מירכאות אקסל לא מבין מה זה ומחזיר <code>#NAME?</code>. מספרים כותבים בלי מירכאות.</p></div></aside>
+<h3 id="דוגמה-2-תשובה-במספר">דוגמה 2: תשובה במספר</h3>
+<p>מי שעמד ביעד מקבל בונוס של 5% מהמכירות. אחוז הבונוס כתוב בתא <code>N2</code>, ולכן נועלים אותו עם <code>$</code> (כמו בשיעור 3):</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-l0gkq9s" dir="ltr" data-astro-cid-ggshasbz>=IF(C2&gt;=B2,C2*$N$2,0)</code><button type="button" class="copy-btn" data-copy-target="f-l0gkq9s" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>אם עמד ביעד → המכירות כפול אחוז הבונוס. אחרת → 0.</figcaption></figure>
+<p>שימו לב: החלק השני והשלישי יכולים להיות גם <strong>חישוב</strong>, לא רק מילה או מספר.</p>
+<h3 id="דוגמה-3-תא-שנראה-ריק">דוגמה 3: תא שנראה ריק</h3>
+<p>לפעמים רוצים לסמן רק את מי שעומד בתנאי, ולהשאיר את השאר ריקים. כותבים שתי מירכאות צמודות, <code>&quot;&quot;</code>. זה “טקסט ריק”:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-l43vo66" dir="ltr" data-astro-cid-ggshasbz>=IF(C2&gt;=B2,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;V&quot;</span></bdi>,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;&quot;</span></bdi>)</code><button type="button" class="copy-btn" data-copy-target="f-l43vo66" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>מי שעמד ביעד מקבל V, וכל השאר נשארים ריקים.</figcaption></figure>
+<h2 id="הדרך-הבטוחה-חלון-ארגומנטים-של-פונקציה">הדרך הבטוחה: חלון ארגומנטים של פונקציה</h2>
+<p>לא בטוחים איפה לשים פסיק ואיפה מירכאות? תנו לאקסל לעזור:</p>
+<ol>
+<li>לחצו על התא שבו תהיה התוצאה.</li>
+<li>לחצו על הכפתור <strong>fx</strong> שליד שורת הנוסחאות (או <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Shift</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F3</kbd></span>).</li>
+<li>חפשו <strong>IF</strong>, בחרו בה ולחצו <strong>אישור</strong>.</li>
+<li>נפתח החלון <strong>ארגומנטים של פונקציה</strong> עם שלוש תיבות. שמות התיבות מופיעים באנגלית גם בממשק העברי: <strong>Logical_test</strong> (התנאי), <strong>Value_if_true</strong> (מה להחזיר אם התנאי מתקיים) ו-<strong>Value_if_false</strong> (מה להחזיר אחרת). מלאו כל תיבה בנפרד.</li>
+<li>בתחתית החלון, ליד <strong>תוצאת הנוסחה</strong>, רואים את התוצאה <strong>עוד לפני</strong> שלוחצים אישור.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-05/function-arguments-if.png" alt="חלון ארגומנטים של פונקציה עבור IF. בשלוש התיבות Logical_test, Value_if_true ו-Value_if_false כתוב C2>=B2, כן ו-לא, ובתחתית החלון: תוצאת הנוסחה = כן" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="מירכאות - אקסל מוסיף לבד" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>מירכאות - אקסל מוסיף לבד</p><p>בחלון הזה אפשר להקליד <strong>כן</strong> בלי מירכאות. אקסל יוסיף אותן כשתעברו לתיבה הבאה.</p></div></aside>
+<h2 id="כמה-תנאים-ביחד-and-ו-or">כמה תנאים ביחד: AND ו-OR</h2>
+<h3 id="and-וגם">AND: וגם</h3>
+<p><strong>מוכר מצטיין</strong> = עמד ביעד <strong>וגם</strong> סגר לפחות 10 עסקאות. שני התנאים חייבים להתקיים.</p>
+<p><code>AND</code> מקבלת כמה תנאים, ומחזירה TRUE רק אם <strong>כולם</strong> מתקיימים. שמים אותה בתוך ה-<code>IF</code>, במקום התנאי:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-y1vzayj" dir="ltr" data-astro-cid-ggshasbz>=IF(AND(C2&gt;=B2,D2&gt;=10),<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;מצטיין&quot;</span></bdi>,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;&quot;</span></bdi>)</code><button type="button" class="copy-btn" data-copy-target="f-y1vzayj" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>רק מי שעמד ביעד וגם סגר 10 עסקאות ומעלה מסומן כמצטיין.</figcaption></figure>
+<h3 id="or-או">OR: או</h3>
+<p><strong>צריך שיחה</strong> = הגיע לפחות מ-80% מהיעד, <strong>או</strong> סגר פחות מ-3 עסקאות. מספיק שאחד מהתנאים מתקיים.</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-hg6xnyx" dir="ltr" data-astro-cid-ggshasbz>=IF(OR(E2&lt;0.8,D2&lt;3),<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;לשיחה&quot;</span></bdi>,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;&quot;</span></bdi>)</code><button type="button" class="copy-btn" data-copy-target="f-hg6xnyx" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>בעמודה E כתוב כמה אחוזים מהיעד המוכר השיג. 0.8 זה 80%.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>התנאי הראשון</th>
+<th>התנאי השני</th>
+<th>AND</th>
+<th>OR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>דוגמה 1</td>
+<td>כן</td>
+<td>כן</td>
+<td>TRUE</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>דוגמה 2</td>
+<td>כן</td>
+<td>לא</td>
+<td>FALSE</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>דוגמה 3</td>
+<td>לא</td>
+<td>כן</td>
+<td>FALSE</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>דוגמה 4</td>
+<td>לא</td>
+<td>לא</td>
+<td>FALSE</td>
+<td>FALSE</td>
+</tr>
+</tbody>
+</table>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-05/and-or-results.png" alt="עמודות מצטיין ולשיחה בגיליון המכירות: חלק מהשורות מסומנות ואחרות ריקות, ושורת הנוסחאות מציגה נוסחה עם AND" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h2 id="כמה-דרגות-ifs">כמה דרגות: IFS</h2>
+<p>רוצים לתת לכל מוכר דרגה לפי אחוז מהיעד:</p>
+<table>
+<thead>
+<tr>
+<th>אחוז מהיעד</th>
+<th>דרגה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>120% ומעלה</td>
+<td><strong>זהב</strong></td>
+</tr>
+<tr>
+<td>100% עד 120%</td>
+<td><strong>כסף</strong></td>
+</tr>
+<tr>
+<td>80% עד 100%</td>
+<td><strong>ארד</strong></td>
+</tr>
+<tr>
+<td>פחות מ-80%</td>
+<td><strong>ללא</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>IFS</code> מקבלת זוגות: תנאי, ואז מה להחזיר אם הוא מתקיים. היא בודקת את הזוגות <strong>לפי הסדר</strong>, ועוצרת בראשון שמתקיים:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-a1wxz8l" dir="ltr" data-astro-cid-ggshasbz>=IFS(E2&gt;=1.2,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;זהב&quot;</span></bdi>,E2&gt;=1,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;כסף&quot;</span></bdi>,E2&gt;=0.8,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;ארד&quot;</span></bdi>,TRUE,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;ללא&quot;</span></bdi>)</code><button type="button" class="copy-btn" data-copy-target="f-a1wxz8l" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>TRUE בזוג האחרון פירושו &#39;בכל מקרה אחר&#39;.</figcaption></figure>
+<aside class="callout callout--warning" aria-label="הסדר קובע" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>הסדר קובע</p><p>מתחילים מהתנאי <strong>הקשה ביותר</strong> (120%). אם תכתבו קודם <code>E2&gt;=0.8</code>, גם מי שהגיע ל-130% ייעצר שם ויקבל ארד.</p></div></aside>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-05/ifs-tooltip.png" alt="הקלדת IFS בתא J2, ומתחת לתא תיבת עזרה קטנה שמראה את מבנה הפונקציה באנגלית: logical_test1, value_if_true1 ועוד" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h3 id="הדרך-הישנה-if-בתוך-if">הדרך הישנה: IF בתוך IF</h3>
+<p>בקבצים ישנים תראו את אותו הדבר כתוב כ-IF בתוך IF (“IF מקונן”). זה עובד בדיוק אותו דבר, רק קשה יותר לקריאה:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-0m807yz" dir="ltr" data-astro-cid-ggshasbz>=IF(E2&gt;=1.2,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;זהב&quot;</span></bdi>,IF(E2&gt;=1,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;כסף&quot;</span></bdi>,IF(E2&gt;=0.8,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;ארד&quot;</span></bdi>,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;ללא&quot;</span></bdi>)))</code><button type="button" class="copy-btn" data-copy-target="f-0m807yz" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>כל IF פנימי הוא ה&#39;אחרת&#39; של ה-IF שלפניו. שימו לב לשלושת הסוגריים בסוף.</figcaption></figure>
+<h2 id="iferror-כשמשהו-משתבש">IFERROR: כשמשהו משתבש</h2>
+<p>בעמודה K מחשבים <strong>ממוצע לעסקה</strong>: מכירות חלקי מספר עסקאות. אבל ורד הייתה בחופשה כל החודש, ולא סגרה אף עסקה. חלוקה ב-0 נותנת <code>#DIV/0!</code>.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-05/div0-error.png" alt="עמודת ממוצע לעסקה, ובשורה של ורד שושן מופיעה השגיאה #DIV/0! עם משולש ירוק קטן בפינה העליונה של התא" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p><code>IFERROR</code> אומרת: “חשב את זה. אם יוצאת שגיאה, החזר במקומה משהו אחר”:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-k9w36oi" dir="ltr" data-astro-cid-ggshasbz>=IFERROR(C2/D2,0)</code><button type="button" class="copy-btn" data-copy-target="f-k9w36oi" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>אם החלוקה מצליחה → התוצאה. אם יש שגיאה → 0. (העיצוב בשקלים מציג 0 כקו –)</figcaption></figure>
+<aside class="callout callout--warning" aria-label="אל תסתירו שגיאות סתם" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>אל תסתירו שגיאות סתם</p><p><code>IFERROR</code> מסתירה <strong>כל</strong> שגיאה, גם טעויות אמיתיות כמו טעות כתיב בשם פונקציה. השתמשו בה רק אחרי שהנוסחה עובדת, ורק כשאתם יודעים למה השגיאה קורית (כאן: מישהו עם 0 עסקאות).</p></div></aside>
+<h2 id="קיצורי-מקלדת-לשיעור-הזה">קיצורי מקלדת לשיעור הזה</h2>
+<table>
+<thead>
+<tr>
+<th>מקשים</th>
+<th>מה זה עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Shift</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F3</kbd></span></td>
+<td>פתיחת חלון הוספת פונקציה (או ארגומנטים, אם כבר הקלדתם את שם הפונקציה)</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Tab</kbd></span></td>
+<td>בחירת הפונקציה מהרשימה שנפתחת בזמן ההקלדה</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F2</kbd></span></td>
+<td>עריכת נוסחה קיימת</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>`</kbd></span></td>
+<td>הצגת כל הנוסחאות</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פינת-ה-ai">פינת ה-AI</h2>
+<p>IF היא אחת הנוסחאות שהכי נוח לבקש מ-AI: מתארים את ההחלטה במילים, ומקבלים נוסחה.</p>
+<h3 id="1-כתיבת-if-מתיאור">1. כתיבת IF מתיאור</h3>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-jelpzp4" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>נוסחת IF מתיאור במילים</p><div class="ai-prompt-text" id="p-jelpzp4" data-astro-cid-ruphkt7c><p>אני עובד/ת באקסל 365 בעברית. בגיליון יש: בעמודה B יעד מכירות, בעמודה C מכירות בפועל, בעמודה D מספר עסקאות. הנתונים בשורות 2 עד 11.
+כתוב לי נוסחה לתא H2 שמחזירה את המילה מצטיין אם המכירות גדולות או שוות ליעד וגם יש לפחות 10 עסקאות, ואחרת משאירה את התא ריק.
+תן נוסחה אחת להעתקה, ואחריה הסבר קצר של כל חלק.</p></div></div>
+<div class="ai-answer" data-astro-cid-zq4w6i7h><p class="ai-answer-title" data-astro-cid-zq4w6i7h><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-zq4w6i7h><path d="M4 5h16v11H9l-5 4z" data-astro-cid-zq4w6i7h></path></svg>דוגמה לתשובה שתקבלו</p><div class="ai-answer-body" data-astro-cid-zq4w6i7h><p><strong>הנוסחה:</strong></p><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-gus61c1" dir="ltr" data-astro-cid-ggshasbz>=IF(AND(C2&gt;=B2,D2&gt;=10),<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;מצטיין&quot;</span></bdi>,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;&quot;</span></bdi>)</code><button type="button" class="copy-btn" data-copy-target="f-gus61c1" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div></figure><ul>
+<li><strong>AND(…)</strong>: בודקת ששני התנאים מתקיימים ביחד.</li>
+<li><strong>C2&gt;=B2</strong>: המכירות לפחות כמו היעד.</li>
+<li><strong>D2&gt;=10</strong>: לפחות 10 עסקאות.</li>
+<li><strong>“מצטיין”</strong>: מה יופיע אם שני התנאים מתקיימים.</li>
+<li><strong>“”</strong>: תא ריק בכל מקרה אחר.</li>
+</ul><p>גררו את הנוסחה למטה עד H11.</p></div></div>
+<h3 id="2-מה-הנוסחה-הזאת-עושה">2. “מה הנוסחה הזאת עושה?”</h3>
+<p>קיבלתם קובץ עם IF מקונן ארוך ולא מבינים אותו? העתיקו אותו מ<strong>שורת הנוסחאות</strong> ובקשו הסבר:</p>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-v99yh2d" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>הסבר של נוסחה קיימת</p><div class="ai-prompt-text" id="p-v99yh2d" data-astro-cid-ruphkt7c><p>הסבר לי בעברית פשוטה, שלב אחר שלב, מה עושה הנוסחה הזאת מאקסל. אחר כך תן 3 דוגמאות של ערכים ומה הנוסחה תחזיר לכל אחד:
+[הדביקו כאן את הנוסחה]</p></div></div>
+<h3 id="3-עם-copilot-באקסל">3. עם Copilot באקסל</h3>
+<p>אם יש לכם Copilot, אפשר לבקש ממנו ישירות בקובץ: “הוסף עמודה שמסמנת לשיחה כל מוכר שהגיע לפחות מ-80% מהיעד”. Copilot מציע עמודה חדשה עם הנוסחה, ואפשר לראות אותה לפני שמוסיפים. בדקו אותה בדיוק כמו נוסחה מ-ChatGPT.</p>
+<h3 id="איך-בודקים-שה-ai-לא-טעה">איך בודקים שה-AI לא טעה</h3>
+<ol>
+<li><strong>בדקו את ערך הגבול.</strong> הכניסו לשורת ניסיון מכירות <strong>שוות בדיוק</strong> ליעד. התשובה הגיונית? (כאן בודקים אם נכתב <code>&gt;=</code> או <code>&gt;</code>.)</li>
+<li><strong>בדקו שורה אחת מכל סוג.</strong> לפחות שורה אחת שעומדת בתנאי ואחת שלא. ב-AND, גם שורה שעומדת רק בחצי מהתנאי.</li>
+<li><strong>מילים בעברית - אות באות.</strong> אם הנוסחה בודקת אם <code>F2</code> שווה ל<strong>כן</strong>, והתא מכיל <strong>כן</strong> עם רווח בסוף, התנאי לא יתקיים.</li>
+<li><strong>בדקו את הסדר ב-IFS.</strong> התנאי הראשון הוא הקשה ביותר?</li>
+<li><strong>פסיק או נקודה-פסיק?</strong> בחלק מהמחשבים אקסל מפריד בין חלקי הנוסחה ב-<code>;</code>. אם הנוסחה מה-AI לא מתקבלת, החליפו את הפסיקים.</li>
+</ol>
+<h2 id="תרגיל-בונוסים-לצוות-מכירות">תרגיל: בונוסים לצוות מכירות</h2>
+<section class="exercise" aria-labelledby="exercise-title" data-astro-cid-uuxinsbd><div class="exercise-head" data-astro-cid-uuxinsbd><div data-astro-cid-uuxinsbd><p class="exercise-kicker" data-astro-cid-uuxinsbd>עכשיו תורכם · כ-25 דקות</p><h3 id="exercise-title" data-astro-cid-uuxinsbd>מי עמד ביעד, מי מצטיין ומי צריך שיחה</h3></div><a class="btn btn--accent" href="/excel-ai-course/downloads/lesson-05-practice.xlsx" download data-astro-cid-uuxinsbd><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-uuxinsbd><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-uuxinsbd></path></svg>הורדת קובץ התרגול<span class="file-name" dir="ltr" data-astro-cid-uuxinsbd>lesson-05-practice.xlsx</span></a></div><div class="exercise-body" data-astro-cid-uuxinsbd><p>בגיליון <strong>מכירות</strong> יש 10 מוכרים בחנות רהיטים: יעד חודשי, מכירות בפועל ומספר עסקאות. אחוז הבונוס (5%) כתוב בתא <code>N2</code>. כל נוסחה כותבים בשורה 2 וגוררים עד שורה 11.</p><ol>
+<li>ב-<code>E2</code> חשבו <strong>אחוז מהיעד</strong>: מכירות חלקי יעד. עצבו כאחוז.</li>
+<li>ב-<code>F2</code> כתבו IF שמחזיר <strong>כן</strong> אם המכירות גדולות או שוות ליעד, ואחרת <strong>לא</strong>.</li>
+<li>ב-<code>G2</code> חשבו <strong>בונוס</strong>: אם עמד ביעד, המכירות כפול <code>$N$2</code>. אחרת 0.</li>
+<li>ב-<code>H2</code> כתבו <strong>מצטיין</strong> אם עמד ביעד וגם סגר לפחות 10 עסקאות. אחרת השאירו ריק (AND).</li>
+<li>ב-<code>I2</code> כתבו <strong>לשיחה</strong> אם אחוז מהיעד קטן מ-80%, או שסגר פחות מ-3 עסקאות. אחרת ריק (OR).</li>
+<li>ב-<code>J2</code> חשבו <strong>דרגה</strong> עם IFS: 120% ומעלה זהב, 100% ומעלה כסף, 80% ומעלה ארד, אחרת ללא.</li>
+<li>ב-<code>K2</code> חשבו <strong>ממוצע לעסקה</strong>: מכירות חלקי עסקאות. גררו, ראו את השגיאה בשורה 7, ותקנו עם IFERROR (במקום שגיאה: 0).</li>
+<li>ב-<code>N5</code> חשבו את <strong>סך הבונוסים</strong> (SUM). כתבו את הסכום בגיליון <strong>משימות</strong>, בתא <code>C12</code>.</li>
+<li>הפעילו סינון (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Shift</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>L</kbd></span>) וסננו את עמודת <strong>עמד ביעד?</strong> לפי <strong>כן</strong>. כמה מוכרים עמדו ביעד? כתבו בתא <code>C13</code>. נקו את הסינון.</li>
+<li>מי עמד ביעד, ובכל זאת מסומן <strong>לשיחה</strong>? כתבו את השם בתא <code>C14</code>.</li>
+<li>שנו את <code>N2</code> ל-6%. מה סך הבונוסים עכשיו? כתבו בתא <code>C15</code>, ואז החזירו את <code>N2</code> ל-5%.</li>
+<li>שמרו בשם <strong>בונוסים-מרץ</strong>.</li>
+</ol></div></section>
+<details class="solution" data-astro-cid-43d74g3l><summary data-astro-cid-43d74g3l><span class="sol-icon" aria-hidden="true" data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M6 9l6 6 6-6" data-astro-cid-43d74g3l></path></svg></span><span data-astro-cid-43d74g3l>הצגת הפתרון</span><span class="sol-hint" data-astro-cid-43d74g3l>(נסו קודם לבד 🙂)</span></summary><div class="solution-body" data-astro-cid-43d74g3l><p>הנוסחאות בשורה 2 (בשאר השורות המספר מתחלף):</p><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-jq3lswu" dir="ltr" data-astro-cid-ggshasbz>=C2/B2</code><button type="button" class="copy-btn" data-copy-target="f-jq3lswu" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>E2 - אחוז מהיעד. אבי כהן: 124%</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-9pjgjuj" dir="ltr" data-astro-cid-ggshasbz>=IF(C2&gt;=B2,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;כן&quot;</span></bdi>,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;לא&quot;</span></bdi>)</code><button type="button" class="copy-btn" data-copy-target="f-9pjgjuj" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>F2 - עמד ביעד?</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-tbcnuv2" dir="ltr" data-astro-cid-ggshasbz>=IF(C2&gt;=B2,C2*$N$2,0)</code><button type="button" class="copy-btn" data-copy-target="f-tbcnuv2" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>G2 - בונוס. אבי כהן: 3,100 ₪</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-77zryxa" dir="ltr" data-astro-cid-ggshasbz>=IF(AND(C2&gt;=B2,D2&gt;=10),<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;מצטיין&quot;</span></bdi>,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;&quot;</span></bdi>)</code><button type="button" class="copy-btn" data-copy-target="f-77zryxa" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>H2 - מצטיין</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-z3u002c" dir="ltr" data-astro-cid-ggshasbz>=IF(OR(E2&lt;0.8,D2&lt;3),<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;לשיחה&quot;</span></bdi>,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;&quot;</span></bdi>)</code><button type="button" class="copy-btn" data-copy-target="f-z3u002c" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>I2 - לשיחה</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-79dag1g" dir="ltr" data-astro-cid-ggshasbz>=IFS(E2&gt;=1.2,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;זהב&quot;</span></bdi>,E2&gt;=1,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;כסף&quot;</span></bdi>,E2&gt;=0.8,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;ארד&quot;</span></bdi>,TRUE,<bdi dir="ltr" data-astro-cid-ggshasbz><span class="w" data-astro-cid-ggshasbz>&quot;ללא&quot;</span></bdi>)</code><button type="button" class="copy-btn" data-copy-target="f-79dag1g" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>J2 - דרגה</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-5zx9sqa" dir="ltr" data-astro-cid-ggshasbz>=IFERROR(C2/D2,0)</code><button type="button" class="copy-btn" data-copy-target="f-5zx9sqa" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>K2 - ממוצע לעסקה</figcaption></figure><ul>
+<li><strong>משימה 8:</strong> סך הבונוסים <strong>12,525 ₪</strong>.</li>
+<li><strong>משימה 9:</strong> <strong>5</strong> מוכרים עמדו ביעד: אבי כהן, בתיה לוי, הדס ביטון, זיו מלכה ויעל דוד.</li>
+<li><strong>משימה 10:</strong> <strong>זיו מלכה</strong>. הוא הגיע בדיוק ל-100% מהיעד, אבל סגר רק 2 עסקאות. ב-OR מספיק תנאי אחד.</li>
+<li><strong>משימה 11:</strong> עם 6%, סך הבונוסים הוא <strong>15,030 ₪</strong>.</li>
+<li><strong>מצטיינים:</strong> אבי כהן, הדס ביטון ויעל דוד (יעל סגרה בדיוק 10 עסקאות, וזה מספיק כי כתבנו <code>&gt;=</code>).</li>
+<li><strong>דרגות:</strong> זהב - 2, כסף - 3, ארד - 2, ללא - 3.</li>
+</ul><a class="btn btn--ghost" href="/excel-ai-course/downloads/lesson-05-solution.xlsx" download data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-43d74g3l></path></svg>הורדת קובץ הפתרון <span class="file-name" dir="ltr" data-astro-cid-43d74g3l>lesson-05-solution.xlsx</span></a></div></details>
+<h2 id="טעויות-נפוצות-ואיך-מתקנים-אותן">טעויות נפוצות ואיך מתקנים אותן</h2>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>קיבלתי #NAME? בנוסחת IF</p><div class="mistake-body" data-astro-cid-vargjwmc><p>כמעט תמיד: מילה בעברית בלי מירכאות. בדקו ש<strong>כן</strong>, <strong>לא</strong> וכל מילה אחרת בנוסחה מוקפות ב-<code>&quot;&quot;</code>. גם מירכאות “חכמות” (״ או “ ”) שהודבקו מוורד או מצ’אט לא יעבדו. הקלידו אותן מחדש באקסל.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>מי שהגיע בדיוק ליעד לא קיבל בונוס</p><div class="mistake-body" data-astro-cid-vargjwmc><p>כתבתם <code>&gt;</code> במקום <code>&gt;=</code>. “לפחות”, “עמד ב”, “מינימום” - כולם <code>&gt;=</code>.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>כולם קיבלו את אותה דרגה ב-IFS</p><div class="mistake-body" data-astro-cid-vargjwmc><p>התנאים לא בסדר הנכון. התנאי הראשון צריך להיות הקשה ביותר (120%), ואחריו הקלים יותר.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>אקסל לא מקבל את הנוסחה ומסמן את הפסיק</p><div class="mistake-body" data-astro-cid-vargjwmc><p>בהגדרות האזור של המחשב שלכם, אקסל מפריד בין חלקי פונקציה בנקודה-פסיק <code>;</code>. החליפו כל פסיק ב-<code>;</code>.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>#N/A ב-IFS</p><div class="mistake-body" data-astro-cid-vargjwmc><p>אף תנאי לא התקיים, ואין זוג “אחרת”. הוסיפו בסוף <code>TRUE</code> ואחריו מה להחזיר בכל מקרה אחר.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>IF בודק מילה ולא מוצא אותה</p><div class="mistake-body" data-astro-cid-vargjwmc><p>התנאי “<code>F2</code> שווה ל<strong>כן</strong>” לא מתקיים, למרות שבתא כתוב <strong>כן</strong>? כנראה יש רווח מיותר לפני או אחרי המילה. היכנסו לתא עם F2 ובדקו. (בשיעור 7 נלמד פונקציה שמנקה רווחים.)</p></div></div></div><section class="quiz quiz--print" data-astro-cid-t35we56s><h2 data-astro-cid-t35we56s>בוחן קצר</h2><ol class="quiz-list" data-astro-cid-t35we56s><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>ב-IF יש שלושה חלקים: תנאי, מה להחזיר אם כן, ומה להחזיר אם לא. מה יחזיר IF כשהתנאי לא מתקיים?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> את החלק השני</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> את החלק השלישי</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> את המילה FALSE תמיד</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> שגיאה</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>כתבתם IF שמחזיר את המילה כן, אבל בלי מירכאות סביבה. התקבל</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> כי IF לא יודע להחזיר טקסט</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> כי טקסט בתוך נוסחה חייב להיות בין מירכאות</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> כי צריך לכתוב את המילה באנגלית</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> כי העמודה צרה מדי</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>מה מחזירה AND(C2&gt;=B2,D2&gt;=10) כשהמוכר עמד ביעד, אבל סגר רק 8 עסקאות?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> TRUE, כי תנאי אחד מתקיים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> FALSE, כי AND דורשת שכל התנאים יתקיימו</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> 8</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> שגיאה</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>ב-IFS כתבתם קודם את התנאי &#39;לפחות 80% מהיעד → ארד&#39;, ורק אחריו &#39;לפחות 100% → כסף&#39;. מה יקבל מוכר שהגיע ל-130%?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> כסף</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> זהב</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> ארד</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> שגיאה</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>מה תחזיר הנוסחה IFERROR(C2/D2,0) אם בתא D2 יש 0?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> #DIV/0!</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> 0</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> את C2</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> תא ריק</li></ul></li></ol><h3 data-astro-cid-t35we56s>תשובות</h3><ol class="quiz-answers" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. את החלק השלישי</strong> – החלק השלישי הוא &#39;אחרת&#39;. אם לא כתבתם חלק שלישי בכלל, אקסל יחזיר FALSE.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. כי טקסט בתוך נוסחה חייב להיות בין מירכאות</strong> – בלי מירכאות, אקסל חושב שהמילה היא שם של פונקציה או של טווח, ולא מכיר אותה. מספרים כותבים בלי מירכאות, טקסט תמיד בין &quot;&quot;.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. FALSE, כי AND דורשת שכל התנאים יתקיימו</strong> – AND = &#39;וגם&#39;: כל התנאים חייבים להתקיים. OR = &#39;או&#39;: מספיק שאחד מהם מתקיים. כאן OR הייתה מחזירה TRUE.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ג. ארד</strong> – IFS עוברת על התנאים לפי הסדר ועוצרת בראשון שמתקיים. 130% הוא גם &#39;לפחות 80%&#39;, ולכן הוא נעצר כבר שם. תמיד מתחילים מהתנאי הכי קשה.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. 0</strong> – C2/D2 נותן שגיאה של חלוקה באפס. IFERROR תופסת את השגיאה ומחזירה במקומה את מה שכתוב בחלק השני: 0.</li></ol></section><script type="module">document.querySelectorAll(`[data-quiz]`).forEach(e=>{let t=Number(e.dataset.total),n=e.querySelector(`.quiz-score`),r=()=>{let r=[...e.querySelectorAll(`.quiz-q`)],i=r.filter(e=>e.dataset.state),a=r.filter(e=>e.dataset.state===`right`).length;n&&i.length===t&&(n.textContent=a===t?`מושלם! ${a} מתוך ${t} 🎉`:`ענית נכון על ${a} מתוך ${t}. אפשר לחזור לשאלות ולנסות שוב.`)};e.querySelectorAll(`.quiz-q`).forEach(e=>{let t=Number(e.dataset.answer),n=e.querySelector(`.q-feedback`),i=e.querySelector(`.fb-status`);e.addEventListener(`change`,a=>{let o=a.target,s=Number(o.value),c=s===t;e.dataset.state=c?`right`:`wrong`,e.querySelectorAll(`.q-opt`).forEach((e,n)=>{e.classList.toggle(`is-right`,c&&n===t),e.classList.toggle(`is-wrong`,!c&&n===s)}),i.textContent=c?`✓ נכון!`:`✗ לא בדיוק. נסו שוב, או קראו את ההסבר:`,n.hidden=!1,n.classList.toggle(`is-right`,c),r()})})});</script><section class="p-summary"><h2>מה למדנו</h2><ul><li>IF בודקת תנאי ומחזירה דבר אחד אם הוא מתקיים, ודבר אחר אם לא.</li><li>סימני השוואה - שווה, שונה, גדול, קטן, גדול או שווה, קטן או שווה. &quot;עמד ביעד&quot; או &quot;לפחות&quot; = גדול או שווה (C2&gt;=B2).</li><li>טקסט בתוך נוסחה תמיד בין מירכאות. &quot;&quot; (שתי מירכאות צמודות) = תא שנראה ריק.</li><li>AND - כל התנאים חייבים להתקיים. OR - מספיק אחד.</li><li>IFS בודקת כמה תנאים לפי הסדר ועוצרת בראשון שמתקיים. מתחילים מהתנאי הקשה ביותר, ו-TRUE בסוף = &quot;כל השאר&quot;.</li><li>IFERROR מחליפה שגיאה בערך שבוחרים. משתמשים בה רק כשמבינים למה השגיאה קורית.</li><li>חלון &quot;ארגומנטים של פונקציה&quot; (Shift+F3 או fx) מראה תיבה לכל חלק ואת התוצאה עוד לפני האישור.</li></ul></section></main><script>
+      document.querySelectorAll('details').forEach((el) => el.setAttribute('open', ''));
+    </script></body></html>

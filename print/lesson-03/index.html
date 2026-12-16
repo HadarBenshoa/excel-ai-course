@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="pdf-filename" content="lesson-03-formulas.pdf"><meta name="pdf-header" content="שיעור 3: הנוסחה הראשונה"><title>שיעור 3: הנוסחה הראשונה – גרסה להדפסה</title><link rel="stylesheet" href="/excel-ai-course/_astro/lessons.B-fsUUDZ.css"><link rel="stylesheet" href="/excel-ai-course/_astro/mdx.9mPdILRB.css"><style>.print-page{background:#fff}.print-page .sheet{max-width:48rem;margin:0 auto;padding:1.5rem}.print-page .copy-btn,.print-page .sol-hint,.print-page .sol-icon{display:none!important}.print-page .exercise .btn{min-height:0;color:var(--green-800);background:0 0;border:0;padding:0;font-size:.95rem}.print-page .exercise .btn svg{display:none}.print-page .exercise .btn:before{content:"קובץ התרגול להורדה באתר: ";font-weight:400}.print-page .exercise .btn{font-size:0}.print-page .exercise .btn:before,.print-page .exercise .btn .file-name{font-size:.95rem}.print-page .solution-body .btn{display:none}.p-head{border-bottom:3px solid var(--green-700);margin-bottom:1.5rem;padding-bottom:1rem}.p-brand{color:var(--green-800);align-items:center;gap:.5rem;font-weight:800;display:flex}.p-meta{color:var(--ink-soft);margin:.75rem 0 .25rem}.p-desc{color:var(--ink-soft);font-size:1.1em}.p-goals{background:var(--green-50);border-radius:var(--radius-sm);padding:.6rem 1rem .2rem}.p-goals h2{border:0;margin:0 0 .3rem;padding:0;font-size:1.1rem}.p-goals ul,.p-summary ul{padding-inline-start:1.3rem}.p-summary{border-top:3px solid var(--green-700);margin-top:2rem}@media print{.print-page .sheet{max-width:none;padding:0}.print-page h1{font-size:24pt}.print-page h2{margin-top:1.4rem;font-size:16pt}.print-page .shot-ph-body{min-height:0;padding:.6rem}}
+.kbd-combo[data-astro-cid-7vv3zwgx]{white-space:nowrap;unicode-bidi:isolate;align-items:center;gap:.15rem;display:inline-flex}.kbd-combo[data-astro-cid-7vv3zwgx]>span[data-astro-cid-7vv3zwgx]{color:var(--ink-soft);font-size:.8em}
+</style></head><body class="print-page"><main class="sheet"><header class="p-head"><div class="p-brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="9" fill="#0e6b3a"></rect><path d="M8 15h24M8 24h24M17 8v24" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"></path><rect x="17.75" y="15.75" width="14.25" height="8.25" fill="#f2a541" rx="1"></rect><path d="M30.5 4.5l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#ffffff"></path></svg> אקסל חכם עם AI</div><p class="p-meta">שיעור 3 מתוך 15 · משך משוער: כ-55 דקות</p><h1>הנוסחה הראשונה</h1><p class="p-desc">כותבים נוסחאות ראשונות, מכירים חמש פונקציות שימושיות (SUM, AVERAGE, MIN, MAX, COUNT), ומבינים מה קורה לנוסחה כשמעתיקים אותה, ומתי צריך את הסימן $.</p><div class="p-goals"><h2>בסוף השיעור תדעו:</h2><ul><li>לכתוב נוסחה שמחשבת עם תאים אחרים</li><li>להבין את ההבדל בין מה שרואים בתא למה שכתוב בשורת הנוסחאות</li><li>להשתמש ב-SUM, AVERAGE, MIN, MAX ו-COUNT</li><li>להשתמש בכפתור הסכום האוטומטי</li><li>להעתיק נוסחה לשורות אחרות בגרירה אחת</li><li>לנעול תא בנוסחה עם הסימן $ (הפניה מוחלטת)</li><li>לזהות ולתקן שגיאות נפוצות כמו</li></ul></div></header><div class="prose"><h2 id="מה-זו-נוסחה">מה זו נוסחה?</h2>
+<p><strong>נוסחה</strong> (Formula) היא הוראת חישוב שכותבים בתא. אקסל מחשב אותה ומציג בתא את <strong>התוצאה</strong>.</p>
+<p>הכלל הכי חשוב: <strong>כל נוסחה מתחילה בסימן =</strong>.</p>
+<p>נסו עכשיו: בחרו תא ריק, הקלדו את מה שכתוב למטה ולחצו <strong>Enter</strong>.</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-jgqv2su" dir="ltr" data-astro-cid-ggshasbz>=5+3</code><button type="button" class="copy-btn" data-copy-target="f-jgqv2su" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span><script type="module">async function e(e){try{return await navigator.clipboard.writeText(e),!0}catch{try{let t=document.createElement(`textarea`);t.value=e,t.setAttribute(`readonly`,``),t.style.position=`fixed`,t.style.opacity=`0`,document.body.appendChild(t),t.select();let n=document.execCommand(`copy`);return t.remove(),n}catch{return!1}}}function t(){document.querySelectorAll(`[data-copy-target]`).forEach(t=>{if(t.dataset.bound)return;t.dataset.bound=`1`;let n=t.querySelector(`.copy-label`),r=t.parentElement?.querySelector(`.copy-status`),i=n?.textContent??`העתק`;t.addEventListener(`click`,async()=>{let a=document.getElementById(t.dataset.copyTarget);if(!a)return;let o=await e((a.innerText||a.textContent||``).trim());n&&(n.textContent=o?`הועתק!`:`לא הצלחתי להעתיק`),r&&(r.textContent=o?`הטקסט הועתק ללוח`:`ההעתקה נכשלה. סמנו את הטקסט והעתיקו עם Ctrl+C`),t.dataset.copied=String(o),window.setTimeout(()=>{n&&(n.textContent=i),t.dataset.copied=`false`},2e3)})})}t();</script></div><figcaption data-astro-cid-ggshasbz>בתא יופיע 8.</figcaption></figure>
+<p>עכשיו לחצו שוב על התא. <strong>בתא</strong> רואים 8, אבל <strong>בשורת הנוסחאות</strong> רואים את הנוסחה <code>=5+3</code>. זה הקסם של אקסל: הנוסחה מסתתרת מאחורי התוצאה.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-03/cell-vs-formula-bar.png" alt="תא שמציג את המספר 8, ובשורת הנוסחאות שמעליו כתוב =5+3" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h3 id="סימני-החשבון-באקסל">סימני החשבון באקסל</h3>
+<table>
+<thead>
+<tr>
+<th>פעולה</th>
+<th>סימן</th>
+<th>דוגמה</th>
+<th>תוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>חיבור</td>
+<td><code>+</code></td>
+<td><code>=10+5</code></td>
+<td>15</td>
+</tr>
+<tr>
+<td>חיסור</td>
+<td><code>-</code></td>
+<td><code>=10-5</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>כפל</td>
+<td><code>*</code> (כוכבית)</td>
+<td><code>=10*5</code></td>
+<td>50</td>
+</tr>
+<tr>
+<td>חילוק</td>
+<td><code>/</code> (לוכסן)</td>
+<td><code>=10/5</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>חזקה</td>
+<td><code>^</code></td>
+<td><code>=10^2</code></td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p>כמו בחשבון בבית הספר: קודם כפל וחילוק, אחר כך חיבור וחיסור. רוצים לשנות את הסדר? סוגריים: <code>=(10+5)*2</code> נותן 30.</p>
+<h2 id="חישוב-עם-תאים-לא-עם-מספרים">חישוב עם תאים, לא עם מספרים</h2>
+<p><code>=5+3</code> זה נחמד, אבל הכוח האמיתי של אקסל הוא לחשב עם <strong>כתובות של תאים</strong>.</p>
+<p>נניח שב-<code>B2</code> יש כמות (34 יחידות) וב-<code>C2</code> יש מחיר (12 ₪). בתא <code>D2</code> נכתוב:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-1nl2ray" dir="ltr" data-astro-cid-ggshasbz>=B2*C2</code><button type="button" class="copy-btn" data-copy-target="f-1nl2ray" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>כמות כפול מחיר: 34 × 12 = 408.</figcaption></figure>
+<p>למה זה עדיף על <code>=34*12</code>? כי אם תשנו את הכמות ב-<code>B2</code> ל-40, התא <code>D2</code> יתעדכן <strong>לבד</strong> ל-480. לא צריך לחשב שום דבר מחדש.</p>
+<h3 id="הדרך-הנוחה-להצביע-במקום-להקליד">הדרך הנוחה: להצביע במקום להקליד</h3>
+<ol>
+<li>בחרו את <code>D2</code> והקלידו <strong>=</strong>.</li>
+<li><strong>לחצו</strong> על התא <code>B2</code>. אקסל כותב את הכתובת בשבילכם, ומקיף את התא במסגרת צבעונית.</li>
+<li>הקלידו כוכבית: <code>*</code>.</li>
+<li>לחצו על <code>C2</code>.</li>
+<li>לחצו <strong>Enter</strong>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-03/pointing-mode.png" alt="באמצע כתיבת הנוסחה =B2*C2: התא B2 מוקף במסגרת כחולה, התא C2 במסגרת אדומה, והכתובות בנוסחה צבועות באותם צבעים" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="צבעים שעוזרים לבדוק" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>צבעים שעוזרים לבדוק</p><p>כשעורכים נוסחה (לחיצה כפולה או <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F2</kbd></span>), כל כתובת בנוסחה צבועה בצבע אחר, ואותו צבע מסמן את התא בגיליון. ככה רואים מיד אם הנוסחה מצביעה על התאים הנכונים.</p></div></aside>
+<h2 id="פונקציות-חישובים-מוכנים">פונקציות: חישובים מוכנים</h2>
+<p><strong>פונקציה</strong> (Function) היא חישוב שאקסל כבר יודע לעשות. במקום לכתוב <code>=D2+D3+D4+D5+D6+D7+D8+D9</code>, כותבים:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-lajzww6" dir="ltr" data-astro-cid-ggshasbz>=SUM(D2:D9)</code><button type="button" class="copy-btn" data-copy-target="f-lajzww6" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>מחברת את כל התאים מ-D2 ועד D9.</figcaption></figure>
+<p>כל פונקציה בנויה אותו דבר:</p>
+<ul>
+<li><strong>שם</strong> הפונקציה: <code>SUM</code>.</li>
+<li><strong>סוגריים</strong>.</li>
+<li>בתוך הסוגריים, <strong>על מה</strong> לחשב. בדרך כלל טווח, כמו <code>D2:D9</code>. החלק הזה נקרא <strong>ארגומנט</strong> (Argument).</li>
+</ul>
+<aside class="callout callout--warning" aria-label="שמות הפונקציות באנגלית, גם באקסל בעברית" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>שמות הפונקציות באנגלית, גם באקסל בעברית</p><p>גם כשכל התפריטים בעברית, שמות הפונקציות נשארים באנגלית: <code>SUM</code>, <code>AVERAGE</code> וכן הלאה. הנוסחה כולה נכתבת משמאל לימין.</p></div></aside>
+<h3 id="חמש-הפונקציות-של-השיעור">חמש הפונקציות של השיעור</h3>
+<table>
+<thead>
+<tr>
+<th>פונקציה</th>
+<th>מה היא עושה</th>
+<th>דוגמה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SUM</code></td>
+<td>מחברת</td>
+<td>סך כל ההכנסות</td>
+</tr>
+<tr>
+<td><code>AVERAGE</code></td>
+<td>ממוצע</td>
+<td>ההכנסה הממוצעת למוצר</td>
+</tr>
+<tr>
+<td><code>MAX</code></td>
+<td>המספר הכי גדול</td>
+<td>המוצר שהכניס הכי הרבה</td>
+</tr>
+<tr>
+<td><code>MIN</code></td>
+<td>המספר הכי קטן</td>
+<td>המוצר שהכניס הכי מעט</td>
+</tr>
+<tr>
+<td><code>COUNT</code></td>
+<td>סופרת כמה תאים יש בהם <strong>מספרים</strong></td>
+<td>כמה מוצרים יש ברשימה</td>
+</tr>
+</tbody>
+</table>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-skoawu0" dir="ltr" data-astro-cid-ggshasbz>=AVERAGE(D2:D9)</code><button type="button" class="copy-btn" data-copy-target="f-skoawu0" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div></figure>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-d5e8rze" dir="ltr" data-astro-cid-ggshasbz>=MAX(D2:D9)</code><button type="button" class="copy-btn" data-copy-target="f-d5e8rze" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div></figure>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-bf8724j" dir="ltr" data-astro-cid-ggshasbz>=MIN(D2:D9)</code><button type="button" class="copy-btn" data-copy-target="f-bf8724j" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div></figure>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-poul82w" dir="ltr" data-astro-cid-ggshasbz>=COUNT(D2:D9)</code><button type="button" class="copy-btn" data-copy-target="f-poul82w" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div></figure>
+<aside class="callout callout--tip" aria-label="אקסל משלים בשבילכם" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>אקסל משלים בשבילכם</p><p>כשמקלידים <code>=AV</code>, נפתחת רשימה של פונקציות שמתחילות כך (הראשונה ברשימה היא AVEDEV, לא AVERAGE). ליד הפונקציה המסומנת מופיע הסבר קצר. בחרו בחיצים ולחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Tab</kbd></span>. אקסל משלים את השם ופותח סוגריים. זה גם מונע טעויות כתיב.</p></div></aside>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-03/function-autocomplete.png" alt="מקלידים =AV בתא, ומתחת נפתחת רשימה: AVEDEV, AVERAGE, AVERAGEA, AVERAGEIF ו-AVERAGEIFS. AVERAGE מסומנת, ולידה הסבר קצר מה היא מחזירה" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h3 id="הקיצור-סכום-אוטומטי">הקיצור: סכום אוטומטי</h3>
+<ol>
+<li>בחרו את התא <strong>מתחת</strong> לעמודת המספרים (או לידה).</li>
+<li>בכרטיסייה <strong>בית</strong>, לחצו על <strong>סכום אוטומטי</strong> (AutoSum), הכפתור עם הסימן <strong>Σ</strong>. או בקיצור: <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>=</kbd></span>.</li>
+<li>אקסל מנחש את הטווח ומסמן אותו בקו מהבהב. אם הוא צדק, לחצו <strong>Enter</strong>. אם לא, גררו לבחירת הטווח הנכון ואז <strong>Enter</strong>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-03/autosum.png" alt="כפתור הסכום האוטומטי Σ בכרטיסייה בית, והחץ הקטן לידו פתוח עם האפשרויות סכום, ממוצע, ספירת מספרים, מקסימום ומינימום" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>החץ הקטן שליד הכפתור מציע גם <strong>ממוצע</strong>, <strong>ספירת מספרים</strong>, <strong>מקסימום</strong> ו<strong>מינימום</strong>. אלה בדיוק AVERAGE, COUNT, MAX ו-MIN.</p>
+<aside class="callout callout--tip" aria-label="סכום בלי נוסחה בכלל" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>סכום בלי נוסחה בכלל</p><p>רק רוצים לדעת כמה זה יוצא? בחרו את התאים ותסתכלו על <strong>שורת המצב</strong> בתחתית המסך. אקסל מראה שם ממוצע, ספירה וסכום, בלי לכתוב כלום.</p></div></aside>
+<h2 id="מעתיקים-נוסחה-הפניה-יחסית">מעתיקים נוסחה: הפניה יחסית</h2>
+<p>כתבתם <code>=B2*C2</code> בשורה 2. עכשיו צריך את אותו חישוב לכל המוצרים. לא צריך לכתוב 8 נוסחאות:</p>
+<ol>
+<li>בחרו את <code>D2</code>.</li>
+<li>גררו את <strong>ידית המילוי</strong> (הריבוע הקטן בפינה) עד <code>D9</code>. או: לחיצה כפולה על ידית המילוי.</li>
+<li>בדקו את <code>D5</code>: בשורת הנוסחאות כתוב <code>=B5*C5</code>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-03/relative-copy.png" alt="עמודה D אחרי גרירת הנוסחה למטה. התא D5 בחור, ובשורת הנוסחאות כתוב =B5*C5" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>אקסל הבין את הכוונה: “כפול את שני התאים <strong>שמימין לי, באותה שורה</strong>”. כשהנוסחה יורדת שורה, גם הכתובות יורדות שורה. זו <strong>הפניה יחסית</strong> (Relative reference), והיא ברירת המחדל.</p>
+<aside class="callout callout--tip" aria-label="לראות את כל הנוסחאות בבת אחת" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>לראות את כל הנוסחאות בבת אחת</p><p><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>`</kbd></span> (המקש שמתחת ל-Esc) מציג בכל התאים את הנוסחאות במקום התוצאות. לחיצה נוספת מחזירה. אפשר גם: <strong>נוסחאות</strong> ← <strong>הצג נוסחאות</strong> (Formulas ← Show Formulas).</p></div></aside>
+<h2 id="נועלים-תא-הפניה-מוחלטת-עם-">נועלים תא: הפניה מוחלטת עם $</h2>
+<p>לפעמים <strong>לא</strong> רוצים שהכתובת תזוז. דוגמה: מחיר כולל מע“מ. שיעור המע”מ כתוב בתא אחד, <code>H2</code>, וכל המוצרים צריכים להשתמש <strong>באותו</strong> תא.</p>
+<p>אם נכתוב ב-<code>E2</code> את <code>=C2*(1+H2)</code> ונגרור למטה, ב-<code>E3</code> יופיע <code>=C3*(1+H3)</code>. אבל <code>H3</code> ריק, ולכן התוצאה שגויה.</p>
+<p>הפתרון: לנעול את <code>H2</code> עם <strong>$</strong>:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-ta0wcat" dir="ltr" data-astro-cid-ggshasbz>=C2*(1+$H$2)</code><button type="button" class="copy-btn" data-copy-target="f-ta0wcat" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>C2 זז עם כל שורה. $H$2 נשאר תמיד H2.</figcaption></figure>
+<ul>
+<li><code>$</code> לפני האות נועל את <strong>העמודה</strong>.</li>
+<li><code>$</code> לפני המספר נועל את <strong>השורה</strong>.</li>
+<li><code>$H$2</code> נעול לגמרי. זו <strong>הפניה מוחלטת</strong> (Absolute reference).</li>
+</ul>
+<aside class="callout callout--tip" aria-label="F4 עושה את זה בשבילכם" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>F4 עושה את זה בשבילכם</p><p>בזמן כתיבת הנוסחה, אחרי שלחצתם על <code>H2</code>, לחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F4</kbd></span>. אקסל הופך את <code>H2</code> ל-<code>$H$2</code>. (במחשבים ניידים לפעמים צריך <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Fn</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F4</kbd></span>.)</p></div></aside>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-03/absolute-f4.png" alt="הצגת נוסחאות בעמודה E: בכל השורות מופיע =C2*(1+$H$2), =C3*(1+$H$2) וכן הלאה, כש-$H$2 זהה בכולן" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="למה לשים את המע״מ בתא נפרד?" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>למה לשים את המע״מ בתא נפרד?</p><p>אם המע“מ ישתנה, משנים <strong>תא אחד</strong> וכל המחירים בגיליון מתעדכנים. אם הייתם כותבים <code>1.18</code> בתוך כל נוסחה, הייתם צריכים לתקן כל אחת לבד.</p></div></aside>
+<h2 id="שגיאות-נפוצות-מה-אקסל-מנסה-להגיד">שגיאות נפוצות: מה אקסל מנסה להגיד</h2>
+<table>
+<thead>
+<tr>
+<th>מה רואים</th>
+<th>מה זה אומר</th>
+<th>איך מתקנים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#NAME?</code></td>
+<td>אקסל לא מכיר את השם. בדרך כלל טעות כתיב, כמו <code>SUMM</code></td>
+<td>מתקנים את שם הפונקציה, או בוחרים אותה מהרשימה</td>
+</tr>
+<tr>
+<td><code>#DIV/0!</code></td>
+<td>חילוק באפס, או בתא ריק</td>
+<td>בודקים שבתא שמחלקים בו יש מספר</td>
+</tr>
+<tr>
+<td><code>#VALUE!</code></td>
+<td>יש טקסט בתוך חישוב, כמו מספר שהוקלד עם המילה ש“ח</td>
+<td>מתקנים את התא כך שיהיה בו מספר בלבד</td>
+</tr>
+<tr>
+<td><code>#REF!</code></td>
+<td>הנוסחה מצביעה על תא שנמחק</td>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Z</kbd></span>, או כותבים את הנוסחה מחדש</td>
+</tr>
+<tr>
+<td><code>#####</code></td>
+<td>לא שגיאה. העמודה צרה מדי</td>
+<td>מרחיבים את העמודה</td>
+</tr>
+</tbody>
+</table>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-03/name-error.png" alt="תא שמציג #NAME? עם סימן אזהרה צהוב לידו, ובשורת הנוסחאות =SUMM(D2:D9)" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h2 id="קיצורי-מקלדת-לשיעור-הזה">קיצורי מקלדת לשיעור הזה</h2>
+<table>
+<thead>
+<tr>
+<th>מקשים</th>
+<th>מה זה עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>=</kbd></span></td>
+<td>סכום אוטומטי</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F4</kbd></span></td>
+<td>הוספת $ לכתובת (מעבר בין סוגי הפניות)</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>`</kbd></span></td>
+<td>הצגת נוסחאות / תוצאות</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F2</kbd></span></td>
+<td>עריכת נוסחה, עם הצבעים</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Tab</kbd></span></td>
+<td>בחירת פונקציה מהרשימה הנפתחת</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Enter</kbd></span></td>
+<td>מכניס את אותה נוסחה לכל התאים שבחרתם</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פינת-ה-ai">פינת ה-AI</h2>
+<p>עכשיו, כשאתם יודעים מה זו נוסחה, ה-AI הופך לעוזר חזק במיוחד. הוא יכול לכתוב נוסחאות, להסביר נוסחאות של אחרים ולמצוא טעויות.</p>
+<h3 id="1-תכתוב-לי-נוסחה">1. “תכתוב לי נוסחה”</h3>
+<p>המפתח: לתאר בדיוק <strong>איפה</strong> הנתונים נמצאים.</p>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-un571ow" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>כתיבת נוסחה מתיאור</p><div class="ai-prompt-text" id="p-un571ow" data-astro-cid-ruphkt7c><p>אני עובד/ת באקסל 365 בעברית. בגיליון שלי:
+עמודה B = כמות שנמכרה, עמודה C = מחיר ליחידה, הנתונים בשורות 2 עד 9, ושיעור המע“מ כתוב בתא H2 (מעוצב כאחוז).
+כתוב לי נוסחה לתא E2 שמחשבת מחיר ליחידה כולל מע”מ, כך שאוכל לגרור אותה עד E9.
+הסבר במשפט אחד כל חלק בנוסחה.</p></div></div>
+<div class="ai-answer" data-astro-cid-zq4w6i7h><p class="ai-answer-title" data-astro-cid-zq4w6i7h><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-zq4w6i7h><path d="M4 5h16v11H9l-5 4z" data-astro-cid-zq4w6i7h></path></svg>דוגמה לתשובה שתקבלו</p><div class="ai-answer-body" data-astro-cid-zq4w6i7h><p>הנוסחה לתא E2:</p><p><code>=C2*(1+$H$2)</code></p><ul>
+<li><code>C2</code> – המחיר ליחידה בשורה הנוכחית. אין לו $, ולכן הוא יזוז לשורה הנכונה כשתגרור.</li>
+<li><code>(1+$H$2)</code> – 1 ועוד המע“מ, כלומר 1.18. כפל בזה מוסיף 18% למחיר.</li>
+<li><code>$H$2</code> – נעול, כדי שכל השורות ישתמשו באותו תא מע“מ.</li>
+</ul></div></div>
+<h3 id="2-מה-הנוסחה-הזאת-עושה">2. “מה הנוסחה הזאת עושה?”</h3>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-fvc315o" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>הסבר על נוסחה קיימת</p><div class="ai-prompt-text" id="p-fvc315o" data-astro-cid-ruphkt7c><p>קיבלתי קובץ אקסל עם הנוסחה הזאת ואני לא מבין/ה אותה:
+=AVERAGE(D2:D9)-MIN(D2:D9)
+הסבר לי בעברית פשוטה, צעד אחר צעד, מה היא מחשבת. תן גם דוגמה עם מספרים קטנים.</p></div></div>
+<h3 id="3-עם-copilot-באקסל">3. עם Copilot באקסל</h3>
+<p>אם יש לכם <strong>Copilot</strong>, אפשר לכתוב לו ישירות: “הוסף עמודה שמחשבת הכנסה, כמות כפול מחיר”. בדרך כלל Copilot מציע את הנוסחה ומראה תצוגה מקדימה של העמודה לפני שהוא מוסיף אותה. בדקו את הנוסחה שהוא כתב לפני שאתם מאשרים.</p>
+<h3 id="איך-בודקים-שה-ai-לא-טעה">איך בודקים שה-AI לא טעה</h3>
+<ol>
+<li><strong>בדקו את הטווח.</strong> הטעות הכי נפוצה של AI: טווח קצר מדי, למשל <code>D2:D8</code> כשהנתונים מגיעים עד <code>D9</code>. השוו למספר השורות שלכם.</li>
+<li><strong>בדקו שורה אחת ביד.</strong> חשבו במחשבון את השורה הראשונה והשוו לתוצאה של הנוסחה.</li>
+<li><strong>השוו לשורת המצב.</strong> בחרו את העמודה, ושורת המצב תראה סכום וממוצע. הם צריכים להיות זהים לתוצאות של SUM ו-AVERAGE.</li>
+<li><strong>פסיק או נקודה-פסיק?</strong> באקסל בהגדרות ישראליות מפרידים בין חלקים בפונקציה בפסיק <code>,</code>. אם ה-AI כתב <code>;</code> (כמו באירופה) ומתקבלת שגיאה, החליפו לפסיק.</li>
+<li><strong>שמות פונקציות בעברית?</strong> אם ה-AI “תרגם” שם של פונקציה לעברית, זה לא יעבוד. השמות תמיד באנגלית.</li>
+<li><strong>גררו ובדקו את השורה האחרונה.</strong> אם יש בנוסחה תא שצריך להיות נעול, הטעות תופיע רק בשורות הבאות.</li>
+</ol>
+<h2 id="תרגיל-חנות-התבלינים">תרגיל: חנות התבלינים</h2>
+<section class="exercise" aria-labelledby="exercise-title" data-astro-cid-uuxinsbd><div class="exercise-head" data-astro-cid-uuxinsbd><div data-astro-cid-uuxinsbd><p class="exercise-kicker" data-astro-cid-uuxinsbd>עכשיו תורכם · כ-20 דקות</p><h3 id="exercise-title" data-astro-cid-uuxinsbd>מחשבים הכנסות של חנות קטנה</h3></div><a class="btn btn--accent" href="/excel-ai-course/downloads/lesson-03-practice.xlsx" download data-astro-cid-uuxinsbd><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-uuxinsbd><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-uuxinsbd></path></svg>הורדת קובץ התרגול<span class="file-name" dir="ltr" data-astro-cid-uuxinsbd>lesson-03-practice.xlsx</span></a></div><div class="exercise-body" data-astro-cid-uuxinsbd><p>בגיליון <strong>מכירות</strong> יש 8 תבלינים: כמה יחידות נמכרו השבוע (עמודה B) ובכמה (עמודה C). בתא <code>H2</code> כתוב שיעור המע“מ.</p><ol>
+<li>בתא <code>D2</code> כתבו נוסחה שמחשבת הכנסה: כמות כפול מחיר.</li>
+<li>העתיקו את הנוסחה עד <code>D9</code> בעזרת ידית המילוי.</li>
+<li>בתא <code>H5</code> חשבו את סך ההכנסות עם <strong>סכום אוטומטי</strong> (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>=</kbd></span>) או עם <code>SUM</code>.</li>
+<li>בתא <code>H6</code> חשבו את ההכנסה הממוצעת למוצר (<code>AVERAGE</code>).</li>
+<li>בתא <code>H7</code> מצאו את ההכנסה הגבוהה ביותר (<code>MAX</code>), וב-<code>H8</code> את הנמוכה ביותר (<code>MIN</code>).</li>
+<li>בתא <code>H9</code> ספרו כמה מוצרים יש בעמודה D (<code>COUNT</code>).</li>
+<li>בתא <code>H10</code> חשבו כמה יחידות נמכרו בסך הכול (סכום של עמודה B).</li>
+<li>בתא <code>E2</code> חשבו מחיר ליחידה כולל מע“מ, עם <code>$</code> לפני <code>H</code> ולפני 2 (או <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F4</kbd></span>). גררו עד <code>E9</code>.</li>
+<li>שנו את <code>H2</code> ל-17% וראו איך כל עמודה E משתנה. אחר כך <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Z</kbd></span>.</li>
+<li>איזה תבלין הכניס הכי הרבה? כתבו את שמו בגיליון <strong>משימות</strong>, בתא <code>C14</code>.</li>
+<li>מה סך ההכנסות? כתבו אותו (מספר בלבד) בגיליון <strong>משימות</strong>, בתא <code>C15</code>.</li>
+<li>לחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>`</kbd></span> כדי לראות את כל הנוסחאות, ושוב כדי להחזיר. שמרו בשם <strong>מכירות-חנות-תבלינים</strong>.</li>
+</ol></div></section>
+<details class="solution" data-astro-cid-43d74g3l><summary data-astro-cid-43d74g3l><span class="sol-icon" aria-hidden="true" data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M6 9l6 6 6-6" data-astro-cid-43d74g3l></path></svg></span><span data-astro-cid-43d74g3l>הצגת הפתרון</span><span class="sol-hint" data-astro-cid-43d74g3l>(נסו קודם לבד 🙂)</span></summary><div class="solution-body" data-astro-cid-43d74g3l><p>הנוסחאות בגיליון <strong>מכירות</strong>:</p><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-10bm89z" dir="ltr" data-astro-cid-ggshasbz>=B2*C2</code><button type="button" class="copy-btn" data-copy-target="f-10bm89z" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>D2: הכנסה. אחרי הגרירה, D9 מכיל =B9*C9.</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-czennmo" dir="ltr" data-astro-cid-ggshasbz>=SUM(D2:D9)</code><button type="button" class="copy-btn" data-copy-target="f-czennmo" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>H5: סך ההכנסות = 2,642 ₪.</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-lr0v4bc" dir="ltr" data-astro-cid-ggshasbz>=AVERAGE(D2:D9)</code><button type="button" class="copy-btn" data-copy-target="f-lr0v4bc" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>H6: ממוצע = 330.25 ₪.</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-ruapw0p" dir="ltr" data-astro-cid-ggshasbz>=MAX(D2:D9)</code><button type="button" class="copy-btn" data-copy-target="f-ruapw0p" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>H7: הגבוהה ביותר = 640 ₪ (זעתר).</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-vsmuoy8" dir="ltr" data-astro-cid-ggshasbz>=MIN(D2:D9)</code><button type="button" class="copy-btn" data-copy-target="f-vsmuoy8" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>H8: הנמוכה ביותר = 198 ₪ (קינמון).</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-4yj8rtc" dir="ltr" data-astro-cid-ggshasbz>=COUNT(D2:D9)</code><button type="button" class="copy-btn" data-copy-target="f-4yj8rtc" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>H9: 8 מוצרים.</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-lzpc4mw" dir="ltr" data-astro-cid-ggshasbz>=SUM(B2:B9)</code><button type="button" class="copy-btn" data-copy-target="f-lzpc4mw" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>H10: 178 יחידות.</figcaption></figure><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-y7tsuv8" dir="ltr" data-astro-cid-ggshasbz>=C2*(1+$H$2)</code><button type="button" class="copy-btn" data-copy-target="f-y7tsuv8" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>E2: 14.16 ₪. אחרי הגרירה, E9 מכיל =C9*(1+$H$2) = 28.32 ₪.</figcaption></figure><ul>
+<li><strong>משימה 10:</strong> <strong>זעתר</strong> (40 יחידות × 16 ₪ = 640 ₪).</li>
+<li><strong>משימה 11:</strong> <strong>2642</strong>.</li>
+</ul><p>קיבלתם ב-<code>E3</code> עד <code>E9</code> מחירים זהים למחיר בלי מע“מ? שכחתם את ה-<code>$</code>. בחרו את <code>E2</code>, לחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F2</kbd></span>, עמדו על <code>H2</code> בנוסחה, לחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F4</kbd></span>, Enter, וגררו שוב.</p><a class="btn btn--ghost" href="/excel-ai-course/downloads/lesson-03-solution.xlsx" download data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-43d74g3l></path></svg>הורדת קובץ הפתרון <span class="file-name" dir="ltr" data-astro-cid-43d74g3l>lesson-03-solution.xlsx</span></a></div></details>
+<h2 id="טעויות-נפוצות-ואיך-מתקנים-אותן">טעויות נפוצות ואיך מתקנים אותן</h2>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הקלדתי נוסחה, ובתא מופיע הטקסט של הנוסחה במקום תוצאה</p><div class="mistake-body" data-astro-cid-vargjwmc><p>שתי סיבות אפשריות: שכחתם את ה-<code>=</code> בהתחלה, או שהתא מעוצב כ<strong>טקסט</strong>. בדקו שיש <code>=</code>. אם כן, שנו את תבנית המספר של התא ל<strong>כללי</strong> (General), לחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F2</kbd></span> ואז Enter.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>גררתי נוסחה וקיבלתי אפסים או תוצאות מוזרות</p><div class="mistake-body" data-astro-cid-vargjwmc><p>כנראה הנוסחה משתמשת בתא קבוע (כמו מע“מ) בלי <code>$</code>. עברו לשורה השלישית או הרביעית, לחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F2</kbd></span>, ובדקו לאן הכתובות “ברחו”. מתקנים את השורה הראשונה עם <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F4</kbd></span> וגוררים שוב.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הסכום לא כולל את השורה שהוספתי</p><div class="mistake-body" data-astro-cid-vargjwmc><p>הטווח בנוסחה לא מגיע עד השורה החדשה, למשל <code>=SUM(D2:D9)</code> כשהוספתם שורה 10. לחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>F2</kbd></span> וגררו את המסגרת הצבעונית כך שתכלול גם את השורה החדשה. (בשיעור 4 נלמד על טבלאות, שמתרחבות לבד.)</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>אקסל אומר משהו על הפניה מעגלית</p><div class="mistake-body" data-astro-cid-vargjwmc><p><strong>הפניה מעגלית</strong> (Circular Reference) קורית כשנוסחה כוללת את התא שהיא עצמה נמצאת בו, למשל <code>=SUM(D2:D10)</code> בתוך <code>D10</code>. שנו את הטווח כך שיעצור בשורה שמעל: <code>=SUM(D2:D9)</code>.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>COUNT מחזירה פחות ממה שציפיתי</p><div class="mistake-body" data-astro-cid-vargjwmc><p><code>COUNT</code> סופרת רק תאים עם <strong>מספרים</strong>. אם יש מספרים שנשמרו כטקסט (נצמדים לשמאל), הם לא נספרים. תקנו אותם כמו שלמדנו בשיעור 2.</p></div></div></div><section class="quiz quiz--print" data-astro-cid-t35we56s><h2 data-astro-cid-t35we56s>בוחן קצר</h2><ol class="quiz-list" data-astro-cid-t35we56s><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>במה מתחילה כל נוסחה באקסל?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> במילה SUM</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> בסוגריים (</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> בסימן =</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> בסימן $</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>בתא D2 כתוב =B2*C2. גררתם את ידית המילוי לתא D3. מה תהיה הנוסחה ב-D3?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> =B2*C2</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> =B3*C3</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> =C3*D3</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> =B2*C3</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>מה עושה הסימן $ ב-$H$2?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> מציג את התא בשקלים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> נועל את הכתובת, כך שהיא לא משתנה כשמעתיקים את הנוסחה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> מוחק את התא אחרי החישוב</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> הופך את התא לטקסט</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>בטווח A1:A6 יש: 5, המילה שלום, 10, תא ריק, 7, ועוד המילה אין. מה תחזיר =COUNT(A1:A6)?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> 6</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> 5</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> 4</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> 3</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>הקלדתם =SUMM(B2:B9) והתקבל</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> יש טעות כתיב בשם הפונקציה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> העמודה צרה מדי</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> חילקתם באפס</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> יש בטווח תא ריק</li></ul></li></ol><h3 data-astro-cid-t35we56s>תשובות</h3><ol class="quiz-answers" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ג. בסימן =</strong> – הסימן = אומר לאקסל: &quot;מה שבא אחריי הוא חישוב&quot;. בלי =, אקסל יציג את מה שהקלדתם כטקסט.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. =B3*C3</strong> – זו הפניה יחסית: כשמעתיקים נוסחה שורה אחת למטה, גם הכתובות בה יורדות שורה. כך כל שורה מחשבת את הנתונים שלה.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. נועל את הכתובת, כך שהיא לא משתנה כשמעתיקים את הנוסחה</strong> – זו הפניה מוחלטת. $ לפני האות נועל את העמודה, $ לפני המספר נועל את השורה. לחיצה על F4 מוסיפה את הסימנים לבד.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ד. 3</strong> – COUNT סופרת רק תאים עם מספרים: 5, 10 ו-7. מילים ותאים ריקים לא נספרים.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>א. יש טעות כתיב בשם הפונקציה</strong> – #NAME? אומר שאקסל לא מכיר את השם שכתבתם. כאן נכתב SUMM במקום SUM. כדאי לבחור את הפונקציה מהרשימה שנפתחת בזמן ההקלדה.</li></ol></section><script type="module">document.querySelectorAll(`[data-quiz]`).forEach(e=>{let t=Number(e.dataset.total),n=e.querySelector(`.quiz-score`),r=()=>{let r=[...e.querySelectorAll(`.quiz-q`)],i=r.filter(e=>e.dataset.state),a=r.filter(e=>e.dataset.state===`right`).length;n&&i.length===t&&(n.textContent=a===t?`מושלם! ${a} מתוך ${t} 🎉`:`ענית נכון על ${a} מתוך ${t}. אפשר לחזור לשאלות ולנסות שוב.`)};e.querySelectorAll(`.quiz-q`).forEach(e=>{let t=Number(e.dataset.answer),n=e.querySelector(`.q-feedback`),i=e.querySelector(`.fb-status`);e.addEventListener(`change`,a=>{let o=a.target,s=Number(o.value),c=s===t;e.dataset.state=c?`right`:`wrong`,e.querySelectorAll(`.q-opt`).forEach((e,n)=>{e.classList.toggle(`is-right`,c&&n===t),e.classList.toggle(`is-wrong`,!c&&n===s)}),i.textContent=c?`✓ נכון!`:`✗ לא בדיוק. נסו שוב, או קראו את ההסבר:`,n.hidden=!1,n.classList.toggle(`is-right`,c),r()})})});</script><section class="p-summary"><h2>מה למדנו</h2><ul><li>נוסחה מתחילה תמיד ב-=. בתא רואים את התוצאה, ובשורת הנוסחאות את הנוסחה עצמה.</li><li>עדיף לחשב עם כתובות של תאים (=B2*C2) ולא עם מספרים. כך התוצאה מתעדכנת לבד כשמשהו משתנה.</li><li>פונקציה היא חישוב מוכן - שם, סוגריים ובתוכם טווח. SUM מחברת, AVERAGE ממצעת, MIN ו-MAX מוצאות קטן וגדול, COUNT סופרת מספרים.</li><li>Alt+= (סכום אוטומטי) כותב SUM בלחיצה אחת.</li><li>כשגוררים נוסחה, הכתובות בה זזות יחד איתה (הפניה יחסית).</li><li>$ נועל כתובת (הפניה מוחלטת), למשל תא של מע&quot;מ. F4 מוסיף את ה-$ לבד.</li><li>#NAME? = טעות בשם, #DIV/0! = חלוקה באפס, #VALUE! = טקסט בתוך חישוב.</li></ul></section></main><script>
+      document.querySelectorAll('details').forEach((el) => el.setAttribute('open', ''));
+    </script></body></html>

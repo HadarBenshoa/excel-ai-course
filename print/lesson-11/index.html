@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="pdf-filename" content="lesson-11-pivot.pdf"><meta name="pdf-header" content="שיעור 11: טבלת ציר (PivotTable)"><title>שיעור 11: טבלת ציר (PivotTable) – גרסה להדפסה</title><link rel="stylesheet" href="/excel-ai-course/_astro/lessons.B-fsUUDZ.css"><link rel="stylesheet" href="/excel-ai-course/_astro/mdx.9mPdILRB.css"><style>.print-page{background:#fff}.print-page .sheet{max-width:48rem;margin:0 auto;padding:1.5rem}.print-page .copy-btn,.print-page .sol-hint,.print-page .sol-icon{display:none!important}.print-page .exercise .btn{min-height:0;color:var(--green-800);background:0 0;border:0;padding:0;font-size:.95rem}.print-page .exercise .btn svg{display:none}.print-page .exercise .btn:before{content:"קובץ התרגול להורדה באתר: ";font-weight:400}.print-page .exercise .btn{font-size:0}.print-page .exercise .btn:before,.print-page .exercise .btn .file-name{font-size:.95rem}.print-page .solution-body .btn{display:none}.p-head{border-bottom:3px solid var(--green-700);margin-bottom:1.5rem;padding-bottom:1rem}.p-brand{color:var(--green-800);align-items:center;gap:.5rem;font-weight:800;display:flex}.p-meta{color:var(--ink-soft);margin:.75rem 0 .25rem}.p-desc{color:var(--ink-soft);font-size:1.1em}.p-goals{background:var(--green-50);border-radius:var(--radius-sm);padding:.6rem 1rem .2rem}.p-goals h2{border:0;margin:0 0 .3rem;padding:0;font-size:1.1rem}.p-goals ul,.p-summary ul{padding-inline-start:1.3rem}.p-summary{border-top:3px solid var(--green-700);margin-top:2rem}@media print{.print-page .sheet{max-width:none;padding:0}.print-page h1{font-size:24pt}.print-page h2{margin-top:1.4rem;font-size:16pt}.print-page .shot-ph-body{min-height:0;padding:.6rem}}
+.kbd-combo[data-astro-cid-7vv3zwgx]{white-space:nowrap;unicode-bidi:isolate;align-items:center;gap:.15rem;display:inline-flex}.kbd-combo[data-astro-cid-7vv3zwgx]>span[data-astro-cid-7vv3zwgx]{color:var(--ink-soft);font-size:.8em}
+</style></head><body class="print-page"><main class="sheet"><header class="p-head"><div class="p-brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="9" fill="#0e6b3a"></rect><path d="M8 15h24M8 24h24M17 8v24" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"></path><rect x="17.75" y="15.75" width="14.25" height="8.25" fill="#f2a541" rx="1"></rect><path d="M30.5 4.5l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#ffffff"></path></svg> אקסל חכם עם AI</div><p class="p-meta">שיעור 11 מתוך 15 · משך משוער: כ-55 דקות</p><h1>טבלת ציר (PivotTable)</h1><p class="p-desc">הכלי הכי חזק באקסל לסיכום נתונים. גוררים שדות - ומקבלים סיכום לפי קטגוריה, סניף, מוכר או חודש, בלי לכתוב אף נוסחה.</p><div class="p-goals"><h2>בסוף השיעור תדעו:</h2><ul><li>להבין מה טבלת ציר עושה ומתי היא עדיפה על SUMIFS</li><li>ליצור טבלת ציר מטבלה, ולגרור שדות לשורות, לעמודות, לערכים ולמסננים</li><li>לשנות את סוג הסיכום (סכום, ספירה, ממוצע) ואת תבנית המספר</li><li>לקבץ תאריכים לחודשים, ולהציג ערכים כאחוז מהסכום הכולל</li><li>לרענן טבלת ציר אחרי שהנתונים משתנים</li><li>לראות את השורות שמאחורי מספר בלחיצה כפולה</li></ul></div></header><div class="prose"><h2 id="מה-זה-טבלת-ציר">מה זה טבלת ציר?</h2>
+<p>בשיעור 6 סיכמתם מכירות עם <code>SUMIFS</code>: נוסחה לכל שאלה. “כמה מכר כל סניף?” - נוסחה. “וכל קטגוריה בכל סניף?” - טבלה שלמה של נוסחאות. ואם המנהל שואל עכשיו “ולפי מוכר?”, מתחילים מחדש.</p>
+<p><strong>טבלת ציר</strong> (PivotTable) עונה על כל השאלות האלה <strong>בגרירה</strong>. בוחרים לפי מה לקבץ (סניף, קטגוריה, מוכר, חודש) ומה לסכם (סכום, ספירה). אקסל בונה את הטבלה. רוצים לשאול אחרת? גוררים שדה אחר. אין נוסחאות, ואין מה לשבור.</p>
+<p>נעבוד עם 60 מכירות של רשת חנויות צעצועים עם שלושה סניפים, בחודשים ינואר עד מרץ 2026. בכל שורה: מספר הזמנה, תאריך, סניף, מוכר, קטגוריה, כמות וסכום.</p>
+<aside class="callout callout--tip" aria-label="הנתונים צריכים להיות מסודרים" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>הנתונים צריכים להיות מסודרים</p><p>טבלת ציר עובדת על רשימה “נקייה”: שורת כותרות אחת, כל שורה היא רשומה אחת, בלי שורות ריקות ובלי שורות סיכום באמצע. בדיוק כמו טבלה משיעור 4. הנתונים בקובץ התרגול כבר בטבלה בשם <strong>מכירות</strong>.</p></div></aside>
+<h2 id="יוצרים-טבלת-ציר">יוצרים טבלת ציר</h2>
+<ol>
+<li>לחצו על תא כלשהו בתוך הנתונים.</li>
+<li><strong>הוספה</strong> ← <strong>PivotTable</strong> (Insert ← PivotTable). אם מופיע תפריט, בחרו <strong>מטבלה/טווח</strong> (From Table/Range). נפתח החלון <strong>PivotTable מטבלה או מטווח</strong>.</li>
+<li>בתיבה <strong>טבלה/טווח</strong> אקסל כבר כתב את שם הטבלה, <strong>מכירות</strong>. בחרו <strong>גיליון עבודה חדש</strong> (New Worksheet).</li>
+<li><strong>אישור</strong>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-11/insert-pivot-dialog.png" alt="חלון PivotTable מטבלה או מטווח: בתיבה טבלה/טווח כתוב מכירות, והאפשרות גיליון עבודה חדש בחורה" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>נפתח גיליון חדש. בצד אחד שלו יש אזור ריק של טבלת הציר, ובצד השני החלונית <strong>שדות PivotTable</strong> (PivotTable Fields).</p>
+<h3 id="החלונית-שדות-ואזורים">החלונית: שדות ואזורים</h3>
+<p>בחלק העליון של החלונית מופיעים כל ה<strong>שדות</strong> (Fields), כלומר הכותרות של העמודות בנתונים. בחלק התחתון ארבעה <strong>אזורים</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>מה הוא עושה</th>
+<th>דוגמה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>שורות</strong> (Rows)</td>
+<td>כל ערך שונה הופך לשורה</td>
+<td>כל קטגוריה בשורה משלה</td>
+</tr>
+<tr>
+<td><strong>עמודות</strong> (Columns)</td>
+<td>כל ערך שונה הופך לעמודה</td>
+<td>כל סניף בעמודה משלו</td>
+</tr>
+<tr>
+<td><strong>ערכים</strong> (Values)</td>
+<td>מה מחשבים בכל תא</td>
+<td>סכום המכירות</td>
+</tr>
+<tr>
+<td><strong>מסננים</strong> (Filters)</td>
+<td>מסנן את כל הטבלה</td>
+<td>רק סניף באר שבע</td>
+</tr>
+</tbody>
+</table>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-11/field-list.png" alt="גיליון חדש עם אזור ריק של טבלת ציר, ולצידו החלונית שדות PivotTable: רשימת השדות מספר הזמנה, תאריך, סניף, מוכר, קטגוריה, כמות וסכום, ומתחתיה ארבעת האזורים מסננים, עמודות, שורות וערכים" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="החלונית נעלמה?" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>החלונית נעלמה?</p><p>החלונית מופיעה רק כשהתא הפעיל נמצא בתוך טבלת הציר. לחצו על תא בטבלה. אם היא עדיין לא מופיעה: <strong>ניתוח PivotTable</strong> ← <strong>רשימת שדות</strong> (PivotTable Analyze ← Field List).</p></div></aside>
+<h2 id="הטבלה-הראשונה-מכירות-לפי-קטגוריה">הטבלה הראשונה: מכירות לפי קטגוריה</h2>
+<ol>
+<li>גררו את <strong>קטגוריה</strong> לאזור <strong>שורות</strong>.</li>
+<li>גררו את <strong>סכום</strong> לאזור <strong>ערכים</strong>.</li>
+</ol>
+<p>זהו. ארבע שורות, אחת לכל קטגוריה, וסכום המכירות שלה. בשורה האחרונה <strong>סכום כולל</strong> (Grand Total). בנייה מובילה, עם 9,400 ₪.</p>
+<p>עכשיו גררו את <strong>סניף</strong> לאזור <strong>עמודות</strong>. כל סניף קיבל עמודה, ובכל תא: הקטגוריה הזאת, בסניף הזה. למשל, בובות בחיפה: 1,800 ₪.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-11/category-by-branch.png" alt="טבלת ציר עם קטגוריות בשורות (בובות, בנייה, יצירה, משחקי קופסה), סניפים בעמודות (באר שבע, חיפה, תל אביב), סכומים בכל תא, ושורה ועמודה של סכום כולל" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="מחליפים כיוון בגרירה" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>מחליפים כיוון בגרירה</p><p>גררו את <strong>סניף</strong> מ<strong>עמודות</strong> ל<strong>שורות</strong>, מעל <strong>קטגוריה</strong>. עכשיו כל סניף הוא קבוצה, והקטגוריות בתוכו. זה ה“ציר”: אותם נתונים, מבט אחר. רוצים להוריד שדה? גררו אותו מחוץ לחלונית, או בטלו את הסימון שלידו.</p></div></aside>
+<h2 id="סכום-ספירה-או-ממוצע">סכום, ספירה או ממוצע</h2>
+<p>כשגוררים מספר לאזור <strong>ערכים</strong>, אקסל מחבר אותו. כשגוררים טקסט, הוא סופר. אבל לפעמים צריך משהו אחר.</p>
+<p>נבנה טבלה שנייה: <strong>מוכר</strong> בשורות, <strong>סכום</strong> בערכים. ועכשיו נרצה גם לדעת כמה הזמנות היו לכל מוכר. גררו את <strong>מספר הזמנה</strong> לערכים. התוצאה: מספרים עצומים, כי אקסל חיבר את מספרי ההזמנות. לתיקון:</p>
+<ol>
+<li>באזור <strong>ערכים</strong>, לחצו על החץ שליד <strong>סכום של מספר הזמנה</strong> ← <strong>הגדרות שדה ערכים…</strong> (Value Field Settings). נפתח החלון <strong>הגדרות שדה ערך</strong>.</li>
+<li>בלשונית <strong>סכם ערכים לפי</strong>, ברשימה <strong>סכם שדה ערכים לפי</strong> (Summarize value field by), בחרו <strong>ספירה</strong> (Count).</li>
+<li>בתיבה <strong>שם מותאם אישית</strong> כתבו שם ברור, למשל <strong>מספר הזמנות</strong>.</li>
+<li><strong>תבנית מספר</strong> (Number Format) ← בחרו תבנית, למשל מטבע לסכומים. <strong>אישור</strong>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-11/value-field-settings.png" alt="חלון הגדרות שדה ערך: שם מותאם אישית מספר הזמנות, ברשימה סכם שדה ערכים לפי נבחרה ספירה, ובתחתית הכפתור תבנית מספר" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>נועה מובילה: 4,640 ₪ ב-13 הזמנות.</p>
+<aside class="callout callout--warning" aria-label="תבנית מספר דרך הגדרות שדה ערך" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>תבנית מספר דרך הגדרות שדה ערך</p><p>אם תעצבו את התאים עצמם (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>1</kbd></span>), העיצוב עלול להיעלם ברענון הבא. עצבו דרך <strong>הגדרות שדה ערך</strong> ← <strong>תבנית מספר</strong>. כך העיצוב שייך לשדה, ונשאר.</p></div></aside>
+<h2 id="מסננים">מסננים</h2>
+<p>גררו את <strong>סניף</strong> לאזור <strong>מסננים</strong>. מעל טבלת הציר מופיעה שורה עם רשימה נפתחת. בחרו <strong>באר שבע</strong>, וכל הטבלה מראה רק את באר שבע. איתי מוביל שם, עם 4,200 ₪.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-11/report-filter.png" alt="מעל טבלת הציר של המוכרים, שורת מסנן סניף עם רשימה נפתחת פתוחה: הכל, באר שבע, חיפה, תל אביב" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>אפשר לסנן גם ישר בטבלה: לכותרת השורות יש חץ, בדיוק כמו בסינון רגיל (שיעור 4). כדי למיין לפי הסכום, קליק ימני על אחד המספרים ← <strong>מיין</strong> ← <strong>מיין מהגדול ביותר לקטן ביותר</strong>.</p>
+<h2 id="תאריכים-קיבוץ-לחודשים">תאריכים: קיבוץ לחודשים</h2>
+<p>צרו טבלת ציר חדשה וגררו את <strong>תאריך</strong> לאזור <strong>שורות</strong>. אקסל לא מציג 60 תאריכים. הוא <strong>מקבץ</strong> אותם לחודשים לבד, ומציג אותם בקיצור: <strong>ינו</strong>, <strong>פבר</strong>, <strong>מרץ</strong>. ברשימת השדות נוספים גם השדות <strong>חודשים (תאריך)</strong> ו<strong>ימים (תאריך)</strong>.</p>
+<p>רוצים קיבוץ אחר? קליק ימני על אחד החודשים ← <strong>קיבוץ…</strong> (Group). ברשימה <strong>לפי</strong> בוחרים <strong>חודשים</strong>, <strong>רבעונים</strong> או <strong>שנים</strong>. אפשר כמה יחד: לחיצה מסמנת, ולחיצה נוספת מבטלת. <strong>אישור</strong>.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-11/group-by-month.png" alt="טבלת ציר עם החודשים ינו, פבר ומרץ בשורות וסכום המכירות לכל חודש, ולידה חלון קיבוץ שבו חודשים מסומן" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>ינואר היה החודש החזק ברבעון: 8,400 ₪.</p>
+<h2 id="הצגת-ערכים-כאחוזים">הצגת ערכים כאחוזים</h2>
+<p>כמה מהמכירות הן יצירה? בטבלה הראשונה, קליק ימני על אחד המספרים ← <strong>הצג ערכים כ</strong> (Show Values As) ← <strong>% מסכום כולל</strong> (% of Grand Total). עכשיו כל תא מראה את החלק שלו מכל המכירות. יצירה: 9.1%.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-11/show-values-as.png" alt="תפריט הקליק הימני על מספר בטבלת ציר, עם תת-התפריט הצג ערכים כ פתוח: ללא חישוב, % מסכום כולל, % מסכום עמודה, % מסכום שורה ועוד" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>אפשרויות שימושיות נוספות באותו תפריט: <strong>% מסכום עמודה</strong> (כל סניף ל-100%) ו**% מסכום שורה** (כל קטגוריה ל-100%).</p>
+<h2 id="רענון-טבלת-ציר-לא-מתעדכנת-לבד">רענון: טבלת ציר לא מתעדכנת לבד</h2>
+<p>נוסחה מתעדכנת ברגע שמשנים ערך. טבלת ציר <strong>לא</strong>. היא עובדת על “צילום” של הנתונים, וצריך לרענן אותו:</p>
+<ul>
+<li><strong>ניתוח PivotTable</strong> ← <strong>רענן</strong> (PivotTable Analyze ← Refresh), או <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F5</kbd></span>.</li>
+<li><strong>נתונים</strong> ← <strong>רענן הכל</strong> (Refresh All), או <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F5</kbd></span>: כל טבלאות הציר בקובץ.</li>
+</ul>
+<aside class="callout callout--warning" aria-label="שורות חדשות" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>שורות חדשות</p><p>אם הנתונים בטבלה (<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>T</kbd></span>), שורות חדשות נכנסות לטווח לבד, ומספיק לרענן. אם הנתונים בטווח רגיל (<code>A1:G61</code>), השורה ה-62 לא תיכנס. צריך לשנות את הטווח: <strong>ניתוח PivotTable</strong> ← <strong>שנה מקור נתונים</strong> (Change Data Source).</p></div></aside>
+<h2 id="מה-מאחורי-המספר">מה מאחורי המספר?</h2>
+<p>לחצו פעמיים על מספר בטבלת ציר, למשל בובות בחיפה. אקסל פותח <strong>גיליון חדש</strong> עם כל השורות שמהן המספר חושב. זה נקרא <strong>Drill Down</strong>, והוא הדרך הכי מהירה לבדוק מספר שנראה מוזר. כשמסיימים, מוחקים את הגיליון. הנתונים המקוריים לא נפגעים.</p>
+<h2 id="קצת-עיצוב">קצת עיצוב</h2>
+<p>בכרטיסייה <strong>עיצוב</strong> (Design) של טבלת הציר:</p>
+<ul>
+<li><strong>סגנונות PivotTable</strong>: צבעים מוכנים, כמו בטבלאות.</li>
+<li><strong>פריסת דוח</strong> ← <strong>הצג בצורה טבלאית</strong> (Report Layout ← Show in Tabular Form): כל שדה בעמודה משלו. נוח כשיש שני שדות בשורות.</li>
+<li><strong>סכומי ביניים</strong> ו<strong>סכומים כוללים</strong> (Subtotals, Grand Totals): להציג או להסתיר.</li>
+</ul>
+<aside class="callout callout--tip" aria-label="טבלאות PivotTable מומלצות" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>טבלאות PivotTable מומלצות</p><p>לא יודעים מאיפה להתחיל? <strong>הוספה</strong> ← <strong>טבלאות PivotTable מומלצות</strong> (Recommended PivotTables). אקסל מציע כמה טבלאות מוכנות לפי הנתונים. בוחרים אחת וממשיכים לשנות בגרירה.</p></div></aside>
+<h2 id="קיצורי-מקלדת-לשיעור-הזה">קיצורי מקלדת לשיעור הזה</h2>
+<table>
+<thead>
+<tr>
+<th>מקשים</th>
+<th>מה זה עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F5</kbd></span></td>
+<td>רענון טבלת הציר שבה אתם עומדים</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F5</kbd></span></td>
+<td>רענון הכול: כל טבלאות הציר בקובץ</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>T</kbd></span></td>
+<td>הפיכת הנתונים לטבלה, לפני שיוצרים טבלת ציר</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פינת-ה-ai">פינת ה-AI</h2>
+<h3 id="1-איזו-טבלת-ציר-תענה-על-השאלה-שלי">1. “איזו טבלת ציר תענה על השאלה שלי?”</h3>
+<p>החלק הקשה בטבלת ציר הוא לא הגרירה, אלא לדעת <strong>מה</strong> לגרור. תארו ל-AI את העמודות ואת השאלה:</p>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-wpbrdzw" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span><script type="module">async function e(e){try{return await navigator.clipboard.writeText(e),!0}catch{try{let t=document.createElement(`textarea`);t.value=e,t.setAttribute(`readonly`,``),t.style.position=`fixed`,t.style.opacity=`0`,document.body.appendChild(t),t.select();let n=document.execCommand(`copy`);return t.remove(),n}catch{return!1}}}function t(){document.querySelectorAll(`[data-copy-target]`).forEach(t=>{if(t.dataset.bound)return;t.dataset.bound=`1`;let n=t.querySelector(`.copy-label`),r=t.parentElement?.querySelector(`.copy-status`),i=n?.textContent??`העתק`;t.addEventListener(`click`,async()=>{let a=document.getElementById(t.dataset.copyTarget);if(!a)return;let o=await e((a.innerText||a.textContent||``).trim());n&&(n.textContent=o?`הועתק!`:`לא הצלחתי להעתיק`),r&&(r.textContent=o?`הטקסט הועתק ללוח`:`ההעתקה נכשלה. סמנו את הטקסט והעתיקו עם Ctrl+C`),t.dataset.copied=String(o),window.setTimeout(()=>{n&&(n.textContent=i),t.dataset.copied=`false`},2e3)})})}t();</script></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>תכנון טבלת ציר</p><div class="ai-prompt-text" id="p-wpbrdzw" data-astro-cid-ruphkt7c><p>יש לי באקסל טבלה של מכירות עם העמודות: מספר הזמנה, תאריך, סניף, מוכר, קטגוריה, כמות, סכום. 60 שורות, ינואר עד מרץ 2026.
+אני רוצה לדעת איזה מוכר מכר הכי הרבה בכל סניף, ומה הממוצע להזמנה של כל מוכר.
+איך לבנות טבלת ציר שעונה על זה? איזה שדה לגרור לאיזה אזור (שורות, עמודות, ערכים, מסננים), ואיזה סיכום לבחור. שמות הכפתורים בעברית ובאנגלית.</p></div></div>
+<div class="ai-answer" data-astro-cid-zq4w6i7h><p class="ai-answer-title" data-astro-cid-zq4w6i7h><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-zq4w6i7h><path d="M4 5h16v11H9l-5 4z" data-astro-cid-zq4w6i7h></path></svg>דוגמה לתשובה שתקבלו</p><div class="ai-answer-body" data-astro-cid-zq4w6i7h><ol>
+<li><strong>הוספה ← PivotTable (Insert ← PivotTable)</strong> ← גיליון עבודה חדש.</li>
+<li><strong>שורות (Rows):</strong> קודם <strong>סניף</strong>, ומתחתיו <strong>מוכר</strong>. כך כל סניף הוא קבוצה, והמוכרים שלו בתוכה.</li>
+<li><strong>ערכים (Values):</strong> גררו את <strong>סכום</strong> פעמיים.
+<ul>
+<li>הראשון נשאר <strong>סכום</strong> (Sum): כמה מכר כל מוכר.</li>
+<li>בשני: <strong>הגדרות שדה ערך (Value Field Settings)</strong> ← <strong>ממוצע</strong> (Average): הממוצע להזמנה.</li>
+</ul>
+</li>
+<li>כדי לראות את המוביל בכל סניף: קליק ימני על אחד הסכומים ← <strong>מיין</strong> ← <strong>מיין מהגדול ביותר לקטן ביותר</strong>.</li>
+</ol></div></div>
+<h3 id="2-copilot-באקסל">2. Copilot באקסל</h3>
+<p>Copilot יודע ליצור טבלת ציר מבקשה במילים, למשל: “צור טבלת ציר של סכום המכירות לפי סניף וחודש”. התוצאה היא טבלת ציר רגילה, שאפשר להמשיך לשנות בגרירה. ובשיעור 14 נכיר גם את <strong>ניתוח נתונים</strong> (Analyze Data), שמציע טבלאות ציר וגרפים לבד.</p>
+<h3 id="איך-בודקים-שה-ai-לא-טעה">איך בודקים שה-AI לא טעה</h3>
+<ol>
+<li><strong>הסכום הכולל.</strong> הוא צריך להיות שווה לסכום של כל העמודה בנתונים. בדקו עם <code>SUM</code>, או בשורת המצב.</li>
+<li><strong>ספירה מול סכום.</strong> ודאו שהשדה בערכים מסוכם כמו שצריך (מספר הזמנה = ספירה).</li>
+<li><strong>Drill Down על מספר אחד.</strong> לחיצה כפולה, ובדקו שהשורות הגיוניות.</li>
+<li><strong>מסננים שנשכחו.</strong> מסנן פעיל מסתיר חלק מהנתונים. בדקו שאין סמל משפך בכותרות.</li>
+</ol>
+<h2 id="תרגיל-מכירות-של-רשת-צעצועים">תרגיל: מכירות של רשת צעצועים</h2>
+<section class="exercise" aria-labelledby="exercise-title" data-astro-cid-uuxinsbd><div class="exercise-head" data-astro-cid-uuxinsbd><div data-astro-cid-uuxinsbd><p class="exercise-kicker" data-astro-cid-uuxinsbd>עכשיו תורכם · כ-30 דקות</p><h3 id="exercise-title" data-astro-cid-uuxinsbd>שואלים את הנתונים שאלות</h3></div><a class="btn btn--accent" href="/excel-ai-course/downloads/lesson-11-practice.xlsx" download data-astro-cid-uuxinsbd><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-uuxinsbd><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-uuxinsbd></path></svg>הורדת קובץ התרגול<span class="file-name" dir="ltr" data-astro-cid-uuxinsbd>lesson-11-practice.xlsx</span></a></div><div class="exercise-body" data-astro-cid-uuxinsbd><p>בגיליון <strong>מכירות</strong> יש 60 מכירות ברבעון הראשון של 2026, בטבלה בשם <strong>מכירות</strong>.</p><ol>
+<li>לחצו על תא בטבלה ← <strong>הוספה</strong> ← <strong>PivotTable</strong> ← <strong>גיליון עבודה חדש</strong>.</li>
+<li><strong>קטגוריה</strong> לשורות, <strong>סכום</strong> לערכים. איזו קטגוריה מכרה הכי הרבה? כתבו בגיליון <strong>משימות</strong>, בתא <code>C6</code>.</li>
+<li><strong>סניף</strong> לעמודות. כמה מכרו בובות בחיפה? כתבו בתא <code>C7</code>.</li>
+<li>איזה סניף מכר הכי הרבה? כתבו בתא <code>C8</code>.</li>
+<li>טבלת ציר חדשה: <strong>מוכר</strong> בשורות, <strong>סכום</strong> בערכים. איזה מוכר מכר הכי הרבה? כתבו בתא <code>C9</code>.</li>
+<li>גררו את <strong>מספר הזמנה</strong> לערכים, ושנו ל<strong>ספירה</strong>. כמה הזמנות היו למוכר הזה? כתבו בתא <code>C10</code>.</li>
+<li>גררו את <strong>סניף</strong> ל<strong>מסננים</strong> ובחרו <strong>באר שבע</strong>. מי המוכר המוביל שם? כתבו בתא <code>C11</code>.</li>
+<li>טבלת ציר חדשה: <strong>תאריך</strong> בשורות, <strong>סכום</strong> בערכים. איזה חודש היה הכי חזק? כתבו בתא <code>C12</code>.</li>
+<li>בטבלה הראשונה: <strong>הצג ערכים כ</strong> ← <strong>% מסכום כולל</strong>. כמה אחוזים מהמכירות הם יצירה? כתבו בתא <code>C13</code>.</li>
+<li>שנו את הכמות בהזמנה 5001 ו<strong>רעננו</strong>. הטבלאות התעדכנו? בטלו את השינוי ורעננו שוב.</li>
+<li>לחצו פעמיים על מספר בטבלת ציר. מה נפתח? מחקו את הגיליון החדש.</li>
+<li>שמרו בשם <strong>מכירות-רבעון-1</strong>.</li>
+</ol></div></section>
+<details class="solution" data-astro-cid-43d74g3l><summary data-astro-cid-43d74g3l><span class="sol-icon" aria-hidden="true" data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M6 9l6 6 6-6" data-astro-cid-43d74g3l></path></svg></span><span data-astro-cid-43d74g3l>הצגת הפתרון</span><span class="sol-hint" data-astro-cid-43d74g3l>(נסו קודם לבד 🙂)</span></summary><div class="solution-body" data-astro-cid-43d74g3l><p>בקובץ הפתרון שלוש טבלאות ציר, כל אחת בגיליון משלה: <strong>קטגוריה וסניף</strong>, <strong>מוכרים</strong> (עם מסנן סניף) ו<strong>חודשים</strong>. כשפותחים את הקובץ, אקסל מרענן אותן.</p><ul>
+<li><strong>משימה 2:</strong> <strong>בנייה</strong>, 9,400 ₪.</li>
+<li><strong>משימה 3:</strong> <strong>1,800 ₪</strong>.</li>
+<li><strong>משימה 4:</strong> <strong>חיפה</strong>, 8,680 ₪. אחריה באר שבע (7,690 ₪) ותל אביב (5,990 ₪).</li>
+<li><strong>משימה 5:</strong> <strong>נועה</strong>, 4,640 ₪.</li>
+<li><strong>משימה 6:</strong> <strong>13</strong> הזמנות. סה“כ 60, בדיוק כמספר השורות בנתונים.</li>
+<li><strong>משימה 7:</strong> <strong>איתי</strong>, 4,200 ₪.</li>
+<li><strong>משימה 8:</strong> <strong>ינואר</strong>, 8,400 ₪.</li>
+<li><strong>משימה 9:</strong> <strong>9.1%</strong> (2,040 ₪ מתוך 22,360 ₪).</li>
+</ul><p>את התשובה של משימה 3 אפשר לקבל גם עם <code>SUMIFS</code> משיעור 6: סכום, בתנאי שהקטגוריה בובות והסניף חיפה. יוצא 1,800 ₪. טבלת הציר עשתה את זה בגרירה, ועשתה את זה לכל הקטגוריות וכל הסניפים בבת אחת.</p><a class="btn btn--ghost" href="/excel-ai-course/downloads/lesson-11-solution.xlsx" download data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-43d74g3l></path></svg>הורדת קובץ הפתרון <span class="file-name" dir="ltr" data-astro-cid-43d74g3l>lesson-11-solution.xlsx</span></a></div></details>
+<h2 id="טעויות-נפוצות-ואיך-מתקנים-אותן">טעויות נפוצות ואיך מתקנים אותן</h2>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>שיניתי נתונים, והטבלה לא השתנתה</p><div class="mistake-body" data-astro-cid-vargjwmc><p>טבלת ציר לא מתעדכנת לבד. <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F5</kbd></span> לרענון, או <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>F5</kbd></span> לרענון של כל הקובץ.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>הוספתי שורות, והן לא מופיעות גם אחרי רענון</p><div class="mistake-body" data-astro-cid-vargjwmc><p>הנתונים בטווח רגיל, והשורות החדשות מחוץ לו. <strong>ניתוח PivotTable</strong> ← <strong>שנה מקור נתונים</strong>. ובפעם הבאה: קודם <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>T</kbd></span>, ואז טבלת ציר.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>מופיע ספירה במקום סכום</p><div class="mistake-body" data-astro-cid-vargjwmc><p>בעמודת המספרים יש תא ריק או טקסט, ולכן אקסל בחר ספירה. <strong>הגדרות שדה ערך</strong> ← <strong>סכום</strong>. ובדקו בנתונים מה התא הזה.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>אותו מוכר מופיע פעמיים</p><div class="mistake-body" data-astro-cid-vargjwmc><p>בנתונים השם כתוב בשתי צורות, למשל עם רווח מיותר. טבלת ציר רואה בהן שני ערכים שונים. תקנו בנתונים (<code>TRIM</code> משיעור 7), ורעננו.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>רוצים לבדוק סכום מטבלת ציר בנוסחה, ומקבלים GETPIVOTDATA</p><div class="mistake-body" data-astro-cid-vargjwmc><p>כשלוחצים על תא בטבלת ציר בתוך נוסחה, אקסל כותב <code>GETPIVOTDATA</code> במקום כתובת. זה עובד, אבל לא נגרר כמו כתובת רגילה. אפשר להקליד את הכתובת ביד (למשל <code>C7</code>), או לכבות: <strong>ניתוח PivotTable</strong> ← <strong>אפשרויות</strong> ← בטלו את <strong>צור GETPIVOTDATA</strong> (Generate GetPivotData).</p></div></div></div><section class="quiz quiz--print" data-astro-cid-t35we56s><h2 data-astro-cid-t35we56s>בוחן קצר</h2><ol class="quiz-list" data-astro-cid-t35we56s><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>גררתם את השדה סניף לאזור עמודות. מה יקרה?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> כל סניף יקבל עמודה משלו, עם סיכום לכל שורה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> הסניפים יימחקו מהנתונים</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> יופיע גרף</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> הטבלה תמוין לפי סניף</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>הוספתם 10 מכירות חדשות לטבלת הנתונים. מה צריך לעשות כדי שטבלת הציר תכלול אותן?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> כלום, היא מתעדכנת לבד</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> לבנות טבלת ציר חדשה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> לרענן (Alt+F5)</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> לשמור ולסגור את הקובץ</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>גררתם את מספר הזמנה לאזור ערכים, ואקסל הציג סכום עצום. מה לתקן?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> למחוק את טבלת הציר</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> לשנות בהגדרות שדה ערך מסכום לספירה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> לגרור את השדה לשורות</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> להסתיר את העמודה</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>מה קורה כשלוחצים פעמיים על מספר בתוך טבלת ציר?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> אפשר לערוך את המספר</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> נפתח גיליון חדש עם כל השורות שמהן המספר חושב</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> המספר נמחק</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> טבלת הציר מתרעננת</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>למה עדיף שהנתונים של טבלת הציר יהיו בטבלה (Ctrl+T)?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> כי אחרת אי אפשר ליצור טבלת ציר</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> כי טבלת הציר תהיה צבעונית יותר</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> כי שורות חדשות נכנסות לטווח לבד, ומספיק לרענן</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> כי זה מסתיר את הנתונים</li></ul></li></ol><h3 data-astro-cid-t35we56s>תשובות</h3><ol class="quiz-answers" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>א. כל סניף יקבל עמודה משלו, עם סיכום לכל שורה</strong> – כל ערך שונה בשדה (חיפה, תל אביב, באר שבע) הופך לכותרת של עמודה, ובכל תא מופיע הסיכום של השורה והעמודה יחד.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ג. לרענן (Alt+F5)</strong> – טבלת ציר לא מתעדכנת לבד כמו נוסחה. צריך לרענן. ואם הנתונים בטבלה (Ctrl+T), השורות החדשות נכנסות לטווח לבד.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. לשנות בהגדרות שדה ערך מסכום לספירה</strong> – מספר הזמנה הוא מספר, ולכן אקסל מחבר אותו. אבל רצינו לדעת כמה הזמנות היו. בהגדרות שדה ערך בוחרים ספירה (Count).</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. נפתח גיליון חדש עם כל השורות שמהן המספר חושב</strong> – זה נקרא Drill Down. אקסל יוצר גיליון חדש עם השורות שמאחורי המספר. מצוין לבדיקה. כשמסיימים, מוחקים את הגיליון.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ג. כי שורות חדשות נכנסות לטווח לבד, ומספיק לרענן</strong> – טבלת ציר שמבוססת על טווח רגיל לא רואה שורות שנוספו מתחתיו. טבלה גדלה לבד, ולכן אחרי רענון הכול בפנים.</li></ol></section><script type="module">document.querySelectorAll(`[data-quiz]`).forEach(e=>{let t=Number(e.dataset.total),n=e.querySelector(`.quiz-score`),r=()=>{let r=[...e.querySelectorAll(`.quiz-q`)],i=r.filter(e=>e.dataset.state),a=r.filter(e=>e.dataset.state===`right`).length;n&&i.length===t&&(n.textContent=a===t?`מושלם! ${a} מתוך ${t} 🎉`:`ענית נכון על ${a} מתוך ${t}. אפשר לחזור לשאלות ולנסות שוב.`)};e.querySelectorAll(`.quiz-q`).forEach(e=>{let t=Number(e.dataset.answer),n=e.querySelector(`.q-feedback`),i=e.querySelector(`.fb-status`);e.addEventListener(`change`,a=>{let o=a.target,s=Number(o.value),c=s===t;e.dataset.state=c?`right`:`wrong`,e.querySelectorAll(`.q-opt`).forEach((e,n)=>{e.classList.toggle(`is-right`,c&&n===t),e.classList.toggle(`is-wrong`,!c&&n===s)}),i.textContent=c?`✓ נכון!`:`✗ לא בדיוק. נסו שוב, או קראו את ההסבר:`,n.hidden=!1,n.classList.toggle(`is-right`,c),r()})})});</script><section class="p-summary"><h2>מה למדנו</h2><ul><li>טבלת ציר מסכמת הרבה שורות לפי קבוצות, בלי נוסחאות. הוספה ← PivotTable.</li><li>ארבעה אזורים - שורות, עמודות, ערכים ומסננים. גוררים שדות ומקבלים סיכום.</li><li>בהגדרות שדה ערך בוחרים סכום, ספירה או ממוצע, ובתבנית מספר את העיצוב.</li><li>תאריך בשורות: אקסל מקבץ לחודשים. קליק ימני ← קיבוץ, כדי לבחור חודשים, רבעונים או שנים.</li><li>הצג ערכים כ: אחוז מהסכום הכולל, מהשורה או מהעמודה.</li><li>טבלת ציר לא מתעדכנת לבד - מרעננים (Alt+F5). נתונים בטבלה = שורות חדשות נכנסות לבד.</li><li>לחיצה כפולה על מספר מראה את השורות שמאחוריו.</li></ul></section></main><script>
+      document.querySelectorAll('details').forEach((el) => el.setAttribute('open', ''));
+    </script></body></html>

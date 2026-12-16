@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="pdf-filename" content="lesson-04-tables.pdf"><meta name="pdf-header" content="שיעור 4: טבלאות, מיון וסינון"><title>שיעור 4: טבלאות, מיון וסינון – גרסה להדפסה</title><link rel="stylesheet" href="/excel-ai-course/_astro/lessons.B-fsUUDZ.css"><link rel="stylesheet" href="/excel-ai-course/_astro/mdx.9mPdILRB.css"><style>.print-page{background:#fff}.print-page .sheet{max-width:48rem;margin:0 auto;padding:1.5rem}.print-page .copy-btn,.print-page .sol-hint,.print-page .sol-icon{display:none!important}.print-page .exercise .btn{min-height:0;color:var(--green-800);background:0 0;border:0;padding:0;font-size:.95rem}.print-page .exercise .btn svg{display:none}.print-page .exercise .btn:before{content:"קובץ התרגול להורדה באתר: ";font-weight:400}.print-page .exercise .btn{font-size:0}.print-page .exercise .btn:before,.print-page .exercise .btn .file-name{font-size:.95rem}.print-page .solution-body .btn{display:none}.p-head{border-bottom:3px solid var(--green-700);margin-bottom:1.5rem;padding-bottom:1rem}.p-brand{color:var(--green-800);align-items:center;gap:.5rem;font-weight:800;display:flex}.p-meta{color:var(--ink-soft);margin:.75rem 0 .25rem}.p-desc{color:var(--ink-soft);font-size:1.1em}.p-goals{background:var(--green-50);border-radius:var(--radius-sm);padding:.6rem 1rem .2rem}.p-goals h2{border:0;margin:0 0 .3rem;padding:0;font-size:1.1rem}.p-goals ul,.p-summary ul{padding-inline-start:1.3rem}.p-summary{border-top:3px solid var(--green-700);margin-top:2rem}@media print{.print-page .sheet{max-width:none;padding:0}.print-page h1{font-size:24pt}.print-page h2{margin-top:1.4rem;font-size:16pt}.print-page .shot-ph-body{min-height:0;padding:.6rem}}
+.kbd-combo[data-astro-cid-7vv3zwgx]{white-space:nowrap;unicode-bidi:isolate;align-items:center;gap:.15rem;display:inline-flex}.kbd-combo[data-astro-cid-7vv3zwgx]>span[data-astro-cid-7vv3zwgx]{color:var(--ink-soft);font-size:.8em}
+</style></head><body class="print-page"><main class="sheet"><header class="p-head"><div class="p-brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="9" fill="#0e6b3a"></rect><path d="M8 15h24M8 24h24M17 8v24" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"></path><rect x="17.75" y="15.75" width="14.25" height="8.25" fill="#f2a541" rx="1"></rect><path d="M30.5 4.5l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#ffffff"></path></svg> אקסל חכם עם AI</div><p class="p-meta">שיעור 4 מתוך 15 · משך משוער: כ-50 דקות</p><h1>טבלאות, מיון וסינון</h1><p class="p-desc">הופכים רשימה רגילה לטבלה של אקסל, שמתרחבת לבד, ממלאת נוסחאות לבד ומסכמת לבד. ואז לומדים למיין ולסנן, כדי למצוא בשניות את מה שמחפשים.</p><div class="p-goals"><h2>בסוף השיעור תדעו:</h2><ul><li>לסדר נתונים בצורה שאקסל אוהב (כללי הזהב של רשימה)</li><li>להפוך רשימה לטבלה עם Ctrl+T, ולתת לה שם</li><li>להשתמש בעמודה מחושבת ובשורת סכום</li><li>להוסיף שורות לטבלה בלי לשבור כלום</li><li>למיין לפי עמודה אחת, ולפי כמה עמודות</li><li>לסנן לפי ערך, לפי טקסט ולפי מספר, ולנקות מסננים</li><li>להקפיא את שורת הכותרות כדי שתמיד תהיה גלויה</li></ul></div></header><div class="prose"><h2 id="לפני-הכול-איך-נראית-רשימה-טובה">לפני הכול: איך נראית רשימה טובה</h2>
+<p>אקסל יכול למיין, לסנן ולסכם כמעט כל דבר. אבל רק אם הנתונים מסודרים בצורה שהוא מבין. אלה <strong>כללי הזהב</strong>:</p>
+<ol>
+<li><strong>שורת כותרות אחת</strong> בראש הרשימה. כל עמודה עם שם ברור: לקוח, עיר, כמות.</li>
+<li><strong>כל שורה היא רשומה אחת</strong> (Record): הזמנה אחת, לקוח אחד, הוצאה אחת.</li>
+<li><strong>בלי שורות ריקות ובלי עמודות ריקות</strong> באמצע. אקסל חושב ששורה ריקה היא סוף הרשימה.</li>
+<li><strong>סוג נתון אחד בכל עמודה</strong>: בעמודת תאריך רק תאריכים, בעמודת סכום רק מספרים.</li>
+<li><strong>בלי תאים ממוזגים</strong> בתוך הנתונים.</li>
+</ol>
+<aside class="callout callout--warning" aria-label="הכותרת הגדולה מעל הרשימה" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>הכותרת הגדולה מעל הרשימה</p><p>כותרת כמו “הזמנות מרץ 2026” מעל הטבלה? השאירו שורה ריקה אחת בינה לבין שורת הכותרות, או שימו אותה בגיליון אחר. אחרת אקסל עלול לחשוב שהיא חלק מהנתונים.</p></div></aside>
+<h2 id="הופכים-רשימה-לטבלה">הופכים רשימה לטבלה</h2>
+<p>לטבלה של אקסל (Excel Table) יש הרבה יתרונות על פני “סתם” רשימה. כדי ליצור אחת:</p>
+<ol>
+<li>לחצו על <strong>תא אחד</strong> בתוך הרשימה. לא צריך לבחור את כולה.</li>
+<li>לחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>T</kbd></span>. (או: <strong>הוספה</strong> ← <strong>טבלה</strong>, Insert ← Table. או: <strong>בית</strong> ← <strong>עצב כטבלה</strong>, Home ← Format as Table.)</li>
+<li>בחלון <strong>צור טבלה</strong> (Create Table) אקסל מציע את הטווח. ודאו שמסומן <strong>לטבלה שלי יש כותרות</strong> (My table has headers).</li>
+<li>לחצו <strong>אישור</strong>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-04/create-table-dialog.png" alt="חלון צור טבלה עם הטווח $A$1:$H$25 והתיבה 'לטבלה שלי יש כותרות' מסומנת, והרשימה מוקפת בקו מהבהב מאחוריו" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h3 id="מה-קיבלתם">מה קיבלתם?</h3>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-04/table-features.png" alt="טבלת ההזמנות אחרי Ctrl+T: שורות מפוספסות בכחול בהיר, חצים קטנים בכל תא כותרת, וכרטיסייה חדשה 'עיצוב טבלה' ברצועת הכלים" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<ul>
+<li><strong>שורות מפוספסות</strong> (Banded Rows): קל לעקוב אחרי שורה לאורכה.</li>
+<li><strong>חצים בכל כותרת</strong>: כפתורי מיון וסינון, מוכנים לשימוש.</li>
+<li><strong>כרטיסייה חדשה, עיצוב טבלה</strong> (Table Design): מופיעה רק כשאתם בתוך הטבלה. שם בוחרים סגנון, צבעים ועוד.</li>
+<li><strong>הכותרות תמיד גלויות</strong>: כשגוללים למטה, שמות העמודות מחליפים את האותיות A, B, C בראש המסך.</li>
+<li><strong>הטבלה גדלה לבד</strong>: מקלידים בשורה שמתחת לה, והשורה מצטרפת לטבלה עם אותו עיצוב.</li>
+</ul>
+<h3 id="תנו-לטבלה-שם">תנו לטבלה שם</h3>
+<p>בכרטיסייה <strong>עיצוב טבלה</strong>, בצד, יש תיבה בשם <strong>שם טבלה</strong> (Table Name). אקסל קורא לה “טבלה1”. שנו לשם שמסביר מה יש בה, למשל <strong>הזמנות</strong>. בלי רווחים: אם צריך שתי מילים, מחברים בקו תחתון, כמו <strong>הזמנות_מרץ</strong>.</p>
+<aside class="callout callout--tip" aria-label="רוצים רק את הנתונים, בלי טבלה?" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>רוצים רק את הנתונים, בלי טבלה?</p><p><strong>עיצוב טבלה</strong> ← <strong>המר לטווח</strong> (Convert to Range) מחזיר רשימה רגילה. העיצוב נשאר, אבל היתרונות של הטבלה נעלמים.</p></div></aside>
+<h2 id="עמודה-מחושבת-נוסחה-אחת-לכל-העמודה">עמודה מחושבת: נוסחה אחת לכל העמודה</h2>
+<p>בשיעור 3 כתבנו נוסחה בשורה אחת וגררנו אותה למטה. בטבלה, אפילו לא צריך לגרור:</p>
+<ol>
+<li>לחצו על התא הראשון בעמודה <strong>סה“כ</strong> (<code>H2</code>).</li>
+<li>הקלידו <strong>=</strong>, לחצו על הכמות (<code>F2</code>), הקלידו <code>*</code>, ולחצו על המחיר (<code>G2</code>).</li>
+<li>לחצו <strong>Enter</strong>.</li>
+</ol>
+<p>אקסל ממלא את הנוסחה <strong>בכל העמודה</strong>, עד השורה האחרונה. זו <strong>עמודה מחושבת</strong> (Calculated Column). וכשתוסיפו שורה חדשה, הנוסחה תופיע בה לבד.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-04/calculated-column.png" alt="עמודת סה״כ מתמלאת לבד לכל אורך הטבלה מיד אחרי Enter, עם כפתור קטן של אפשרויות תיקון אוטומטי ליד התא הראשון" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="נוסחה עם שמות במקום אותיות" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>נוסחה עם שמות במקום אותיות</p><p>כשלוחצים על תאים בתוך טבלה, אקסל כותב בנוסחה את <strong>שם העמודה</strong> בסוגריים מרובעים, במקום כתובת כמו F2. זה נקרא <strong>הפניה מובנית</strong> (Structured Reference), והיא עושה בדיוק אותו חישוב. היתרון: קל לקרוא מה הנוסחה עושה.</p></div></aside>
+<h2 id="שורת-סכום">שורת סכום</h2>
+<ol>
+<li>לחצו על תא כלשהו בטבלה.</li>
+<li>בכרטיסייה <strong>עיצוב טבלה</strong>, סמנו <strong>שורת סכום</strong> (Total Row).</li>
+<li>מתחת לטבלה מופיעה שורה חדשה, ובה הסכום של העמודה האחרונה.</li>
+<li>לחצו על תא בשורת הסכום מתחת לעמודה אחרת. מופיע חץ, ובו אפשר לבחור: <strong>סכום</strong>, <strong>ממוצע</strong>, <strong>ספירה</strong>, <strong>מקסימום</strong>, <strong>מינימום</strong> ועוד.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-04/total-row.png" alt="שורת סכום בתחתית הטבלה, עם רשימה נפתחת מתחת לעמודת הכמות: ללא, ממוצע, ספירה, ספירת מספרים, מקסימום, מינימום, סכום, סטיית תקן, שונות ופונקציות נוספות" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>אם תלחצו על תא בשורת הסכום, תראו בשורת הנוסחאות:</p>
+<figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-7hnamdf" dir="ltr" data-astro-cid-ggshasbz>=SUBTOTAL(109,H2:H25)</code><button type="button" class="copy-btn" data-copy-target="f-7hnamdf" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span><script type="module">async function e(e){try{return await navigator.clipboard.writeText(e),!0}catch{try{let t=document.createElement(`textarea`);t.value=e,t.setAttribute(`readonly`,``),t.style.position=`fixed`,t.style.opacity=`0`,document.body.appendChild(t),t.select();let n=document.execCommand(`copy`);return t.remove(),n}catch{return!1}}}function t(){document.querySelectorAll(`[data-copy-target]`).forEach(t=>{if(t.dataset.bound)return;t.dataset.bound=`1`;let n=t.querySelector(`.copy-label`),r=t.parentElement?.querySelector(`.copy-status`),i=n?.textContent??`העתק`;t.addEventListener(`click`,async()=>{let a=document.getElementById(t.dataset.copyTarget);if(!a)return;let o=await e((a.innerText||a.textContent||``).trim());n&&(n.textContent=o?`הועתק!`:`לא הצלחתי להעתיק`),r&&(r.textContent=o?`הטקסט הועתק ללוח`:`ההעתקה נכשלה. סמנו את הטקסט והעתיקו עם Ctrl+C`),t.dataset.copied=String(o),window.setTimeout(()=>{n&&(n.textContent=i),t.dataset.copied=`false`},2e3)})})}t();</script></div><figcaption data-astro-cid-ggshasbz>בפועל אקסל כותב שם את שם העמודה במקום H2:H25. המספר 109 אומר &#39;סכום&#39;.</figcaption></figure>
+<p><code>SUBTOTAL</code> היא פונקציה מיוחדת: היא מחשבת <strong>רק את השורות הגלויות</strong>. כשנסנן עוד מעט, שורת הסכום תראה את הסכום של מה שמוצג בלבד.</p>
+<h3 id="מוסיפים-שורה-לטבלה">מוסיפים שורה לטבלה</h3>
+<ul>
+<li><strong>בלי שורת סכום:</strong> פשוט מקלידים בשורה הריקה שמתחת לטבלה. היא מצטרפת לבד.</li>
+<li><strong>עם שורת סכום:</strong> לוחצים על התא <strong>האחרון</strong> בשורת הנתונים האחרונה (מעל שורת הסכום) ולוחצים <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Tab</kbd></span>. נוספת שורה חדשה, ושורת הסכום יורדת למטה.</li>
+<li><strong>באמצע הטבלה:</strong> לחיצה ימנית על שורה ← <strong>הוסף</strong> ← <strong>שורות טבלה מעל</strong> (Insert ← Table Rows Above).</li>
+</ul>
+<h2 id="מיון-מסדרים-את-הרשימה">מיון: מסדרים את הרשימה</h2>
+<h3 id="מיון-לפי-עמודה-אחת">מיון לפי עמודה אחת</h3>
+<ol>
+<li>לחצו על החץ שבכותרת העמודה, למשל <strong>סה“כ</strong>.</li>
+<li>בחרו <strong>מיין מהגדול ביותר לקטן ביותר</strong> (Sort Largest to Smallest).</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-04/sort-menu.png" alt="התפריט שנפתח מהחץ בכותרת סה״כ: מיין מהקטן ביותר לגדול ביותר, מיין מהגדול ביותר לקטן ביותר, מיין לפי צבע, מסנני מספרים, ורשימת ערכים עם תיבות סימון" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>הטקסט בתפריט משתנה לפי סוג העמודה:</p>
+<table>
+<thead>
+<tr>
+<th>סוג העמודה</th>
+<th>האפשרויות</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>טקסט</td>
+<td><strong>מיין מ-א’ עד ת’</strong> / <strong>מ-ת’ עד א’</strong> (Sort A to Z / Z to A)</td>
+</tr>
+<tr>
+<td>מספרים</td>
+<td><strong>מהקטן ביותר לגדול ביותר</strong> / <strong>מהגדול ביותר לקטן ביותר</strong></td>
+</tr>
+<tr>
+<td>תאריכים</td>
+<td><strong>מהישן ביותר לחדש ביותר</strong> / <strong>מהחדש ביותר לישן ביותר</strong> (Oldest to Newest)</td>
+</tr>
+</tbody>
+</table>
+<p>אותם כפתורים נמצאים גם בכרטיסייה <strong>נתונים</strong> (Data), בקבוצה <strong>מיין וסנן</strong> (Sort &amp; Filter).</p>
+<aside class="callout callout--warning" aria-label="אף פעם לא ממיינים עמודה אחת לבד" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>אף פעם לא ממיינים עמודה אחת לבד</p><p>אם תבחרו רק את עמודת השמות ותמיינו, השמות יזוזו, והכמויות והסכומים יישארו במקומם. כל הנתונים יתערבבו. אקסל יזהיר אתכם: בחרו <strong>הרחב את הבחירה</strong> (Expand the selection). בטבלה של אקסל זה לא יכול לקרות, כי היא תמיד ממיינת שורות שלמות. עוד סיבה טובה להשתמש בטבלאות.</p></div></aside>
+<h3 id="מיון-לפי-כמה-עמודות">מיון לפי כמה עמודות</h3>
+<p>רוצים לסדר לפי עיר, ובתוך כל עיר לפי תאריך?</p>
+<ol>
+<li><strong>נתונים</strong> ← <strong>מיון</strong> (Data ← Sort).</li>
+<li>בשורה הראשונה: <strong>מיין לפי</strong> עיר, <strong>מ-א’ עד ת’</strong>.</li>
+<li>לחצו <strong>הוסף רמה</strong> (Add Level).</li>
+<li>בשורה השנייה, <strong>לאחר מכן לפי</strong> (Then by): תאריך, <strong>מהישן ביותר לחדש ביותר</strong>.</li>
+<li><strong>אישור</strong>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-04/sort-dialog-levels.png" alt="חלון מיון עם שתי רמות: מיין לפי עיר מ-א' עד ת', לאחר מכן לפי תאריך מהישן ביותר לחדש ביותר, וכפתור הוסף רמה למעלה" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<h2 id="סינון-רואים-רק-את-מה-שמעניין">סינון: רואים רק את מה שמעניין</h2>
+<p><strong>סינון</strong> (Filter) מציג רק את השורות שמתאימות לתנאי, ו<strong>מסתיר</strong> את השאר. שום דבר לא נמחק.</p>
+<h3 id="סינון-לפי-ערך">סינון לפי ערך</h3>
+<ol>
+<li>לחצו על החץ בכותרת <strong>עיר</strong>.</li>
+<li>בטלו את הסימון של <strong>(בחר הכל)</strong> (Select All).</li>
+<li>סמנו רק את <strong>חיפה</strong>, ולחצו <strong>אישור</strong>.</li>
+</ol>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-04/filter-checklist.png" alt="רשימת הערכים בתפריט הסינון של עמודת עיר, כשרק חיפה מסומנת" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>איך יודעים שיש סינון?</p>
+<ul>
+<li>בחץ של העמודה מופיע <strong>משפך</strong> קטן.</li>
+<li>מספרי השורות בצד נצבעים <strong>בכחול</strong>, ויש ביניהם קפיצות (2, 3, 7…).</li>
+<li>בשורת המצב כתוב כמה שורות נמצאו, למשל “6 מתוך 24 רשומות נמצאו”.</li>
+</ul>
+<h3 id="סינון-לפי-מספר-או-טקסט">סינון לפי מספר או טקסט</h3>
+<p>בתפריט החץ יש גם <strong>מסנני מספרים</strong> (Number Filters) ו<strong>מסנני טקסט</strong> (Text Filters):</p>
+<ul>
+<li><strong>מסנני מספרים</strong> ← <strong>קטן מ…</strong> (Less Than), <strong>גדול מ…</strong>, <strong>בין…</strong>, <strong>10 העליונים…</strong> (Top 10).</li>
+<li><strong>מסנני טקסט</strong> ← <strong>מכיל…</strong> (Contains), <strong>מתחיל ב…</strong>.</li>
+<li>בעמודת תאריך: <strong>מסנני תאריכים</strong> ← <strong>החודש</strong>, <strong>השבוע שעבר</strong>, <strong>בין…</strong>.</li>
+</ul>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-04/number-filter.png" alt="חלון סינון אוטומטי מותאם אישית: סה״כ קטן מ-150" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<p>אפשר לסנן כמה עמודות ביחד: למשל רק <strong>חיפה</strong> בעמודת עיר, וגם רק <strong>קערה</strong> בעמודת מוצר.</p>
+<h3 id="מנקים-את-הסינון">מנקים את הסינון</h3>
+<ul>
+<li><strong>עמודה אחת:</strong> החץ ← <strong>ניקוי מסנן מ-“עיר”</strong> (Clear Filter From).</li>
+<li><strong>הכול בבת אחת:</strong> <strong>נתונים</strong> ← <strong>נקה</strong> (Data ← Clear).</li>
+</ul>
+<aside class="callout callout--tip" aria-label="סינון גם בלי טבלה" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>סינון גם בלי טבלה</p><p>רשימה רגילה? לחצו בתוכה ו<span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Shift</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>L</kbd></span>. החצים מופיעים בשורת הכותרות. לחיצה נוספת מעלימה אותם.</p></div></aside>
+<h2 id="הקפאת-שורת-הכותרות">הקפאת שורת הכותרות</h2>
+<p>ברשימה ארוכה, כשגוללים למטה, הכותרות נעלמות ושוכחים איזו עמודה היא מה. בטבלה של אקסל השמות עוברים לראש המסך לבד. ברשימה רגילה:</p>
+<p><strong>תצוגה</strong> ← <strong>הקפא שורות ועמודות</strong> ← <strong>הקפא שורה עליונה</strong> (View ← Freeze Panes ← Freeze Top Row). בגרסאות קודמות של אקסל הכפתור נקרא <strong>הקפא חלוניות</strong>.</p>
+<p>מעכשיו שורה 1 נשארת במקומה, וכל השאר גולל מתחתיה. ביטול: אותו מקום ← <strong>בטל הקפאת חלוניות</strong>.</p>
+<figure class="shot" data-astro-cid-pmiqfeva><img src="/excel-ai-course/screenshots/lesson-04/freeze-panes.png" alt="התפריט הקפא שורות ועמודות בכרטיסייה תצוגה, עם שלוש האפשרויות: הקפא שורות ועמודות, הקפא שורה עליונה, הקפא עמודה ראשונה" loading="lazy" decoding="async" data-astro-cid-pmiqfeva></figure>
+<aside class="callout callout--tip" aria-label="בונוס: הסרת כפילויות" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>בונוס: הסרת כפילויות</p><p>אותו לקוח מופיע ברשימה פעמיים? <strong>נתונים</strong> ← <strong>הסר כפילויות</strong> (Data ← Remove Duplicates). בוחרים לפי אילו עמודות שורה נחשבת “כפולה”. עשו את זה על <strong>עותק</strong> של הנתונים, כי השורות נמחקות באמת.</p></div></aside>
+<h2 id="קיצורי-מקלדת-לשיעור-הזה">קיצורי מקלדת לשיעור הזה</h2>
+<table>
+<thead>
+<tr>
+<th>מקשים</th>
+<th>מה זה עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>T</kbd></span></td>
+<td>יצירת טבלה</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Shift</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>L</kbd></span></td>
+<td>הפעלה / כיבוי של כפתורי סינון</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Alt</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>↓</kbd></span></td>
+<td>פתיחת תפריט הסינון כשעומדים על כותרת</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Tab</kbd></span></td>
+<td>בתא האחרון של הטבלה: הוספת שורה</td>
+</tr>
+<tr>
+<td><span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Home</kbd></span></td>
+<td>חזרה לתא הראשון</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פינת-ה-ai">פינת ה-AI</h2>
+<h3 id="1-תסדר-לי-את-הרשימה">1. “תסדר לי את הרשימה”</h3>
+<p>הרבה פעמים מקבלים רשימה מבולגנת: שורות ריקות, כותרות כפולות, סכומים עם מילים. AI יכול להגיד מה לתקן לפני שהופכים לטבלה.</p>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-z61zobx" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>בדיקת מבנה של רשימה</p><div class="ai-prompt-text" id="p-z61zobx" data-astro-cid-ruphkt7c><p>אני רוצה להפוך רשימה באקסל לטבלה ולמיין ולסנן אותה. אלה שמות העמודות ו-5 השורות הראשונות (הדבקתי מאקסל):
+[הדביקו כאן את שורת הכותרות ו-5 שורות, בלי פרטים אישיים]
+האם המבנה מתאים לטבלה של אקסל? אם לא, מה בדיוק צריך לתקן? כתוב רשימה קצרה, מהחשוב לפחות חשוב.</p></div></div>
+<h3 id="2-איך-מוצאים-את">2. “איך מוצאים את…?”</h3>
+<div class="ai-prompt" data-astro-cid-ruphkt7c><div class="ai-prompt-head" data-astro-cid-ruphkt7c><span class="ai-badge" data-astro-cid-ruphkt7c><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ruphkt7c><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="currentColor" data-astro-cid-ruphkt7c></path></svg>פרומפט · ChatGPT / Claude</span><button type="button" class="copy-btn" data-copy-target="p-bzflk4e" aria-label="העתקת הפרומפט"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק פרומפט</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><p class="ai-prompt-title" data-astro-cid-ruphkt7c>מיון וסינון לשאלה עסקית</p><div class="ai-prompt-text" id="p-bzflk4e" data-astro-cid-ruphkt7c><p>יש לי באקסל 365 בעברית טבלה של הזמנות עם העמודות: מס’ הזמנה, תאריך, לקוח, עיר, מוצר, כמות, מחיר ליחידה, סה“כ.
+אני רוצה לדעת אילו 5 הזמנות מחיפה היו הגדולות ביותר החודש.
+תסביר לי צעד אחר צעד איך להגיע לזה עם מיון וסינון בלבד (בלי נוסחאות), עם שמות הכפתורים בעברית ובאנגלית.</p></div></div>
+<div class="ai-answer" data-astro-cid-zq4w6i7h><p class="ai-answer-title" data-astro-cid-zq4w6i7h><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-zq4w6i7h><path d="M4 5h16v11H9l-5 4z" data-astro-cid-zq4w6i7h></path></svg>דוגמה לתשובה שתקבלו</p><div class="ai-answer-body" data-astro-cid-zq4w6i7h><ol>
+<li>לחץ על החץ בכותרת <strong>עיר</strong> ← בטל את <strong>(בחר הכל)</strong> ← סמן <strong>חיפה</strong> ← אישור.</li>
+<li>לחץ על החץ בכותרת <strong>סה“כ</strong> ← <strong>מסנני מספרים (Number Filters)</strong> ← <strong>10 העליונים (Top 10)</strong>, ושנה את 10 ל-5.</li>
+<li>לחץ שוב על החץ של <strong>סה“כ</strong> ← <strong>מיין מהגדול ביותר לקטן ביותר (Sort Largest to Smallest)</strong>.</li>
+</ol><p>עכשיו מוצגות רק 5 ההזמנות הגדולות מחיפה, מהגדולה לקטנה.</p></div></div>
+<h3 id="3-עם-copilot-באקסל">3. עם Copilot באקסל</h3>
+<p>Copilot עובד הכי טוב עם <strong>טבלאות</strong>. אחרי Ctrl+T אפשר לבקש ממנו בתוך הקובץ: “מיין את הטבלה לפי סה”כ מהגדול לקטן” או “הראה רק הזמנות מחיפה”. הוא מפעיל את אותם מיונים ומסננים שלמדנו, ואפשר לראות אותם בחצים של הכותרות.</p>
+<h3 id="איך-בודקים-שה-ai-לא-טעה">איך בודקים שה-AI לא טעה</h3>
+<ol>
+<li><strong>ספרו שורות.</strong> אחרי סינון, שורת המצב אומרת כמה רשומות נמצאו. זה הגיוני? (אם ידוע לכם שיש בערך 6 הזמנות מחיפה, ו-AI הוביל אתכם ל-24, משהו לא סונן.)</li>
+<li><strong>בדקו את המשפך.</strong> אילו עמודות מסוננות? אולי נשאר מסנן ישן שה-AI לא ידע עליו.</li>
+<li><strong>אחרי מיון, הציצו בשורה אחת.</strong> האם הלקוח, הכמות והסכום עדיין שייכים לאותה הזמנה? אם לא, מישהו מיין עמודה אחת לבד. <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Z</kbd></span>.</li>
+<li><strong>“10 העליונים” הם לפי מה?</strong> ודאו שהמסנן הופעל על העמודה הנכונה (סה“כ ולא כמות).</li>
+</ol>
+<aside class="callout callout--warning" aria-label="רשימות לקוחות" data-astro-cid-q2ml7llr><div class="callout-icon" aria-hidden="true" data-astro-cid-q2ml7llr><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-q2ml7llr><path d="M12 3l10 18H2L12 3z" data-astro-cid-q2ml7llr></path><path d="M12 10v4M12 17.5v.5" data-astro-cid-q2ml7llr></path></svg></div><div class="callout-body" data-astro-cid-q2ml7llr><p class="callout-title" data-astro-cid-q2ml7llr>רשימות לקוחות</p><p>שמות, טלפונים וכתובות של לקוחות הם מידע אישי. כשמבקשים עזרה מ-AI, הדביקו רק את שורת הכותרות, או שורות עם נתונים מומצאים.</p></div></aside>
+<h2 id="תרגיל-הזמנות-של-סטודיו-לקרמיקה">תרגיל: הזמנות של סטודיו לקרמיקה</h2>
+<section class="exercise" aria-labelledby="exercise-title" data-astro-cid-uuxinsbd><div class="exercise-head" data-astro-cid-uuxinsbd><div data-astro-cid-uuxinsbd><p class="exercise-kicker" data-astro-cid-uuxinsbd>עכשיו תורכם · כ-20 דקות</p><h3 id="exercise-title" data-astro-cid-uuxinsbd>טבלה, מיון וסינון של 24 הזמנות</h3></div><a class="btn btn--accent" href="/excel-ai-course/downloads/lesson-04-practice.xlsx" download data-astro-cid-uuxinsbd><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-uuxinsbd><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-uuxinsbd></path></svg>הורדת קובץ התרגול<span class="file-name" dir="ltr" data-astro-cid-uuxinsbd>lesson-04-practice.xlsx</span></a></div><div class="exercise-body" data-astro-cid-uuxinsbd><p>בגיליון <strong>הזמנות</strong> יש את ההזמנות של חודש מרץ מחנות אונליין של סטודיו לקרמיקה. עמודת <strong>סה“כ</strong> עוד ריקה.</p><ol>
+<li>לחצו על תא כלשהו בנתונים ולחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>T</kbd></span>. ודאו ש<strong>לטבלה שלי יש כותרות</strong> מסומן, ואשרו.</li>
+<li>בכרטיסייה <strong>עיצוב טבלה</strong>, בתיבה <strong>שם טבלה</strong>, קראו לטבלה <strong>הזמנות</strong>.</li>
+<li>בתא <code>H2</code> כתבו נוסחה של כמות כפול מחיר ליחידה: הקלידו <code>=</code>, לחצו על <code>F2</code>, הקלידו <code>*</code>, לחצו על <code>G2</code> ולחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Enter</kbd></span>. שימו לב שכל העמודה מתמלאת לבד.</li>
+<li>סמנו <strong>שורת סכום</strong> בכרטיסייה <strong>עיצוב טבלה</strong>.</li>
+<li>מיינו לפי <strong>סה“כ</strong> מהגדול ביותר לקטן ביותר. מי הלקוח של ההזמנה הגדולה ביותר? כתבו בגיליון <strong>משימות</strong>, בתא <code>C9</code>.</li>
+<li>סננו את עמודת <strong>עיר</strong> כך שתוצג רק <strong>חיפה</strong>. כמה הזמנות יש? כתבו בתא <code>C10</code>.</li>
+<li>נקו את המסנן של העיר. עכשיו סננו את <strong>סה“כ</strong>: <strong>מסנני מספרים</strong> ← <strong>קטן מ…</strong> ← 150. כמה הזמנות? כתבו בתא <code>C11</code>.</li>
+<li>נקו את כל המסננים (<strong>נתונים</strong> ← <strong>נקה</strong>).</li>
+<li>מיינו בשתי רמות (<strong>נתונים</strong> ← <strong>מיון</strong>): לפי <strong>עיר</strong> מ-א’ עד ת’, ואז לפי <strong>תאריך</strong> מהישן ביותר לחדש ביותר.</li>
+<li>הוסיפו הזמנה: לחצו על התא האחרון בשורת הנתונים האחרונה (מעל שורת הסכום) ולחצו <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Tab</kbd></span>. בשורה החדשה הקלידו, עם <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Tab</kbd></span> בין תא לתא: מספר הזמנה <strong>1025</strong>, התאריך <strong>30/3/2026</strong>, הלקוחה <strong>נועה כהן</strong>, העיר <strong>תל אביב</strong>, המוצר <strong>אגרטל</strong>, כמות <strong>1</strong> ומחיר <strong>120</strong>. מה הסכום עכשיו בשורת הסכום? כתבו בתא <code>C14</code>.</li>
+<li>שמרו בשם <strong>הזמנות-מרץ-2026</strong>.</li>
+</ol></div></section>
+<details class="solution" data-astro-cid-43d74g3l><summary data-astro-cid-43d74g3l><span class="sol-icon" aria-hidden="true" data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M6 9l6 6 6-6" data-astro-cid-43d74g3l></path></svg></span><span data-astro-cid-43d74g3l>הצגת הפתרון</span><span class="sol-hint" data-astro-cid-43d74g3l>(נסו קודם לבד 🙂)</span></summary><div class="solution-body" data-astro-cid-43d74g3l><ul>
+<li><strong>משימה 3:</strong> <code>H2</code> = 180 ₪ (4 ספלים × 45 ₪), וכל העמודה מתמלאת.</li>
+<li><strong>משימה 5:</strong> ההזמנה הגדולה ביותר היא 640 ₪ (4 סטים של כוסות). הלקוחה: <strong>קרן שלום</strong>.</li>
+<li><strong>משימה 6:</strong> <strong>6</strong> הזמנות מחיפה. שורת הסכום מראה רק את הסכום שלהן: 1,470 ₪.</li>
+<li><strong>משימה 7:</strong> <strong>8</strong> הזמנות קטנות מ-150 ₪.</li>
+<li><strong>משימה 9:</strong> אחרי המיון, הראשונות הן ההזמנות מבאר שבע (מ-4/3 ועד 23/3), ואחריהן חיפה, ירושלים, נתניה ותל אביב.</li>
+<li><strong>משימה 10:</strong> הסכום הכולל עולה מ-5,565 ₪ ל-<strong>5,685 ₪</strong>. ההזמנה החדשה מופיעה בסוף, כי המיון לא מתעדכן לבד. אפשר להפעיל אותו שוב.</li>
+</ul><p>שורת הסכום מכילה:</p><figure class="formula" data-astro-cid-ggshasbz><div class="formula-bar" data-astro-cid-ggshasbz><span class="fx" aria-hidden="true" data-astro-cid-ggshasbz>fx</span><code id="f-e7bz6qz" dir="ltr" data-astro-cid-ggshasbz>=SUBTOTAL(109,H2:H26)</code><button type="button" class="copy-btn" data-copy-target="f-e7bz6qz" aria-label="העתקת הנוסחה"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">העתק</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div><figcaption data-astro-cid-ggshasbz>בקובץ הפתרון. אקסל עשוי להציג במקום H2:H26 את שם העמודה.</figcaption></figure><p>השורה החדשה לא קיבלה נוסחה ב-סה“כ? כנראה היא נוספה מתחת לשורת הסכום, מחוץ לטבלה. מחקו אותה, וחזרו על משימה 10 עם Tab.</p><a class="btn btn--ghost" href="/excel-ai-course/downloads/lesson-04-solution.xlsx" download data-astro-cid-43d74g3l><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-43d74g3l><path d="M12 3v12M7 10l5 5 5-5M5 21h14" data-astro-cid-43d74g3l></path></svg>הורדת קובץ הפתרון <span class="file-name" dir="ltr" data-astro-cid-43d74g3l>lesson-04-solution.xlsx</span></a></div></details>
+<h2 id="טעויות-נפוצות-ואיך-מתקנים-אותן">טעויות נפוצות ואיך מתקנים אותן</h2>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>מיינתי וכל הנתונים התערבבו</p><div class="mistake-body" data-astro-cid-vargjwmc><p>מיינתם עמודה אחת בלי להרחיב את הבחירה. לחצו מיד <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Z</kbd></span>. מעכשיו: לחצו על תא אחד בלבד בעמודה וממיינים מהחץ או מכרטיסיית נתונים, ואקסל ימיין את כל השורות. או, עוד יותר בטוח, הפכו את הרשימה לטבלה.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>חלק מהשורות ״נעלמו״ ואני לא יודע/ת למה</p><div class="mistake-body" data-astro-cid-vargjwmc><p>כנראה יש סינון פעיל. בדקו אם מספרי השורות כחולים ואם יש משפך באחד החצים. <strong>נתונים</strong> ← <strong>נקה</strong>.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>המיון או הסינון לא כוללים את כל השורות</p><div class="mistake-body" data-astro-cid-vargjwmc><p>יש שורה ריקה באמצע הרשימה, ואקסל חשב שהרשימה נגמרת שם. מחקו את השורה הריקה (לחיצה ימנית על מספר השורה ← <strong>מחק</strong>), או בחרו את כל הטווח בעצמכם לפני Ctrl+T.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>שורת הכותרות נכנסה למיון</p><div class="mistake-body" data-astro-cid-vargjwmc><p>בחלון <strong>צור טבלה</strong> לא סימנתם <strong>לטבלה שלי יש כותרות</strong>, ואקסל הוסיף כותרות משלו (עמודה1, עמודה2). <span class="kbd-combo" dir="ltr" data-astro-cid-7vv3zwgx><kbd data-astro-cid-7vv3zwgx>Ctrl</kbd><span aria-hidden="true" data-astro-cid-7vv3zwgx>+</span><kbd data-astro-cid-7vv3zwgx>Z</kbd></span> פעמיים וצרו את הטבלה מחדש עם הסימון.</p></div></div>
+<div class="mistake" data-astro-cid-vargjwmc><p class="mistake-title" data-astro-cid-vargjwmc><span class="mistake-icon" aria-hidden="true" data-astro-cid-vargjwmc>!</span>תאריכים ממוינים בסדר מוזר (1/4 לפני 2/3)</p><div class="mistake-body" data-astro-cid-vargjwmc><p>התאריכים נשמרו כ<strong>טקסט</strong> (נצמדים לימין). אקסל ממיין אותם כמו מילים. תקנו אותם לתאריכים אמיתיים, כמו שלמדנו בשיעור 2, ומיינו שוב.</p></div></div></div><section class="quiz quiz--print" data-astro-cid-t35we56s><h2 data-astro-cid-t35we56s>בוחן קצר</h2><ol class="quiz-list" data-astro-cid-t35we56s><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>מה הדרך המהירה להפוך רשימה לטבלה של אקסל?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> Ctrl+S</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> Ctrl+T</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> Ctrl+B</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> Alt+=</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>בחרתם רק את עמודת השמות ולחצתם &#39;מיין&#39;. אקסל שואל אם להרחיב את הבחירה. מה עונים?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> להמשיך עם הבחירה הנוכחית, כדי לא לשנות עמודות אחרות</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> לבטל את המיון ולמיין כל עמודה לבד</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> להרחיב את הבחירה, כדי שכל שורה תזוז בשלמותה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> למחוק את העמודות האחרות</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>סיננתם את הטבלה כך שרואים רק הזמנות מחיפה. מה קרה לשאר השורות?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> הן נמחקו מהקובץ</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> הן הועברו לגיליון אחר</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> הן מוסתרות זמנית, וחוזרות כשמנקים את המסנן</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> הן עברו לסוף הטבלה</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>בטבלה עם שורת סכום, סיננתם רק את חיפה. מה תראה שורת הסכום?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> את הסכום של השורות הגלויות בלבד (חיפה)</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> את הסכום של כל השורות, גם המוסתרות</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> שגיאה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> אפס</li></ul></li><li class="quiz-q" data-astro-cid-t35we56s><p class="q-text" data-astro-cid-t35we56s>איזו מהרשימות האלה בנויה נכון לטבלה?</p><ul class="q-opts-print" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>א.</span> שורת כותרות אחת, בלי שורות ריקות, כל עמודה עם סוג נתון אחד</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ב.</span> כמה שורות כותרות ממוזגות, כדי שייראה יפה</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ג.</span> שורה ריקה אחרי כל 5 שורות, כדי שיהיה קל לקרוא</li><li data-astro-cid-t35we56s><span class="opt-letter" data-astro-cid-t35we56s>ד.</span> עמודה אחת שבה כתוב גם התאריך וגם הסכום</li></ul></li></ol><h3 data-astro-cid-t35we56s>תשובות</h3><ol class="quiz-answers" data-astro-cid-t35we56s><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ב. Ctrl+T</strong> – Ctrl+T (T כמו Table) פותח את החלון &#39;צור טבלה&#39;. מוודאים שמסומן &#39;לטבלה שלי יש כותרות&#39; ומאשרים.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ג. להרחיב את הבחירה, כדי שכל שורה תזוז בשלמותה</strong> – אם ממיינים רק עמודה אחת, השמות זזים והשאר נשאר במקום, וכל הנתונים מתערבבים. תמיד מרחיבים את הבחירה (ובטבלה של אקסל זה קורה לבד).</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>ג. הן מוסתרות זמנית, וחוזרות כשמנקים את המסנן</strong> – סינון רק מסתיר שורות. שום דבר לא נמחק. מנקים את המסנן, והכול חוזר.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>א. את הסכום של השורות הגלויות בלבד (חיפה)</strong> – שורת הסכום משתמשת בפונקציה SUBTOTAL, שמחשבת רק את מה שגלוי. כך אפשר לסנן ולקבל מיד סיכום של מה שמעניין אותנו.</li><li data-astro-cid-t35we56s><strong data-astro-cid-t35we56s>א. שורת כותרות אחת, בלי שורות ריקות, כל עמודה עם סוג נתון אחד</strong> – אקסל צריך כותרת אחת לכל עמודה, נתונים רצופים, ובכל עמודה סוג אחד של מידע. שורות ריקות ותאים ממוזגים שוברים מיון וסינון.</li></ol></section><script type="module">document.querySelectorAll(`[data-quiz]`).forEach(e=>{let t=Number(e.dataset.total),n=e.querySelector(`.quiz-score`),r=()=>{let r=[...e.querySelectorAll(`.quiz-q`)],i=r.filter(e=>e.dataset.state),a=r.filter(e=>e.dataset.state===`right`).length;n&&i.length===t&&(n.textContent=a===t?`מושלם! ${a} מתוך ${t} 🎉`:`ענית נכון על ${a} מתוך ${t}. אפשר לחזור לשאלות ולנסות שוב.`)};e.querySelectorAll(`.quiz-q`).forEach(e=>{let t=Number(e.dataset.answer),n=e.querySelector(`.q-feedback`),i=e.querySelector(`.fb-status`);e.addEventListener(`change`,a=>{let o=a.target,s=Number(o.value),c=s===t;e.dataset.state=c?`right`:`wrong`,e.querySelectorAll(`.q-opt`).forEach((e,n)=>{e.classList.toggle(`is-right`,c&&n===t),e.classList.toggle(`is-wrong`,!c&&n===s)}),i.textContent=c?`✓ נכון!`:`✗ לא בדיוק. נסו שוב, או קראו את ההסבר:`,n.hidden=!1,n.classList.toggle(`is-right`,c),r()})})});</script><section class="p-summary"><h2>מה למדנו</h2><ul><li>רשימה טובה = שורת כותרות אחת, כל שורה היא רשומה אחת, בלי שורות ריקות ובלי תאים ממוזגים.</li><li>Ctrl+T הופך רשימה לטבלה - עיצוב מפוספס, כפתורי סינון, ושם לטבלה.</li><li>נוסחה בשורה אחת של הטבלה ממלאת את כל העמודה לבד (עמודה מחושבת).</li><li>שורת הסכום (עיצוב טבלה ← שורת סכום) מסכמת רק את השורות הגלויות.</li><li>מוסיפים שורה בהקלדה מתחת לטבלה, או ב-Tab בתא האחרון.</li><li>מיון - מהחץ שבכותרת. כמה רמות - נתונים ← מיון ← הוסף רמה.</li><li>סינון מסתיר שורות, לא מוחק. נתונים ← נקה מחזיר הכול.</li><li>תצוגה ← הקפא שורות ועמודות ← הקפא שורה עליונה משאיר את הכותרות גלויות.</li></ul></section></main><script>
+      document.querySelectorAll('details').forEach((el) => el.setAttribute('open', ''));
+    </script></body></html>
